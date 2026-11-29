@@ -123,21 +123,6 @@
     .ep-ask:focus-visible { outline: 2px solid var(--pf-brown); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .ep-ask { transition: none; } }
 
-    /* What I have done. This was a marquee; a moving list cannot be scanned, and
-       scanning is the one thing a list of skills is for. Fourteen short phrases
-       fit in three static rows. */
-    .ep-can { margin-top: 40px; }
-    .ep-can__list {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 1px; background: var(--pf-border-med); border: 1px solid var(--pf-border-med);
-    }
-    .ep-can__list li {
-      background: var(--pf-bg); padding: 13px 15px 12px;
-      font-family: 'Playfair Display', serif; font-weight: 700; font-size: .95rem;
-      line-height: 1.25; color: var(--pf-fg);
-    }
-
     /* Reference cards. These used to scroll. A quote you cannot finish reading
        is worse than one you scroll past, so they sit still now, and they sit
        below the timeline where a reader has already seen the work. */
@@ -490,9 +475,9 @@
           <img class="l-jets" src="/logos/jets-trim.png" alt="Jets and Capital" loading="lazy" decoding="async">
           <span class="ep-logos__card">Jets and Capital<small>Visit site &rarr;</small></span>
         </a>
-        <a class="ep-logos__m" href="#now">
+        <a class="ep-logos__m" href="https://www.meetfibe.com" target="_blank" rel="noopener noreferrer">
           <img class="l-fibe" src="/logos/fibe.svg" alt="fibe" loading="lazy" decoding="async">
-          <span class="ep-logos__card">fibe<small>Where it sits now &rarr;</small></span>
+          <span class="ep-logos__card">fibe<small>Visit site &rarr;</small></span>
         </a>
         <a class="ep-logos__m" href="https://www.keiretsuforum.com" target="_blank" rel="noopener noreferrer">
           <img class="l-keiretsu" src="/logos/keiretsu.png" alt="Keiretsu Forum" loading="lazy" decoding="async">
@@ -521,26 +506,6 @@
       </div>
     </section>
 
-    <section class="ep-can" aria-label="What I have done">
-      <p class="ep-label" style="margin-bottom:18px;">&sect; What I have done</p>
-      <ul class="ep-can__list">
-        <li>Event production</li>
-        <li>Creative direction</li>
-        <li>Design consulting</li>
-        <li>Vendor management</li>
-        <li>Procurement &amp; sourcing</li>
-        <li>AV, stage &amp; mics</li>
-        <li>Run of show</li>
-        <li>Volunteer &amp; staff management</li>
-        <li>Site build &amp; safety</li>
-        <li>Event connectivity &amp; IT</li>
-        <li>Executive protection</li>
-        <li>Multi-city event travel</li>
-        <li>Gala &amp; paddle raise</li>
-        <li>Guest &amp; staff hospitality</li>
-        <li>Sponsor activations</li>
-      </ul>
-    </section>
 
 
 
@@ -1042,6 +1007,15 @@
               <p class="ep-p">We have merch. Journals. The news is already writing about us. But what makes me want to say &ldquo;look mom I made it&rdquo;?</p>
               <p class="ep-p">This is about getting young people productively through their Quarter Life Crisis. Life is not about the status games or rat race for our generation. It&rsquo;s about deep meaning.</p>
               <a class="ep-src" href="https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7450935807592407040" target="_blank" rel="noopener noreferrer">Post &rarr;</a>
+
+              <div class="ep-vid">
+                <figure>
+                  <video controls preload="none" playsinline width="720" height="1280" poster="/video/qlc-kc-summit-poster.jpg">
+                    <source src="/video/qlc-kc-summit.mp4" type="video/mp4">
+                  </video>
+                  <figcaption>QLC KC Unfiltered Summit &middot; recap</figcaption>
+                </figure>
+              </div>
             </div>
           </details>
         </div>
