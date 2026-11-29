@@ -180,30 +180,55 @@
     .ep-tl--rail .ep-chapter__inner { width: 100% !important; margin-left: 0 !important; }
     .ep-tl--rail .ep-chapter { display: none; padding-top: 0; }
     .ep-tl--rail .ep-chapter.is-on { display: block; }
+    /* The rail is the timeline, so it gets the screen: a filmstrip of chapter
+       cards about two-thirds of the viewport tall. Once you scroll into a
+       chapter it collapses to a thin bar, because a 60vh sticky header while
+       you are trying to read is no use to anyone. */
     .ep-rail {
       position: sticky; top: 0; z-index: 5; display: flex; gap: 1px;
-      overflow-x: auto; scrollbar-width: none;
+      overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
       background: var(--pf-border-med);
       border: 1px solid var(--pf-border-med); margin-bottom: 22px;
+      transition: height .22s ease;
+      height: clamp(300px, 62vh, 560px);
     }
     .ep-rail::-webkit-scrollbar { display: none; }
     .ep-rail__i {
-      all: unset; cursor: pointer; flex: 0 0 auto; min-width: 148px;
-      background: var(--pf-bg); padding: 11px 16px 12px; box-sizing: border-box;
+      all: unset; cursor: pointer; flex: 0 0 auto; width: 230px;
+      background: var(--pf-bg); box-sizing: border-box;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-    .ep-rail__i:hover .ep-rail__t { text-decoration: underline; }
-    .ep-rail__i[aria-current="true"] { background: var(--pf-fg); }
+    .ep-rail__img {
+      flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover;
+      display: block; filter: grayscale(1) contrast(1.05); opacity: .78;
+      transition: filter .25s, opacity .25s;
+    }
+    .ep-rail__i:hover .ep-rail__img,
+    .ep-rail__i[aria-current="true"] .ep-rail__img { filter: none; opacity: 1; }
+    .ep-rail__cap { flex: 0 0 auto; padding: 11px 16px 13px; }
+    .ep-rail__i[aria-current="true"] .ep-rail__cap { background: var(--pf-fg); }
     .ep-rail__w {
       display: block; font-family: 'DM Mono', monospace; font-size: 9px;
       letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted);
-      margin-bottom: 4px; white-space: nowrap;
+      margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .ep-rail__t {
       display: block; font-family: 'Playfair Display', serif; font-weight: 700;
-      font-size: .95rem; line-height: 1.2; color: var(--pf-fg); white-space: nowrap;
+      font-size: .95rem; line-height: 1.2; color: var(--pf-fg);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .ep-rail__i[aria-current="true"] .ep-rail__w { color: var(--pf-bg); opacity: .72; }
     .ep-rail__i[aria-current="true"] .ep-rail__t { color: var(--pf-bg); }
+    /* collapsed, once a chapter is being read */
+    .ep-rail.is-stuck { height: 60px; }
+    .ep-rail.is-stuck .ep-rail__img { display: none; }
+    .ep-rail.is-stuck .ep-rail__i { width: 152px; }
+    .ep-rail.is-stuck .ep-rail__i[aria-current="true"] { background: var(--pf-fg); }
+    @media (prefers-reduced-motion: reduce) { .ep-rail { transition: none; } }
+    @media (max-width: 700px) {
+      .ep-rail { height: clamp(260px, 52vh, 420px); }
+      .ep-rail__i { width: 176px; }
+    }
 
 
     .ep-node {
@@ -1330,6 +1355,8 @@
     if (!tl || !rail) return;
     var chapters = [].slice.call(tl.querySelectorAll('.ep-chapter'));
     if (chapters.length < 2) return;
+    // the Now chapter is the one with no photographs of its own
+    var FALLBACK = { 'New York': '/pictures/events/jc-ny-street.jpg' };
 
     var items = [];
     chapters.forEach(function (ch, i) {
@@ -1340,11 +1367,18 @@
       b.type = 'button';
       b.className = 'ep-rail__i';
       b.setAttribute('aria-current', 'false');
-      b.innerHTML = '<span class="ep-rail__w"></span><span class="ep-rail__t"></span>';
+      // the chapter's own first cover photo becomes the card
+      var cover = ch.querySelector('.ep-covers img, .ep-gal img');
+      var src = cover ? cover.getAttribute('src') : FALLBACK[title.textContent.trim()];
+      b.innerHTML = (src ? '<img class="ep-rail__img" alt="" loading="lazy" decoding="async">' : '')
+        + '<span class="ep-rail__cap"><span class="ep-rail__w"></span>'
+        + '<span class="ep-rail__t"></span></span>';
+      if (src) b.querySelector('.ep-rail__img').src = src;
       // textContent, not innerHTML: these strings come from the page's own
       // headings and may carry entities we do not want re-parsed.
-      b.firstChild.textContent = when ? when.textContent.trim() : '';
-      b.lastChild.textContent = title.textContent.trim();
+      var cap = b.querySelector('.ep-rail__cap');
+      cap.firstChild.textContent = when ? when.textContent.trim() : '';
+      cap.lastChild.textContent = title.textContent.trim();
       b.addEventListener('click', function () { show(i, true); });
       rail.appendChild(b);
       items.push({ btn: b, ch: ch });
@@ -1389,6 +1423,22 @@
     }
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
+
+    // Collapse the filmstrip to a bar once it sticks, so reading a chapter is
+    // not done through a letterbox. A sentinel above it is cheaper and steadier
+    // than measuring the rail's own position on every scroll.
+    var mark = document.createElement('div');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:0;height:1px;width:1px';
+    tl.style.position = 'relative';
+    tl.insertBefore(mark, rail);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) {
+        // scrolled PAST the mark, not merely "mark is off screen" — otherwise
+        // the strip starts collapsed while it is still below the fold
+        rail.classList.toggle('is-stuck', e[0].boundingClientRect.top < 0);
+      }, { threshold: 0 }).observe(mark);
+    }
   })();
   </script>
 
