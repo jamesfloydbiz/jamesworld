@@ -205,7 +205,27 @@
     }
     .ep-rail__i:hover .ep-rail__img,
     .ep-rail__i[aria-current="true"] .ep-rail__img { filter: none; opacity: 1; }
-    .ep-rail__cap { flex: 0 0 auto; padding: 11px 16px 13px; }
+    /* The line with a dot per chapter, so the strip reads as a timeline and
+       not as a row of cards. Each card owns its own segment; the 1px gaps
+       between cards are covered by the segments meeting, and the first and
+       last stop at their dot so the line does not overhang the ends. */
+    .ep-rail__tick { position: relative; flex: 0 0 auto; height: 17px; background: var(--pf-bg); }
+    .ep-rail__tick::before {
+      content: ''; position: absolute; top: 8px; height: 1px;
+      left: -1px; right: -1px; background: var(--pf-border-med);
+    }
+    .ep-rail__i:first-child .ep-rail__tick::before { left: 50%; }
+    .ep-rail__i:last-child .ep-rail__tick::before { right: 50%; }
+    .ep-rail__tick::after {
+      content: ''; position: absolute; top: 4px; left: 50%; margin-left: -4px;
+      width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%;
+      background: var(--pf-bg); border: 1px solid var(--pf-muted); transition: all .18s;
+    }
+    .ep-rail__i:hover .ep-rail__tick::after { border-color: var(--pf-fg); }
+    .ep-rail__i[aria-current="true"] .ep-rail__tick::after {
+      background: var(--pf-fg); border-color: var(--pf-fg); transform: scale(1.3);
+    }
+    .ep-rail__cap { flex: 0 0 auto; padding: 9px 16px 13px; }
     .ep-rail__i[aria-current="true"] .ep-rail__cap { background: var(--pf-fg); }
     .ep-rail__w {
       display: block; font-family: 'DM Mono', monospace; font-size: 9px;
@@ -222,6 +242,8 @@
     /* collapsed, once a chapter is being read */
     .ep-rail.is-stuck { height: 60px; }
     .ep-rail.is-stuck .ep-rail__img { display: none; }
+    .ep-rail.is-stuck .ep-rail__tick { height: 13px; }
+    .ep-rail.is-stuck .ep-rail__tick::after { top: 2px; }
     .ep-rail.is-stuck .ep-rail__i { width: 152px; }
     .ep-rail.is-stuck .ep-rail__i[aria-current="true"] { background: var(--pf-fg); }
     @media (prefers-reduced-motion: reduce) { .ep-rail { transition: none; } }
@@ -1356,7 +1378,15 @@
     var chapters = [].slice.call(tl.querySelectorAll('.ep-chapter'));
     if (chapters.length < 2) return;
     // the Now chapter is the one with no photographs of its own
-    var FALLBACK = { 'New York': '/pictures/events/jc-ny-street.jpg' };
+    // Card art per chapter. The default is the chapter's own first cover, but
+    // some covers are the wrong picture of the right event, and some crop
+    // James out of frame. src overrides the picture, pos the crop.
+    var CARD = {
+      'Growing up':              { pos: 'right' },
+      'The secret garden party': { src: '/pictures/events/sxsw-garden-aerial.jpg' },
+      'Outliers Summit':         { src: '/pictures/events/outliers-crew-3.jpg', pos: 'right' },
+      'New York':                { src: '/pictures/james-events-portrait.jpg', pos: 'center 22%' }
+    };
 
     var items = [];
     chapters.forEach(function (ch, i) {
@@ -1368,12 +1398,19 @@
       b.className = 'ep-rail__i';
       b.setAttribute('aria-current', 'false');
       // the chapter's own first cover photo becomes the card
+      var name = title.textContent.trim();
+      var set = CARD[name] || {};
       var cover = ch.querySelector('.ep-covers img, .ep-gal img');
-      var src = cover ? cover.getAttribute('src') : FALLBACK[title.textContent.trim()];
+      var src = set.src || (cover ? cover.getAttribute('src') : null);
       b.innerHTML = (src ? '<img class="ep-rail__img" alt="" loading="lazy" decoding="async">' : '')
+        + '<span class="ep-rail__tick"></span>'
         + '<span class="ep-rail__cap"><span class="ep-rail__w"></span>'
         + '<span class="ep-rail__t"></span></span>';
-      if (src) b.querySelector('.ep-rail__img').src = src;
+      if (src) {
+        var im = b.querySelector('.ep-rail__img');
+        im.src = src;
+        if (set.pos) im.style.objectPosition = set.pos;
+      }
       // textContent, not innerHTML: these strings come from the page's own
       // headings and may carry entities we do not want re-parsed.
       var cap = b.querySelector('.ep-rail__cap');
@@ -1397,8 +1434,13 @@
       // keep the active chip in view in the rail without yanking the page
       if (cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: scroll ? 'smooth' : 'auto' });
       if (scroll) {
-        var top = tl.getBoundingClientRect().top + window.scrollY - rail.offsetHeight - 12;
-        if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+        // Go down to the chapter. The rail is collapsed by the time you land,
+        // so leave room for the short bar rather than the full filmstrip.
+        var ch = items[i].ch;
+        window.requestAnimationFrame(function () {
+          var y = ch.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        });
       }
     }
 
