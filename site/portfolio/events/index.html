@@ -170,6 +170,42 @@
       .ep-chapter--right .ep-chapter__inner { margin-left: 53%; }
     }
 
+    /* Horizontal timeline. The rail is the list of chapters and only the chosen
+       one is on screen, which is the point: a chapter opened inside a 300px
+       column would be a mile tall. None of this applies until the script adds
+       .ep-tl--rail, so with JavaScript off the page stays the vertical
+       timeline it has always been. */
+    .ep-tl--rail { padding-left: 0 !important; }
+    .ep-tl--rail .ep-tl__svg { display: none; }
+    .ep-tl--rail .ep-chapter__inner { width: 100% !important; margin-left: 0 !important; }
+    .ep-tl--rail .ep-chapter { display: none; padding-top: 0; }
+    .ep-tl--rail .ep-chapter.is-on { display: block; }
+    .ep-rail {
+      position: sticky; top: 0; z-index: 5; display: flex; gap: 1px;
+      overflow-x: auto; scrollbar-width: none;
+      background: var(--pf-border-med);
+      border: 1px solid var(--pf-border-med); margin-bottom: 22px;
+    }
+    .ep-rail::-webkit-scrollbar { display: none; }
+    .ep-rail__i {
+      all: unset; cursor: pointer; flex: 0 0 auto; min-width: 148px;
+      background: var(--pf-bg); padding: 11px 16px 12px; box-sizing: border-box;
+    }
+    .ep-rail__i:hover .ep-rail__t { text-decoration: underline; }
+    .ep-rail__i[aria-current="true"] { background: var(--pf-fg); }
+    .ep-rail__w {
+      display: block; font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted);
+      margin-bottom: 4px; white-space: nowrap;
+    }
+    .ep-rail__t {
+      display: block; font-family: 'Playfair Display', serif; font-weight: 700;
+      font-size: .95rem; line-height: 1.2; color: var(--pf-fg); white-space: nowrap;
+    }
+    .ep-rail__i[aria-current="true"] .ep-rail__w { color: var(--pf-bg); opacity: .72; }
+    .ep-rail__i[aria-current="true"] .ep-rail__t { color: var(--pf-bg); }
+
+
     .ep-node {
       border: 1px solid var(--pf-border-med); background: var(--pf-bg);
       transition: box-shadow .25s, transform .25s;
@@ -515,6 +551,7 @@
     <p class="ep-label" style="margin:40px 0 0;">&sect; My Timeline</p>
 
     <div class="ep-tl" id="ep-tl">
+      <nav class="ep-rail" id="ep-rail" aria-label="Timeline" hidden></nav>
       <svg class="ep-tl__svg" id="ep-tl-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path id="ep-tl-line" class="ep-tl__line ep-tl__line--draw" d=""></path>
         <g id="ep-tl-dots"></g>
@@ -1284,114 +1321,74 @@
   </footer>
 
   <script>
+  // Horizontal timeline. The rail lists every chapter; one chapter is on screen
+  // at a time underneath it. Built in JS on purpose: with scripting off the
+  // page falls back to the vertical timeline, every chapter readable in order.
   (function () {
-    var tl   = document.getElementById('ep-tl');
-    var svg  = document.getElementById('ep-tl-svg');
-    var line = document.getElementById('ep-tl-line');
-    var dots = document.getElementById('ep-tl-dots');
-    if (!tl || !svg || !line) return;
+    var tl = document.getElementById('ep-tl');
+    var rail = document.getElementById('ep-rail');
+    if (!tl || !rail) return;
+    var chapters = [].slice.call(tl.querySelectorAll('.ep-chapter'));
+    if (chapters.length < 2) return;
 
-    var NS = 'http://www.w3.org/2000/svg';
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var len = 0;
-
-    // The viewBox is set to the timeline's real pixel size, so one user unit is
-    // one CSS pixel. That keeps stroke-width, getTotalLength() and the dash
-    // pattern all in the same units -- which is what the draw-on-scroll needs.
-    function build() {
-      var chapters = tl.querySelectorAll('.ep-chapter');
-      if (!chapters.length) return;
-
-      var W = tl.clientWidth || 1;
-      var H = tl.offsetHeight || 1;
-      var wide = window.innerWidth >= 880;
-      var tlTop = tl.getBoundingClientRect().top + window.scrollY;
-
-      // On wide screens the cards sit at 0-42% and 58-100%, leaving a lane down
-      // the middle for the line to wind through. Narrow screens get a 30px
-      // gutter on the left instead.
-      var mid  = wide ? W * 0.50 : 14;
-      var left = wide ? W * 0.43 : 14;
-      var right= wide ? W * 0.57 : 14;
-
-      var pts = [[mid, 0]];
-      var anchors = [];
-      for (var i = 0; i < chapters.length; i++) {
-        var r = chapters[i].getBoundingClientRect();
-        var y = (r.top + window.scrollY - tlTop) + r.height / 2;
-        var x = chapters[i].classList.contains('ep-chapter--right') ? right : left;
-        pts.push([x, y]);
-        anchors.push([x, y]);
-      }
-      pts.push([mid, H]);
-
-      // Smooth the anchors into a cubic spline with vertical handles, so the
-      // curve leans toward each card without ever doubling back.
-      var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
-      for (var j = 1; j < pts.length; j++) {
-        var p0 = pts[j - 1], p1 = pts[j];
-        var dy = (p1[1] - p0[1]) * 0.42;
-        d += ' C' + p0[0].toFixed(1) + ' ' + (p0[1] + dy).toFixed(1) +
-             ',' + p1[0].toFixed(1) + ' ' + (p1[1] - dy).toFixed(1) +
-             ',' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
-      }
-
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      line.setAttribute('d', d);
-
-      if (dots) {
-        while (dots.firstChild) dots.removeChild(dots.firstChild);
-        for (var k = 0; k < anchors.length; k++) {
-          var c = document.createElementNS(NS, 'circle');
-          c.setAttribute('class', 'ep-tl__dot');
-          c.setAttribute('cx', anchors[k][0].toFixed(1));
-          c.setAttribute('cy', anchors[k][1].toFixed(1));
-          c.setAttribute('r', '4');
-          dots.appendChild(c);
-        }
-      }
-
-      if (reduced) {
-        line.style.strokeDasharray = 'none';
-        line.style.strokeDashoffset = '0';
-        return;
-      }
-      len = line.getTotalLength();
-      line.style.strokeDasharray = len + ' ' + len;
-      progress();
-    }
-
-    function progress() {
-      if (reduced || !len) return;
-      var r = tl.getBoundingClientRect();
-      // 0 when the timeline's top crosses two-thirds down the viewport,
-      // 1 when its bottom does.
-      var p = (window.innerHeight * 0.66 - r.top) / (r.height || 1);
-      p = Math.max(0, Math.min(1, p));
-      line.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
-    }
-
-    var raf = null;
-    function onScroll() {
-      if (raf) return;
-      raf = requestAnimationFrame(function () { raf = null; progress(); });
-    }
-
-    build();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', build);
-    // Opening a card changes the timeline height, so re-measure.
-    tl.addEventListener('toggle', function (e) {
-      var ch = e.target.closest && e.target.closest('.ep-chapter');
-      if (ch) ch.classList.toggle('is-open', e.target.open);
-      setTimeout(build, 0);
-    }, true);
-    // The Now card ships open, so reflect that before the first measure.
-    tl.querySelectorAll('.ep-node[open]').forEach(function (n) {
-      var ch = n.closest('.ep-chapter'); if (ch) ch.classList.add('is-open');
+    var items = [];
+    chapters.forEach(function (ch, i) {
+      var when = ch.querySelector('.ep-node__when');
+      var title = ch.querySelector('.ep-node__title');
+      if (!title) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ep-rail__i';
+      b.setAttribute('aria-current', 'false');
+      b.innerHTML = '<span class="ep-rail__w"></span><span class="ep-rail__t"></span>';
+      // textContent, not innerHTML: these strings come from the page's own
+      // headings and may carry entities we do not want re-parsed.
+      b.firstChild.textContent = when ? when.textContent.trim() : '';
+      b.lastChild.textContent = title.textContent.trim();
+      b.addEventListener('click', function () { show(i, true); });
+      rail.appendChild(b);
+      items.push({ btn: b, ch: ch });
     });
-    window.addEventListener('load', build);
-    if (window.ResizeObserver) new ResizeObserver(build).observe(tl);
+    if (!items.length) return;
+
+    function show(i, scroll) {
+      items.forEach(function (it, j) {
+        var on = j === i;
+        it.ch.classList.toggle('is-on', on);
+        it.btn.setAttribute('aria-current', on ? 'true' : 'false');
+        var node = it.ch.querySelector('.ep-node');
+        if (node) node.open = on;
+      });
+      var cur = items[i].btn;
+      // keep the active chip in view in the rail without yanking the page
+      if (cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: scroll ? 'smooth' : 'auto' });
+      if (scroll) {
+        var top = tl.getBoundingClientRect().top + window.scrollY - rail.offsetHeight - 12;
+        if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+
+    tl.classList.add('ep-tl--rail');
+    rail.hidden = false;
+    // Open on the flagship rather than on childhood: a portfolio should land on
+    // the work. Falls back to the first chapter if the title ever changes.
+    var first = 0;
+    items.forEach(function (it, i) {
+      if (/Jets and Capital/i.test(it.btn.textContent)) first = i;
+    });
+    show(first, false);
+
+    // a deep link to a chapter, or to anything inside one, opens that chapter
+    function openFromHash() {
+      var id = location.hash.slice(1); if (!id) return;
+      var el = document.getElementById(id) || tl.querySelector('[name="' + id + '"]');
+      if (!el) return;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].ch.contains(el)) { show(i, true); return; }
+      }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
   })();
   </script>
 
