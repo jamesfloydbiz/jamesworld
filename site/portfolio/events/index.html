@@ -116,12 +116,12 @@
     /* The one ask. The same button under the hero and at the foot, with
        nothing competing with it in either place. */
     .ep-ask {
-      display: inline-block; border: 1px solid var(--pf-forest); color: var(--pf-forest);
-      text-decoration: none; padding: 11px 20px;
+      display: inline-block; border: 1px solid var(--pf-forest); background: var(--pf-forest);
+      color: var(--pf-bg); text-decoration: none; padding: 11px 20px;
       font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .18em;
       text-transform: uppercase; transition: background .2s, color .2s, border-color .2s;
     }
-    .ep-ask:hover { background: var(--pf-forest); border-color: var(--pf-forest); color: var(--pf-bg); }
+    .ep-ask:hover { background: transparent; border-color: var(--pf-forest); color: var(--pf-forest); }
     .ep-ask:focus-visible { outline: 2px solid var(--pf-forest-ink); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .ep-ask { transition: none; } }
 
@@ -182,6 +182,11 @@
     .ep-tl--rail .ep-chapter__inner { width: 100% !important; margin-left: 0 !important; }
     .ep-tl--rail .ep-chapter { display: none; padding-top: 0; }
     .ep-tl--rail .ep-chapter.is-on { display: block; }
+    /* The covers were the closed card's teaser and the gallery was what you
+       got on opening it. Now that the chosen chapter is always open, the two
+       are the same photographs stacked twice. The gallery wins: it has the
+       captions. */
+    .ep-tl--rail .ep-covers { display: none; }
     /* The rail is the timeline, so it gets the screen: a filmstrip of chapter
        cards about two-thirds of the viewport tall. Once you scroll into a
        chapter it collapses to a thin bar, because a 60vh sticky header while
@@ -538,8 +543,10 @@
       </figure>
       <div style="order:-1;">
         <p class="ep-about__lede">You host the event, I run it.</p>
-        <p class="ep-about__p">Some people go to Stanford, work at Google, or go through the Navy Seals Hell week to be broken down and built up, I planned and produced parties.</p>
-        <p class="ep-about__p">My finals were opening locks with scissors, my projects were managing teams of volunteers, and my fitness tests were sleepless stints thinking on my feet.</p>
+        <p class="ep-about__p">Bringing people together has been my way of life since 2016, but back then it was small intimate groups of people.</p>
+        <p class="ep-about__p">When I was based in Seattle in 2023, I started volunteering, and worked my way up to the big leagues.</p>
+        <p class="ep-about__p">Since then I&rsquo;ve helped raise $200M+ in fundraising galas and investors events, thrown private jet hanger parties around the country, and ran summits with some of the biggest names in tech and media.</p>
+        <p class="ep-about__p">This portfolio is all the proof in one place. Email me.</p>
         <a class="ep-ask" href="mailto:jamesfloydbiz@gmail.com?subject=Your%20event">Email me about your event</a>
         <a class="ep-about__src" href="https://www.linkedin.com/in/jamesfloydl/" target="_blank" rel="noopener noreferrer" style="margin-left:22px;">LinkedIn &rarr;</a>
       </div>
