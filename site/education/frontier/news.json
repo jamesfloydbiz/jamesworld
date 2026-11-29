@@ -2,6 +2,78 @@
  {
   "kind": "study",
   "name": "Study",
+  "text": "Goodman & Nitkin (2026), EdWorkingPaper 26-1663",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1663",
+  "source": "https://edworkingpapers.com/ai26-1663"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Gupta (2026), EdWorkingPaper 26-1662",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1662",
+  "source": "https://edworkingpapers.com/ai26-1662"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Gupta (2026), EdWorkingPaper 26-1661",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1661",
+  "source": "https://edworkingpapers.com/ai26-1661"
+ },
+ {
+  "kind": "fact",
+  "name": "SchoolHouse Connection",
+  "text": "Report: About 1 in 32 public school students, nearly 1.6M, were identified as homeless in 2024-25, the highest share since reporting began in 2004-05 (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/more-students-are-homeless-as-districts-face-enrollment-and-budget-losses/875680/",
+  "source": "https://www.k12dive.com/news/more-students-are-homeless-as-districts-face-enrollment-and-budget-losses/875680/"
+ },
+ {
+  "kind": "fact",
+  "name": "EdTrust and AdvancED Equity",
+  "text": "Report: Preschool out-of-school suspensions rose 67% from 2021-22 to 2023-24 while district preschool enrollment grew 12%, per federal civil rights data (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/increases-in-pre-k-suspensions-expulsions-alarm-advocates/875526/",
+  "source": "https://www.k12dive.com/news/increases-in-pre-k-suspensions-expulsions-alarm-advocates/875526/"
+ },
+ {
+  "kind": "fact",
+  "name": "Texas Sports Academy",
+  "text": "Vouchers: Largest recipient of Texas Education Freedom Account funds so far, $6.5M as of Oct 30, more than twice the next school (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "/education/frontier/#texas-sports-academy",
+  "source": "https://www.texastribune.org/2026/11/21/texas-school-vouchers-alpha-sports-academy-ai/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Government Accountability Office",
+  "text": "Report: Fewer than half of students in five selected states were kindergarten-ready in 2023-24 or 2024-25 (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/fewer-than-half-of-students-are-kindergarten-ready-gao-says/875103/",
+  "source": "https://www.k12dive.com/news/fewer-than-half-of-students-are-kindergarten-ready-gao-says/875103/"
+ },
+ {
+  "kind": "fact",
+  "name": "Harvard Center for Education Policy Research",
+  "text": "Study: Lockable-pouch phone bans tied to math and reading gains of one to two extra weeks of instruction a year, across 3.3M+ students in 4,600 schools (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/are-strict-school-cellphone-bans-working/874941/",
+  "source": "https://www.k12dive.com/news/are-strict-school-cellphone-bans-working/874941/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
   "text": "Gupta (2026), EdWorkingPaper 26-1660",
   "date": "2026",
   "self_reported": false,
