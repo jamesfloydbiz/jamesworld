@@ -187,11 +187,10 @@
        chapter it collapses to a thin bar, because a 60vh sticky header while
        you are trying to read is no use to anyone. */
     .ep-rail {
-      position: sticky; top: 0; z-index: 5; display: flex; gap: 1px;
+      position: relative; z-index: 5; display: flex; gap: 1px;
       overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
       background: var(--pf-border-med);
       border: 1px solid var(--pf-border-med); margin-bottom: 22px;
-      transition: height .22s ease;
       height: clamp(300px, 62vh, 560px);
     }
     .ep-rail::-webkit-scrollbar { display: none; }
@@ -241,14 +240,6 @@
     }
     .ep-rail__i[aria-current="true"] .ep-rail__w { color: var(--pf-bg); opacity: .72; }
     .ep-rail__i[aria-current="true"] .ep-rail__t { color: var(--pf-bg); }
-    /* collapsed, once a chapter is being read */
-    .ep-rail.is-stuck { height: 60px; }
-    .ep-rail.is-stuck .ep-rail__img { display: none; }
-    .ep-rail.is-stuck .ep-rail__cap { padding: 10px 16px 6px; }
-    .ep-rail.is-stuck .ep-rail__tick { height: 13px; }
-    .ep-rail.is-stuck .ep-rail__tick::after { top: 2px; }
-    .ep-rail.is-stuck .ep-rail__i { width: 152px; }
-    .ep-rail.is-stuck .ep-rail__i[aria-current="true"] { background: var(--pf-fg); }
     @media (prefers-reduced-motion: reduce) { .ep-rail { transition: none; } }
     @media (max-width: 700px) {
       .ep-rail { height: clamp(260px, 52vh, 420px); }
@@ -1451,11 +1442,11 @@
       // keep the active chip in view in the rail without yanking the page
       if (cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: scroll ? 'smooth' : 'auto' });
       if (scroll) {
-        // Go down to the chapter. The rail is collapsed by the time you land,
-        // so leave room for the short bar rather than the full filmstrip.
+        // Go down to the chapter. Nothing is pinned at the top any more, so
+        // this just needs a little breathing room above the card.
         var ch = items[i].ch;
         window.requestAnimationFrame(function () {
-          var y = ch.getBoundingClientRect().top + window.scrollY - 72;
+          var y = ch.getBoundingClientRect().top + window.scrollY - 24;
           window.scrollTo({ top: y, behavior: 'smooth' });
         });
       }
@@ -1483,21 +1474,6 @@
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
 
-    // Collapse the filmstrip to a bar once it sticks, so reading a chapter is
-    // not done through a letterbox. A sentinel above it is cheaper and steadier
-    // than measuring the rail's own position on every scroll.
-    var mark = document.createElement('div');
-    mark.setAttribute('aria-hidden', 'true');
-    mark.style.cssText = 'position:absolute;top:0;height:1px;width:1px';
-    tl.style.position = 'relative';
-    tl.insertBefore(mark, rail);
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(function (e) {
-        // scrolled PAST the mark, not merely "mark is off screen" — otherwise
-        // the strip starts collapsed while it is still below the fold
-        rail.classList.toggle('is-stuck', e[0].boundingClientRect.top < 0);
-      }, { threshold: 0 }).observe(mark);
-    }
   })();
   </script>
 
