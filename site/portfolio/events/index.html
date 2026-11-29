@@ -31,6 +31,8 @@
       --pf-border: rgba(0,0,0,0.1);
       --pf-border-med: rgba(0,0,0,0.15);
       --pf-green: #4A5D23;
+      --pf-forest: #2A5134;
+      --pf-forest-ink: #1F3D27;
       --pf-brown: #6B4C3B;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -114,13 +116,13 @@
     /* The one ask. The same button under the hero and at the foot, with
        nothing competing with it in either place. */
     .ep-ask {
-      display: inline-block; border: 1px solid var(--pf-fg); color: var(--pf-fg);
+      display: inline-block; border: 1px solid var(--pf-forest); color: var(--pf-forest);
       text-decoration: none; padding: 11px 20px;
       font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .18em;
-      text-transform: uppercase; transition: background .2s, color .2s;
+      text-transform: uppercase; transition: background .2s, color .2s, border-color .2s;
     }
-    .ep-ask:hover { background: var(--pf-fg); color: var(--pf-bg); }
-    .ep-ask:focus-visible { outline: 2px solid var(--pf-brown); outline-offset: 3px; }
+    .ep-ask:hover { background: var(--pf-forest); border-color: var(--pf-forest); color: var(--pf-bg); }
+    .ep-ask:focus-visible { outline: 2px solid var(--pf-forest-ink); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .ep-ask { transition: none; } }
 
     /* Reference cards. These used to scroll. A quote you cannot finish reading
@@ -404,10 +406,10 @@
     }
     .ep-src {
       display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
-      letter-spacing: .18em; text-transform: uppercase; color: var(--pf-brown);
+      letter-spacing: .18em; text-transform: uppercase; color: var(--pf-forest);
       text-decoration: none; margin-top: 4px;
     }
-    .ep-src:hover { text-decoration: underline; }
+    .ep-src:hover { text-decoration: underline; color: var(--pf-forest-ink); }
     .ep-stats {
       display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 4px 0 18px;
       padding: 14px 0; border-top: 1px solid var(--pf-border); border-bottom: 1px solid var(--pf-border);
