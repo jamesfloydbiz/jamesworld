@@ -153,16 +153,6 @@
 
     /* ── Timeline ───────────────────────────────────────────── */
     .ep-tl { position: relative; margin-top: 24px; }
-    /* The winding path. preserveAspectRatio="none" stretches the viewBox to the
-       timeline's real height; non-scaling-stroke keeps the line hairline-thin
-       no matter how far it is stretched. */
-    .ep-tl__svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 0;
-    }
-    .ep-tl__line { fill: none; stroke: var(--pf-fg); stroke-width: 1; opacity: .45; }
-    .ep-tl__dot { fill: var(--pf-bg); stroke: var(--pf-fg); stroke-width: 1; opacity: .55; }
-    .ep-tl__line--draw { transition: stroke-dashoffset .1s linear; }
 
     .ep-chapter { position: relative; z-index: 1; padding: 11px 0; }
     .ep-chapter__inner { width: 100%; }
@@ -178,7 +168,6 @@
        .ep-tl--rail, so with JavaScript off the page stays the vertical
        timeline it has always been. */
     .ep-tl--rail { padding-left: 0 !important; }
-    .ep-tl--rail .ep-tl__svg { display: none; }
     .ep-tl--rail .ep-chapter__inner { width: 100% !important; margin-left: 0 !important; }
     .ep-tl--rail .ep-chapter { display: none; padding-top: 0; }
     .ep-tl--rail .ep-chapter.is-on { display: block; }
@@ -472,8 +461,6 @@
     @media (prefers-reduced-motion: reduce) { .ep-logos__row img { transition: none; } }
 
     /* Growing-up chapter reads quieter than the working chapters. */
-    .ep-chapter--soft .ep-node { border-style: dashed; }
-    .ep-chapter--soft .ep-node__when { color: var(--pf-muted); }
 
     /* ── Explore / footer ───────────────────────────────────── */
     .ep-explore { display: grid; grid-template-columns: 1fr; gap: 1px; margin-top: 10px; }
@@ -496,7 +483,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .ep-covers img, .ep-node { transition: none; }
-      .ep-tl__line--draw { transition: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -600,13 +586,9 @@
 
     <div class="ep-tl" id="ep-tl">
       <nav class="ep-rail" id="ep-rail" aria-label="Timeline" hidden></nav>
-      <svg class="ep-tl__svg" id="ep-tl-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path id="ep-tl-line" class="ep-tl__line ep-tl__line--draw" d=""></path>
-        <g id="ep-tl-dots"></g>
-      </svg>
 
       <!-- 1. GROWING UP -->
-      <section class="ep-chapter ep-chapter--soft">
+      <section class="ep-chapter">
         <div class="ep-chapter__inner">
           <details class="ep-node" id="growing-up">
             <summary>
@@ -617,7 +599,7 @@
               </div>
               <div class="ep-node__head">
                 <p class="ep-node__when">2012 &ndash; 2020</p>
-                <h2 class="ep-node__title">Growing up</h2>
+                <h2 class="ep-node__title">Early Experience</h2>
                 <p class="ep-node__where">Yolo County</p>
                 <p class="ep-node__more"><span>Read</span></p>
               </div>
@@ -630,7 +612,7 @@
                 <div class="ep-gal">
                   <figure><img src="/pictures/friendship-day-2020.jpg" alt="The Friendship Day crew in tie-dye shirts" loading="lazy" decoding="async"><figcaption>Friendship Day &middot; 7 Mar 2020</figcaption></figure>
                 </div>
-                <p class="ep-p">Helped run a 37-year-old club called Friendship Day. Voted best to bring home to parents AND most likely to win The Bachelor. Ran a 5-minute mile. Got the principal in trouble. Moved GPA from 2.8 to 4.0.</p>
+                <p class="ep-p">Helped run a 37-year-old club called Friendship Day.</p>
               </div>
 
               <div class="ep-fn">
@@ -669,8 +651,8 @@
               </div>
               <div class="ep-node__head">
                 <p class="ep-node__when">May 2023 &ndash; Dec 2024</p>
-                <h2 class="ep-node__title">The Seattle galas</h2>
-                <p class="ep-node__where">Montero Productions &middot; Seattle, WA</p>
+                <h2 class="ep-node__title">Montero Productions</h2>
+                <p class="ep-node__where">Gala &amp; special event operations &middot; Seattle, WA</p>
                 <p class="ep-node__more"><span>Read</span></p>
               </div>
             </summary>
@@ -1001,7 +983,7 @@
               </div>
               <div class="ep-node__head">
                 <p class="ep-node__when">March 2026</p>
-                <h2 class="ep-node__title">The secret garden party</h2>
+                <h2 class="ep-node__title">SXSW Garden Party</h2>
                 <p class="ep-node__where">Andrew&rsquo;s Mixers &middot; A-Team, 1 of 14 &middot; SXSW, Austin</p>
                 <p class="ep-node__more"><span>Read</span></p>
               </div>
@@ -1117,7 +1099,7 @@
               </div>
               <div class="ep-node__head">
                 <p class="ep-node__when">June 2026</p>
-                <h2 class="ep-node__title">Andrew Yeung&rsquo;s Extravaganza</h2>
+                <h2 class="ep-node__title">Andrew Yeung&rsquo;s Tech Extravaganza</h2>
                 <p class="ep-node__where">New York, NY &middot; 2pm to midnight</p>
                 <p class="ep-node__more"><span>Read</span></p>
               </div>
@@ -1242,24 +1224,14 @@
       <p class="ep-label" style="margin-bottom:16px;">&sect; My references</p>
       <div class="ep-refs__grid">
           <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;Thank you for your leadership! You were so composed yet fiercely dedicated to making sure each one of us had such a valuable experience despite so many things being thrown your way. Grateful to have met you!&rdquo;</p>
-            <p class="ep-ref__who">Reena Shah</p>
-            <p class="ep-ref__role">Paid Media &amp; Strategy @ Risepoint &middot; Co-Founder, Chicago AI Forge<br>Outliers Summit</p>
+            <p class="ep-ref__q">&ldquo;I&rsquo;ve been running events for over 10 years and have managed 150 direct reports over my career, and James is one of the best people I&rsquo;ve ever worked with. He&rsquo;s extremely dedicated, a true team player, and just a great guy with a go-hard attitude. When we ran Outlier Summit for 1,200 people, James took over day two completely and managed every floor activation and task, and everything ran smoothly.&rdquo;</p>
+            <p class="ep-ref__who">Maks Lepokhin</p>
+            <p class="ep-ref__role">Head of Events &amp; Design, Andrew&rsquo;s Mixers &amp; fibe<br>Outliers Summit</p>
           </blockquote>
           <blockquote class="ep-ref">
             <p class="ep-ref__q">&ldquo;james &mdash; you were the mvp&rdquo;</p>
             <p class="ep-ref__who">Andrew Yeung</p>
-            <p class="ep-ref__role">Gathering extraordinary people &amp; angel investing &middot; x-Google, Meta<br>SXSW Secret Garden Party</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;James killed it!! If anyone wants to learn how to stand out in a volunteer crowd, reach out to James Floyd.&rdquo;</p>
-            <p class="ep-ref__who">Vitoria Okuyama</p>
-            <p class="ep-ref__role">Ex pro tennis player &middot; Ex IB @ Citi<br>SXSW Secret Garden Party</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;James, you are a superstar. Your hard work and willingness to go above and beyond will take you a LONG WAY.&rdquo;</p>
-            <p class="ep-ref__who">Danielle Raskin</p>
-            <p class="ep-ref__role">Curating experiences, community &amp; connection<br>SXSW Secret Garden Party</p>
+            <p class="ep-ref__role">Gathering extraordinary people &amp; angel investing &middot; x-Google, Meta<br>SXSW Garden Party</p>
           </blockquote>
           <blockquote class="ep-ref">
             <p class="ep-ref__q">&ldquo;James Floyd is your guy. The best by a wide margin at driving the intersection between function, execution, and relationship.&rdquo;</p>
@@ -1267,40 +1239,15 @@
             <p class="ep-ref__role">Family Office Advisor &middot; Investor Relations at Jets &amp; Capital</p>
           </blockquote>
           <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;I&rsquo;ve got to know James Floyd over the past year and can vouch for his talent, creativity, work ethic, and connecting skills plus many more.&rdquo;</p>
-            <p class="ep-ref__who">Austin Moss</p>
-            <p class="ep-ref__role">Met through Jets and Capital</p>
+            <p class="ep-ref__q">&ldquo;Thank you for your leadership! You were so composed yet fiercely dedicated to making sure each one of us had such a valuable experience despite so many things being thrown your way. Grateful to have met you!&rdquo;</p>
+            <p class="ep-ref__who">Reena Shah</p>
+            <p class="ep-ref__role">Paid Media &amp; Strategy @ Risepoint &middot; Co-Founder, Chicago AI Forge<br>Outliers Summit</p>
           </blockquote>
           <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;James really is the best. He knows the space so well, always provides unique insights and perspectives, and knows how to curate advice based on the individuality of the project at hand.&rdquo;</p>
-            <p class="ep-ref__who">Vanessa Rothmeyer</p>
-            <p class="ep-ref__role">Yogi and Creator &middot; On an event James helped build</p>
+            <p class="ep-ref__q">&ldquo;James killed it!! If anyone wants to learn how to stand out in a volunteer crowd, reach out to James Floyd.&rdquo;</p>
+            <p class="ep-ref__who">Vitoria Okuyama</p>
+            <p class="ep-ref__role">Ex pro tennis player &middot; Ex IB @ Citi<br>SXSW Garden Party</p>
           </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;Thank you for being the person who says yes and figures it out.&rdquo;</p>
-            <p class="ep-ref__who">Lauren Sawyer</p>
-            <p class="ep-ref__role">Community Builder &middot; Events @ Duel<br>On a house show thrown on her rooftop</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;James you have been a major blessing to me and to the team and I know I&rsquo;m not the only one who shares that.&rdquo;</p>
-            <p class="ep-ref__who">Caleb Guilliams</p>
-            <p class="ep-ref__role">Founder, BetterWealth &middot; Dec 2025</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;I was like &mdash; this kid is different. This kid is special.&rdquo;</p>
-            <p class="ep-ref__who">Dom Rufran</p>
-            <p class="ep-ref__role">President of BetterWealth &middot; Ex-NFL Player</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;One of the coolest dudes in existence, cool to watch and learn from you and your pursuit of growth.&rdquo;</p>
-            <p class="ep-ref__who">Lauren Hansen</p>
-            <p class="ep-ref__role">Worked together at Jets and Capital</p>
-          </blockquote>
-        <blockquote class="ep-ref">
-          <p class="ep-ref__q">&ldquo;Always impressed with you&rdquo;</p>
-          <p class="ep-ref__who">Courtney Kreitzer</p>
-          <p class="ep-ref__role">Product @ Guardian Life &middot; Community Builder<br>Jets and Capital hangar party</p>
-        </blockquote>
       </div>
       <p class="ep-refs__hint">Scroll &rarr; &middot; <a href="/references/" style="color:var(--pf-brown);text-decoration:none;">All references</a></p>
     </section>
@@ -1394,11 +1341,11 @@
     // some covers are the wrong picture of the right event, and some crop
     // James out of frame. src overrides the picture, pos the crop.
     var CARD = {
-      'Growing up':              { pos: 'right' },
-      'The secret garden party': { src: '/pictures/events/sxsw-garden-aerial.jpg' },
+      'Early Experience':        { pos: 'right' },
+      'SXSW Garden Party':       { src: '/pictures/events/sxsw-garden-aerial.jpg' },
       'Outliers Summit':         { src: '/pictures/events/outliers-crew-3.jpg', pos: '72% center' },
       'New York':                { src: '/pictures/james-events-portrait.jpg', pos: 'center 22%' },
-      'Andrew Yeung\u2019s Extravaganza': { src: '/pictures/events/yeung-extravaganza.jpg' }
+      'Andrew Yeung\u2019s Tech Extravaganza': { src: '/pictures/events/yeung-extravaganza.jpg' }
     };
 
     var items = [];
