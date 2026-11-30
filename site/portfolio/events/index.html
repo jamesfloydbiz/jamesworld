@@ -574,9 +574,9 @@
           <img class="l-fibe" src="/logos/fibe.svg" alt="fibe" loading="lazy" decoding="async">
           <span class="ep-logos__card">fibe<small>Visit site &rarr;</small></span>
         </a>
-        <a class="ep-logos__m" href="https://the-quarter-life.mn.co" target="_blank" rel="noopener noreferrer">
+        <a class="ep-logos__m" href="#qlc">
           <img class="l-qlc" src="/logos/qlc.png" alt="QLC &mdash; Quarter Life Crisis" loading="lazy" decoding="async">
-          <span class="ep-logos__card">QLC<small>Visit site &rarr;</small></span>
+          <span class="ep-logos__card">QLC<small>See the summit &rarr;</small></span>
         </a>
       </div>
     </section>
@@ -1104,7 +1104,7 @@
       </section>
 
       <!-- 7. QLC SUMMIT -->
-      <section class="ep-chapter">
+      <section class="ep-chapter" id="qlc">
         <div class="ep-chapter__inner">
           <details class="ep-node">
             <summary>
@@ -1560,6 +1560,14 @@
       }
     }
     window.addEventListener('hashchange', openFromHash);
+    // Clicking a link to the hash you are already on fires no hashchange, so
+    // the second click on the QLC logo would do nothing. Catch the click too.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (id && '#' + id === location.hash) { e.preventDefault(); openFromHash(); }
+    });
     openFromHash();
 
   })();
