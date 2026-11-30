@@ -341,14 +341,18 @@
     .ep-gal--lg { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .ep-gal--lg img { aspect-ratio: 3 / 2; }
 
-    /* Recap films. One cut is landscape and two are vertical, so the landscape
-       one takes the full width rather than being cropped to match a neighbour.
+    /* Recap films. Where a cut is landscape it takes the full width rather than
+       being cropped to match a vertical neighbour.
        width/height on the <video> hand the browser the ratio up front, so the
        page does not jump when a poster loads. */
     .ep-vid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;
       margin: 4px 0 18px; justify-items: center;
     }
+    /* Jets has three vertical cuts under its landscape one. Two columns left
+       the third stranded on a row of its own, so that block runs three up. */
+    .ep-vid--3up { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 860px) { .ep-vid--3up { grid-template-columns: 1fr 1fr; } }
     .ep-vid > .ep-vid--wide { grid-column: 1 / -1; justify-self: stretch; }
     .ep-vid figure { margin: 0; background: #17130e; max-width: 100%; }
     .ep-vid video { display: block; max-width: 100%; height: auto; }
@@ -356,11 +360,12 @@
     /* Left alone, a vertical cut runs taller than the window. Capped, the pair
        sits beside each other at a height the page can hold. */
     .ep-vid figure:not(.ep-vid--wide) video { max-height: 520px; width: auto; }
+    .ep-vid--3up figure:not(.ep-vid--wide) video { max-height: 440px; }
     .ep-vid figcaption {
       font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: .12em;
       text-transform: uppercase; color: var(--pf-muted); padding: 5px 2px 0;
     }
-    @media (max-width: 560px) { .ep-vid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .ep-vid, .ep-vid--3up { grid-template-columns: 1fr; } }
 
     .ep-playbook { display: grid; gap: 10px; }
     /* A single frame sitting inside a story, not in a strip. */
@@ -404,15 +409,6 @@
       text-decoration: none; margin-top: 4px;
     }
     .ep-src:hover { text-decoration: underline; color: var(--pf-forest-ink); }
-    .ep-stats {
-      display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 4px 0 18px;
-      padding: 14px 0; border-top: 1px solid var(--pf-border); border-bottom: 1px solid var(--pf-border);
-    }
-    .ep-stat__v { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.15rem; line-height: 1; }
-    .ep-stat__k {
-      font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--pf-muted); margin-top: 5px; line-height: 1.5;
-    }
 
     /* Now is the destination: centred, full width, heavier rule. */
     @media (min-width: 880px) {
@@ -749,12 +745,6 @@
               <p class="ep-lead">Keiretsu Forum was the largest and most active Angel Investor group in the world. During my time there we raised $100M+ for startups and worked with over 6000+ unique investors.</p>
               <p class="ep-p">This is where I got into the full end-to-end of planning events. I was a part of planning, organizing, and especially the operations for small social events of 30-60 people up to our Bi-Annual Expo at microsoft with 2000+ registrants.</p>
               <p class="ep-p">My work helped double the investor activity by transitioning events from virtual to in person, kept our events on schedule, and ensured our teams of up to 20 people worked seamlessly to solve problems.</p>
-              <div class="ep-stats">
-                <div><p class="ep-stat__v">~2,000</p><p class="ep-stat__k">Family offices &amp;<br>qualified individuals</p></div>
-                <div><p class="ep-stat__v">900+</p><p class="ep-stat__k">Attendees &mdash; teams<br>led in event ops</p></div>
-                <div><p class="ep-stat__v">2&times;</p><p class="ep-stat__k">Investment interest,<br>virtual &rarr; in person</p></div>
-                <div><p class="ep-stat__v">$100M+</p><p class="ep-stat__k">Per year into<br>startups, 23-person team</p></div>
-              </div>
               <div class="ep-fn">
                 <p class="ep-fn__h">Media</p>
                 <details class="ep-media">
@@ -824,14 +814,6 @@
                 </div>
                 </details>
               </div>
-
-
-              <div class="ep-stats">
-                <div><p class="ep-stat__v">100k+</p><p class="ep-stat__k">Views from a podcast<br>studio I built</p></div>
-                <div><p class="ep-stat__v">30 hrs/wk</p><p class="ep-stat__k">Saved by automating<br>content production</p></div>
-                <div><p class="ep-stat__v">Bottom 30% &rarr; top 1%</p><p class="ep-stat__k">Website, technically</p></div>
-              </div>
-
               <div class="ep-fn">
                 <p class="ep-fn__h">The Life Insurance Summit</p>
                 <h3 class="ep-story__h">Caleb Guilliams put people&rsquo;s faces on socks and it grew his business.</h3>
@@ -865,7 +847,7 @@
                 <figure><img src="/pictures/IMG_2610.jpeg" alt="The room on the last night, Miami, 4 May 2025" loading="lazy" decoding="async"></figure>
               </div>
               <div class="ep-node__head">
-                <p class="ep-node__when">Sep 2023 volunteer &middot; Jan 2025 &ndash; Nov 2026 producer</p>
+                <p class="ep-node__when">Sep 2024 volunteer &middot; Jan 2025 &ndash; Nov 2026 producer</p>
                 <h2 class="ep-node__title">Jets and Capital</h2>
                 <p class="ep-node__where">SLC &middot; Vegas &middot; Miami &middot; New York &middot; San Francisco</p>
                 <p class="ep-node__more"><span>Read</span></p>
@@ -876,12 +858,6 @@
               <p class="ep-p">I began as a volunteer, but soon found valuable problems to solve and moved into a senior production role.</p>
               <p class="ep-p">During my time there I managed everything from executive protection of Senators, Governors, and Billionaires to Vendor Logistics and Staff Logistics for million dollar events.</p>
               <p class="ep-p">I did events in 5 cities with thousands of unique guests and an avg of $1T in AUM each event.</p>
-              <div class="ep-stats">
-                <div><p class="ep-stat__v">$400B&ndash;$2T+</p><p class="ep-stat__k">Cumulative AUM<br>in the room</p></div>
-                <div><p class="ep-stat__v">5</p><p class="ep-stat__k">Cities</p></div>
-                <div><p class="ep-stat__v">~103</p><p class="ep-stat__k">Days at events<br>in 2025</p></div>
-                <div><p class="ep-stat__v">500</p><p class="ep-stat__k">Guests re-contacted<br>in 24 hours</p></div>
-              </div>
               <div class="ep-fn">
                 <p class="ep-fn__h">References</p>
                 <div class="ep-refs__grid ep-refs__grid--in">
@@ -912,7 +888,7 @@
                 <p class="ep-fn__h">Media</p>
                 <details class="ep-media" open>
                   <summary>Sizzle reels <span>4</span></summary>
-                  <div class="ep-vid">
+                  <div class="ep-vid ep-vid--3up">
                 <figure class="ep-vid--wide">
                   <video controls preload="none" playsinline width="1276" height="720" poster="/video/jc-sf-recap-poster.jpg">
                     <source src="/video/jc-sf-recap.mp4" type="video/mp4">
@@ -970,6 +946,7 @@
               <div class="ep-fn">
                 <p class="ep-fn__h">The run of show</p>
                 <ul class="ep-ul">
+                  <li><strong>Sep 2024 &mdash; Salt Lake City.</strong> <a class="ep-src" style="margin:0;" href="https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7247338712768880640" target="_blank" rel="noopener noreferrer">Recap &rarr;</a></li>
                   <li><strong>Nov 2024 &mdash; Provo, Utah.</strong></li>
                   <li><strong>Feb 2025 &mdash; Vegas.</strong> <a class="ep-src" style="margin:0;" href="https://www.instagram.com/p/DFl_5BnJl7c/" target="_blank" rel="noopener noreferrer">Instagram &rarr;</a></li>
                   <li><strong>May 2025 &mdash; Miami,</strong> Trump Doral. <a class="ep-src" style="margin:0;" href="https://www.instagram.com/p/DJqNwQ4s49j/" target="_blank" rel="noopener noreferrer">Instagram &rarr;</a></li>
@@ -1348,11 +1325,6 @@
               </div>
 
               <!-- James: the lede for this one -->
-
-              <div class="ep-stats">
-                <div><p class="ep-stat__v">1,200</p><p class="ep-stat__k">People in the room</p></div>
-                <div><p class="ep-stat__v">Day 2</p><p class="ep-stat__k">Taken over<br>end to end</p></div>
-              </div>
             </div>
           </details>
         </div>
