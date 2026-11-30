@@ -21,6 +21,146 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="/css/site.css">
+  <!-- The resume reads light, and only the resume. The rest of the site is a
+       dark portfolio you look at; this is a document someone reads closely,
+       often prints, and sometimes reads twice. White-on-black halates on a
+       long body of text and is unusable on paper, so this page overrides the
+       theme variables for itself. Nothing here changes markup, headings,
+       landmarks or the JSON-LD, so crawlers see exactly what they saw before. -->
+  <style>
+    :root {
+      /* Not pure #fff on pure #000 — that pairing is the highest-glare
+         combination there is. A hair of warmth off each end, which also
+         matches the paper feel of the portfolio pages. */
+      --bg: #fdfcfa;
+      --fg: #17150f;
+      --card-bg: #ffffff;
+      --secondary-bg: hsl(38 22% 94%);
+      --muted-bg: hsl(38 16% 90%);
+      --border: hsl(38 12% 86%);
+
+      /* The ramp is black-on-white now, so it cannot be a straight port: at
+         0.40 alpha black on white is 2.9:1 and fails WCAG AA. Every step that
+         site.css uses for *text* is floored at 0.55 (4.8:1); the steps below
+         it are hairlines and underlines, never text. */
+      --fg-90: hsl(40 8% 6% / 0.92);
+      --fg-85: hsl(40 8% 6% / 0.87);
+      --fg-80: hsl(40 8% 6% / 0.82);
+      --fg-75: hsl(40 8% 6% / 0.77);
+      --fg-70: hsl(40 8% 6% / 0.72);
+      --fg-65: hsl(40 8% 6% / 0.68);
+      --fg-60: hsl(40 8% 6% / 0.64);
+      --fg-55: hsl(40 8% 6% / 0.60);
+      --fg-50: hsl(40 8% 6% / 0.58);
+      --fg-45: hsl(40 8% 6% / 0.56);
+      --fg-40: hsl(40 8% 6% / 0.60);   /* the Menu button: 0.55 lands at 4.17:1, under AA */
+      --fg-35: hsl(40 8% 6% / 0.42);
+      --fg-30: hsl(40 8% 6% / 0.28);
+      --fg-25: hsl(40 8% 6% / 0.22);
+      --fg-20: hsl(40 8% 6% / 0.16);
+      --fg-15: hsl(40 8% 6% / 0.13);
+      --fg-12: hsl(40 8% 6% / 0.10);
+
+      /* The accents were tuned to glow on black. On white they vanish. */
+      --green: hsl(152 38% 27%);
+      --green-70: hsl(152 38% 27% / 0.70);
+      --green-30: hsl(152 38% 27% / 0.30);
+      --green-12: hsl(152 38% 27% / 0.12);
+      --brown: hsl(26 42% 34%);
+      --brown-70: hsl(26 42% 34% / 0.70);
+      --brown-45: hsl(26 42% 34% / 0.45);
+      --brown-15: hsl(26 42% 34% / 0.15);
+    }
+
+    /* The logo is a white-filled SVG. Invisible on white. */
+    .site-header__logo img { filter: invert(1); }
+    /* The nav overlay hardcodes a black scrim in site.css. */
+    .site-nav { background: hsl(40 20% 99% / 0.975); }
+
+    /* Monospace is the site's voice, but it is 15-20% slower to read and far
+       wider per character — it is why this page ran to ten thousand pixels.
+       Prose goes to Lora, which the site already loads. Mono stays on
+       everything that is a label rather than a sentence. */
+    body { font-family: var(--font-serif); font-size: 17px; line-height: 1.65; }
+    .page-title, .section-heading, .tag, .card-label,
+    .site-header__menu-btn, .site-nav__link, .site-nav__sub-link { font-family: var(--font-mono); }
+    h3 { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; letter-spacing: -0.005em; }
+
+    /* 56rem of 17px serif is well over 100 characters a line. */
+    .page-content { max-width: 48rem; }
+
+    /* Forty-three bordered boxes on white read as a form to fill in. Cards
+       become paper on paper: white on the warm page, hairline edge, no hover
+       border flicker while you are trying to read down the page. */
+    .card { background: var(--card-bg); padding: 1.15rem 1.25rem; }
+    .card:hover { border-color: var(--border); }
+    .tag { font-size: 0.72rem; letter-spacing: 0.04em; white-space: nowrap; }
+    .divider { margin: 2.25rem 0; }
+    .section-heading { font-size: 0.95rem; color: var(--fg-70); }
+    li { margin-bottom: 0.3rem; }
+    li:last-child { margin-bottom: 0; }
+
+    /* site.css strips list markers site-wide, which is right for its card
+       grids and wrong here: without a marker a resume bullet reads as a loose
+       paragraph and the eye cannot count the points. */
+    .page-content ul { list-style: disc; }
+    .page-content li { display: list-item; }
+    /* The 1.9 line-height is an inline attribute on forty-odd lists. It was
+       set for monospace; serif at 17px does not need that much air, and the
+       page was running past ten thousand pixels. !important rather than
+       rewriting every tag by hand. */
+    .page-content ul { line-height: 1.62 !important; }
+
+    /* A document this long needs a way in. Sticky under the site header,
+       scrolls sideways on a phone, gone in print. */
+    .resume-jump {
+      position: sticky; top: var(--nav-h); z-index: 20;
+      display: flex; gap: 1.15rem; overflow-x: auto; scrollbar-width: none;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0; margin-bottom: 1.5rem;
+    }
+    .resume-jump::-webkit-scrollbar { display: none; }
+    .resume-jump a {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg-60); white-space: nowrap;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .resume-jump a:hover { color: var(--fg); }
+    /* Anchored headings land under the sticky bar without it. */
+    .section-heading { scroll-margin-top: calc(var(--nav-h) + 56px); }
+
+    /* Print / Save as PDF. A resume is printed, and the page had no print
+       rules at all — Cmd+P gave you the nav, the menu button and the footer
+       call to action. */
+    .resume-print {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg-70);
+      border: 1px solid var(--border); padding: 0.5rem 0.85rem; background: #fff;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .resume-print:hover { border-color: var(--fg-45); color: var(--fg); }
+
+    @media print {
+      :root { --bg: #fff; --card-bg: #fff; --border: hsl(0 0% 80%); }
+      @page { margin: 14mm 12mm; }
+      .site-header, .site-nav, .resume-print, .resume-jump, .btn-row { display: none !important; }
+      .page { padding-top: 0; min-height: 0; }
+      .page-content { max-width: none; padding: 0; }
+      body { font-size: 10.5pt; line-height: 1.45; }
+      .anim-fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .card, section, li { break-inside: avoid; page-break-inside: avoid; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .card { padding: 0.6rem 0.75rem; }
+      .divider { margin: 1rem 0; }
+      a { text-decoration: none; }
+    }
+
+    /* Someone who has asked their system for less motion should not have to
+       sit through a staged fade before they can read a resume. */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,9 +229,24 @@
           <a href="mailto:jamesfloydbiz@gmail.com" class="text-link">jamesfloydbiz@gmail.com</a>
           <a href="https://www.linkedin.com/in/jamesfloydl/" class="text-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/jamesfloydl ↗</a>
         </p>
+        <p style="margin-top:1rem;">
+          <button type="button" class="resume-print" onclick="window.print()">Print / Save as PDF</button>
+        </p>
       </header>
 
-      <div class="divider"></div>
+      <nav class="resume-jump" aria-label="Resume sections">
+        <a href="#summary-heading">Summary</a>
+        <a href="#skills-heading">Skills</a>
+        <a href="#highlights-heading">Highlights</a>
+        <a href="#education-work-heading">Youth work</a>
+        <a href="#experience-heading">Experience</a>
+        <a href="#volunteering-heading">Volunteering</a>
+        <a href="#certifications-heading">Certifications</a>
+        <a href="#projects-heading">Projects</a>
+        <a href="#formal-education-heading">Education</a>
+        <a href="#notable-heading">Honors</a>
+      </nav>
+
 
       <!-- Summary -->
       <section aria-labelledby="summary-heading" style="margin-bottom:2rem;">
