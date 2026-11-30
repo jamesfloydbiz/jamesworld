@@ -341,14 +341,18 @@
     .ep-gal--lg { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .ep-gal--lg img { aspect-ratio: 3 / 2; }
 
-    /* Recap films. One cut is landscape and two are vertical, so the landscape
-       one takes the full width rather than being cropped to match a neighbour.
+    /* Recap films. Where a cut is landscape it takes the full width rather than
+       being cropped to match a vertical neighbour.
        width/height on the <video> hand the browser the ratio up front, so the
        page does not jump when a poster loads. */
     .ep-vid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;
       margin: 4px 0 18px; justify-items: center;
     }
+    /* Jets has three vertical cuts under its landscape one. Two columns left
+       the third stranded on a row of its own, so that block runs three up. */
+    .ep-vid--3up { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 860px) { .ep-vid--3up { grid-template-columns: 1fr 1fr; } }
     .ep-vid > .ep-vid--wide { grid-column: 1 / -1; justify-self: stretch; }
     .ep-vid figure { margin: 0; background: #17130e; max-width: 100%; }
     .ep-vid video { display: block; max-width: 100%; height: auto; }
@@ -356,11 +360,12 @@
     /* Left alone, a vertical cut runs taller than the window. Capped, the pair
        sits beside each other at a height the page can hold. */
     .ep-vid figure:not(.ep-vid--wide) video { max-height: 520px; width: auto; }
+    .ep-vid--3up figure:not(.ep-vid--wide) video { max-height: 440px; }
     .ep-vid figcaption {
       font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: .12em;
       text-transform: uppercase; color: var(--pf-muted); padding: 5px 2px 0;
     }
-    @media (max-width: 560px) { .ep-vid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .ep-vid, .ep-vid--3up { grid-template-columns: 1fr; } }
 
     .ep-playbook { display: grid; gap: 10px; }
     /* A single frame sitting inside a story, not in a strip. */
@@ -883,7 +888,7 @@
                 <p class="ep-fn__h">Media</p>
                 <details class="ep-media" open>
                   <summary>Sizzle reels <span>4</span></summary>
-                  <div class="ep-vid">
+                  <div class="ep-vid ep-vid--3up">
                 <figure class="ep-vid--wide">
                   <video controls preload="none" playsinline width="1276" height="720" poster="/video/jc-sf-recap-poster.jpg">
                     <source src="/video/jc-sf-recap.mp4" type="video/mp4">
