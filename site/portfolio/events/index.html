@@ -130,9 +130,12 @@
        below the timeline where a reader has already seen the work. */
     .ep-refs { margin: 44px 0 8px; }
     .ep-refs__grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      /* Three references, one row, no empty cell. auto-fit was laying four
+         tracks and leaving the last one blank. */
+      display: grid; grid-template-columns: 1fr;
       gap: 1px; background: var(--pf-border-med); border: 1px solid var(--pf-border-med);
     }
+    @media (min-width: 760px) { .ep-refs__grid { grid-template-columns: repeat(3, 1fr); } }
     .ep-ref {
       flex: 0 0 300px; margin-right: 1px; background: var(--pf-bg);
       box-shadow: 0 0 0 1px var(--pf-border-med); padding: 20px 20px 18px;
@@ -289,34 +292,13 @@
     .ep-node__body { padding: 0 18px 22px; border-top: 1px solid var(--pf-border); margin-top: 0; }
     .ep-node__body > *:first-child { margin-top: 18px; }
     @media (min-width: 880px) {
-      /* Opened cards break out of their half of the layout. */
-      .ep-chapter.is-open .ep-chapter__inner { width: 100%; margin-left: 0; }
-      /* The Now card ships open and is short -- it keeps its centred width. */
-      .ep-chapter--now.is-open .ep-chapter__inner { width: 60%; margin-left: 20%; }
-      .ep-chapter--now .ep-node[open] > .ep-node__body { columns: auto; }
-      /* Multi-column rather than grid: grid rows take the height of their
-         tallest cell, which wasted most of what the extra width bought. */
-      .ep-node[open] > .ep-node__body { columns: 3 290px; column-gap: 34px; }
-      /* The framing, the numbers, the pictures and any loose paragraph stay
-         full-bleed; the field-note blocks are what flow into columns. */
-      .ep-node[open] > .ep-node__body > .ep-lead,
-      .ep-node[open] > .ep-node__body > .ep-stats,
-      .ep-node[open] > .ep-node__body > .ep-p,
-      .ep-node[open] > .ep-node__body > .ep-gal,
-      .ep-node[open] > .ep-node__body > .ep-vid { column-span: all; }
-      /* A field-note block may run across a column boundary -- some hold four
-         stories and would otherwise claim a whole column to themselves. The
-         individual story is the unit that must not be split. */
-      .ep-node[open] > .ep-node__body > .ep-fn { margin-top: 0; margin-bottom: 20px; }
-      .ep-node[open] .ep-story,
-      .ep-node[open] > .ep-node__body > .ep-ol,
-      .ep-node[open] > .ep-node__body > .ep-ul,
-      .ep-node[open] .ep-pull { break-inside: avoid; }
-      .ep-node[open] .ep-fn__h { break-after: avoid; }
-      /* An open card's covers get more room, so run them in a strip. */
-      .ep-node[open] .ep-covers--3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; }
-      .ep-node[open] .ep-covers--3 > :first-child { grid-row: auto; }
-      .ep-node[open] .ep-covers--3 > :first-child img { aspect-ratio: 4 / 3; }
+      /* One column. This used to be `columns: 3 290px`, which made sense when
+         a card was a closed teaser that broke out to full width when opened:
+         the extra width bought three columns of text. In the rail the chosen
+         chapter is always open and always full width, so every card was
+         flowing into three columns, and because galleries and films cannot be
+         split they piled into the first one and left two empty. The reflow as
+         each image loaded is what looked like glitching. */
     }
 
     /* Confirmed-photo strip inside an open card. */
@@ -1284,7 +1266,7 @@
       <p class="ep-label" style="margin-bottom:16px;">&sect; My references</p>
       <div class="ep-refs__grid">
           <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;I&rsquo;ve been running events for over 10 years and have managed 150 direct reports over my career, and James is one of the best people I&rsquo;ve ever worked with. He&rsquo;s extremely dedicated, a true team player, and just a great guy with a go-hard attitude. When we ran Outlier Summit for 1,200 people, James took over day two completely and managed every floor activation and task, and everything ran smoothly.&rdquo;</p>
+            <p class="ep-ref__q">&ldquo;I&rsquo;ve been running events for over 10 years and have managed 150 direct reports over my career, and James is one of the best people I&rsquo;ve ever worked with. When we ran Outlier Summit for 1,200 people, James took over day two completely and managed every floor activation and task, and everything ran smoothly.&rdquo;</p>
             <p class="ep-ref__who">Maks Lepokhin</p>
             <p class="ep-ref__role">Head of Events &amp; Design, Andrew&rsquo;s Mixers &amp; fibe<br>Outliers Summit</p>
           </blockquote>
@@ -1296,17 +1278,7 @@
           <blockquote class="ep-ref">
             <p class="ep-ref__q">&ldquo;James Floyd is your guy. The best by a wide margin at driving the intersection between function, execution, and relationship.&rdquo;</p>
             <p class="ep-ref__who">Jarom Christensen</p>
-            <p class="ep-ref__role">Family Office Advisor &middot; Investor Relations at Jets &amp; Capital</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;Thank you for your leadership! You were so composed yet fiercely dedicated to making sure each one of us had such a valuable experience despite so many things being thrown your way. Grateful to have met you!&rdquo;</p>
-            <p class="ep-ref__who">Reena Shah</p>
-            <p class="ep-ref__role">Paid Media &amp; Strategy @ Risepoint &middot; Co-Founder, Chicago AI Forge<br>Outliers Summit</p>
-          </blockquote>
-          <blockquote class="ep-ref">
-            <p class="ep-ref__q">&ldquo;James killed it!! If anyone wants to learn how to stand out in a volunteer crowd, reach out to James Floyd.&rdquo;</p>
-            <p class="ep-ref__who">Vitoria Okuyama</p>
-            <p class="ep-ref__role">Ex pro tennis player &middot; Ex IB @ Citi<br>SXSW Garden Party</p>
+            <p class="ep-ref__role">Family Office Advisor &middot; Investor Relations<br>Jets and Capital</p>
           </blockquote>
       </div>
       <p class="ep-refs__hint">Scroll &rarr; &middot; <a href="/references/" style="color:var(--pf-brown);text-decoration:none;">All references</a></p>
