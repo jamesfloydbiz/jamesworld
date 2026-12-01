@@ -72,6 +72,64 @@
       text-transform: uppercase; color: var(--pf-muted);
     }
 
+    /* ── Selected work ──────────────────────────────────────────
+       The band that sits above the timeline. The timeline still runs
+       2012 to now underneath; this is the four pieces of work someone
+       should see before they decide whether to scroll at all. Each card
+       is one anchor to its chapter, so the whole card is the target and
+       the rail's existing hash handler does the opening. */
+    .ep-sel { margin: 0 0 34px; }
+    .ep-sel__grid {
+      display: grid; grid-template-columns: 1fr; gap: 1px;
+      background: var(--pf-border-med); border: 1px solid var(--pf-border-med);
+    }
+    /* Two, and only two. Four tracks would put 250 characters of
+       description into a 290px column. */
+    @media (min-width: 680px) { .ep-sel__grid { grid-template-columns: 1fr 1fr; } }
+    .ep-sel__c {
+      display: flex; flex-direction: column; background: var(--pf-bg);
+      text-decoration: none; color: inherit; padding: 0 0 18px;
+      transition: background .2s;
+    }
+    .ep-sel__c:hover { background: #efe8dc; }
+    .ep-sel__c:focus-visible { outline: 2px solid var(--pf-forest); outline-offset: -2px; }
+    .ep-sel__art { display: block; overflow: hidden; background: #e7e0d5; margin-bottom: 15px; }
+    .ep-sel__art img {
+      width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+      filter: sepia(.08) contrast(1.02); transition: transform .5s ease, filter .4s;
+    }
+    .ep-sel__c:hover .ep-sel__art img { transform: scale(1.03); filter: sepia(0) contrast(1.04); }
+    /* Keiretsu has no usable photograph — all three in the repo are soft
+       grabs from a video. The mark on a tinted panel is honest and does
+       not pretend to be a picture of the work. */
+    .ep-sel__art--mark {
+      display: grid; place-items: center; background: #ece4d7; aspect-ratio: 3 / 2;
+    }
+    .ep-sel__art--mark img {
+      width: auto; height: 68px; aspect-ratio: auto; object-fit: contain;
+      filter: none; opacity: .8;
+    }
+    .ep-sel__c:hover .ep-sel__art--mark img { transform: none; opacity: 1; }
+    .ep-sel__meta {
+      font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--pf-green); line-height: 1.6;
+      padding: 0 18px; margin-bottom: 7px;
+    }
+    .ep-sel__t {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.15;
+      letter-spacing: -.01em; padding: 0 18px; margin-bottom: 9px;
+    }
+    .ep-sel__d {
+      font-size: 14.5px; line-height: 1.6; color: var(--pf-fg);
+      padding: 0 18px; flex: 1; margin-bottom: 13px;
+    }
+    .ep-sel__go {
+      font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--pf-brown); padding: 0 18px;
+    }
+    .ep-sel__c:hover .ep-sel__go { color: var(--pf-forest-ink); }
+
     /* ── Masthead ───────────────────────────────────────────── */
     .ep-dateline {
       font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .3em;
@@ -543,6 +601,40 @@
       </div>
     </section>
 
+    <section class="ep-sel" aria-label="Selected work">
+      <p class="ep-label" style="margin-bottom:20px;">&sect; Selected work</p>
+      <div class="ep-sel__grid">
+        <a class="ep-sel__c" href="#outliers">
+          <span class="ep-sel__art"><img src="/pictures/events/outliers-crew-2.jpg" alt="The crew and volunteers across the Outliers Summit stage at the end of the day" loading="lazy" decoding="async" style="object-position:center 30%;"></span>
+          <span class="ep-sel__meta">6 November 2026 &middot; Hosted by Ankur Nagpal &amp; Andrew Yeung</span>
+          <span class="ep-sel__t">Outliers Summit</span>
+          <span class="ep-sel__d">The Outliers Summit was an event for Media and Tech&rsquo;s best and brightest. 1200 unique guests, over $1.5B in exits of speakers, and many more B&rsquo;s in views.</span>
+          <span class="ep-sel__go">See the work &rarr;</span>
+        </a>
+        <a class="ep-sel__c" href="#jets">
+          <span class="ep-sel__art"><img src="/pictures/events/jc-miami-doors-open-crop.jpg" alt="The hangar doors open onto rows of chairs and three jets on the apron" loading="lazy" decoding="async" style="object-position:center 42%;"></span>
+          <span class="ep-sel__meta">Jan 2025 &ndash; Nov 2026 &middot; SLC, Vegas, Miami, New York, SF</span>
+          <span class="ep-sel__t">Jets and Capital</span>
+          <span class="ep-sel__d">After my time running investor events at Keiretsu, I wanted to go bigger so I cold emailed the founder of Jets and Capital. A series of exclusive private jet hangar parties around the country.</span>
+          <span class="ep-sel__go">See the work &rarr;</span>
+        </a>
+        <a class="ep-sel__c" href="#montero">
+          <span class="ep-sel__art"><img src="/pictures/events/montero-aerialists.jpg" alt="The gala room mid paddle-raise, bid cards up and the ask on the screen" loading="lazy" decoding="async" style="object-position:center 40%;"></span>
+          <span class="ep-sel__meta">May 2023 &ndash; Dec 2024 &middot; Gala &amp; special event operations, Seattle</span>
+          <span class="ep-sel__t">Montero Productions</span>
+          <span class="ep-sel__d">I was asked to help with setting up an event at a boys and girls club, but when I walked into the room I was told the stage was set up in the wrong place by the AV team. I built 7 dollies using kids toys to move the stage sections while still connected.</span>
+          <span class="ep-sel__go">See the work &rarr;</span>
+        </a>
+        <a class="ep-sel__c" href="#keiretsu">
+          <span class="ep-sel__art ep-sel__art--mark"><img src="/logos/keiretsu.png" alt="Keiretsu Forum" loading="lazy" decoding="async"></span>
+          <span class="ep-sel__meta">Nov 2023 &ndash; Oct 2024 &middot; Chief of Staff, then Event Production</span>
+          <span class="ep-sel__t">Keiretsu Forum</span>
+          <span class="ep-sel__d">Keiretsu Forum was the largest and most active Angel Investor group in the world. During my time there we raised $100M+ for startups and worked with over 6000+ unique investors.</span>
+          <span class="ep-sel__go">See the work &rarr;</span>
+        </a>
+      </div>
+    </section>
+
     <section class="ep-logos" aria-label="Worked for">
       <p class="ep-label" style="margin-bottom:20px;">&sect; Worked for</p>
       <div class="ep-logos__row">
@@ -653,14 +745,14 @@
       </section>
 
       <!-- 2. SEATTLE GALAS -->
-      <section class="ep-chapter ep-chapter--right">
+      <section class="ep-chapter ep-chapter--right" id="montero">
         <div class="ep-chapter__inner">
           <details class="ep-node">
             <summary>
               <div class="ep-covers ep-covers--3">
                 <figure><img src="/pictures/events/montero-gala-2024.jpg" alt="A ballroom set for a gala under red and green uplighting, screens and trees in place before doors" loading="lazy" decoding="async"></figure>
                 <figure><img src="/pictures/events/montero-paddle-raise.jpg" alt="Guests holding up bid cards during a paddle raise" loading="lazy" decoding="async"></figure>
-                <figure><img src="/pictures/events/montero-aerialists.jpg" alt="Aerial performers suspended above a reception" loading="lazy" decoding="async"></figure>
+                <figure><img src="/pictures/events/montero-aerialists.jpg" alt="Bid cards up across the gala room during a paddle raise" loading="lazy" decoding="async"></figure>
               </div>
               <div class="ep-node__head">
                 <p class="ep-node__when">May 2023 &ndash; Dec 2024</p>
@@ -690,7 +782,7 @@
                   <div class="ep-gal">
                 <figure><img src="/pictures/events/montero-gala-2024.jpg" alt="The room set and lit, waiting for doors" loading="lazy" decoding="async"><figcaption>Set and lit &middot; 16 Nov 2024</figcaption></figure>
                 <figure><img src="/pictures/events/montero-paddle-raise.jpg" alt="Bid cards up during a paddle raise" loading="lazy" decoding="async"><figcaption>Paddle raise &middot; Montero Productions</figcaption></figure>
-                <figure><img src="/pictures/events/montero-aerialists.jpg" alt="Aerial performers above a reception" loading="lazy" decoding="async"><figcaption>Aerialists &middot; Montero Productions</figcaption></figure>
+                <figure><img src="/pictures/events/montero-aerialists.jpg" alt="Bid cards up across the gala room during a paddle raise" loading="lazy" decoding="async"><figcaption>Paddle raise &middot; Montero Productions</figcaption></figure>
               </div>
                 </details>
               </div>
@@ -725,7 +817,7 @@
       </section>
 
       <!-- 3. KEIRETSU -->
-      <section class="ep-chapter">
+      <section class="ep-chapter" id="keiretsu">
         <div class="ep-chapter__inner">
           <details class="ep-node">
             <summary>
@@ -837,7 +929,7 @@
       </section>
 
       <!-- 5. JETS AND CAPITAL -->
-      <section class="ep-chapter">
+      <section class="ep-chapter" id="jets">
         <div class="ep-chapter__inner">
           <details class="ep-node">
             <summary>
@@ -1237,7 +1329,7 @@
       </section>
 
       <!-- 8b. OUTLIERS SUMMIT -->
-      <section class="ep-chapter ep-chapter--right">
+      <section class="ep-chapter ep-chapter--right" id="outliers">
         <div class="ep-chapter__inner">
           <details class="ep-node">
             <summary>
