@@ -2,6 +2,87 @@
  {
   "kind": "study",
   "name": "Study",
+  "text": "Kowalski & Hashim (2026), NWEA report",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/what-prompts-typically-underserved-students-to-overachieve/876056/",
+  "source": "https://www.k12dive.com/news/what-prompts-typically-underserved-students-to-overachieve/876056/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Rodriguez-Segura (2026), EdWorkingPaper 26-1664",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1664",
+  "source": "https://edworkingpapers.com/ai26-1664"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Epstein, Pedota & Garces (2026), EdWorkingPaper 26-1665",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1665",
+  "source": "https://edworkingpapers.com/ai26-1665"
+ },
+ {
+  "kind": "fact",
+  "name": "Google for Education",
+  "text": "Lawsuit: Class action filed Dec 1 on behalf of U.S. parents and students seeks to require Google to disable AI features in its education products; nearly 40 members of Congress asked the DOJ and FTC to investigate (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/how-are-schools-responding-to-googles-ai-search-controversy/876061/",
+  "source": "https://www.k12dive.com/news/how-are-schools-responding-to-googles-ai-search-controversy/876061/"
+ },
+ {
+  "kind": "fact",
+  "name": "New York City Public Schools",
+  "text": "Budget: About 800 of 1,600 schools fell short of enrollment projections; the city is weighing ending hold-harmless protection with midyear cuts (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/newyork/2026/12/01/mamdani-weighs-nyc-midyear-school-budget-cuts/",
+  "source": "https://www.chalkbeat.org/newyork/2026/12/01/mamdani-weighs-nyc-midyear-school-budget-cuts/"
+ },
+ {
+  "kind": "fact",
+  "name": "Federal Scholarship Tax Credit",
+  "text": "Rulemaking: Treasury's proposed rule drew more than 29,000 comments before the Dec 1 deadline; IRS public hearing set for Dec 15 (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/federal-school-choice-proposed-rule-draws-nearly-30k-comments/875882/",
+  "source": "https://www.k12dive.com/news/federal-school-choice-proposed-rule-draws-nearly-30k-comments/875882/"
+ },
+ {
+  "kind": "fact",
+  "name": "New Jersey",
+  "text": "Policy: Senate Education Committee advanced S5013 3-2, requiring parents of homeschooled and private-school children to file an annual form with the state (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/newark/2026/12/01/homeschool-reform-bill-passes-new-jersey-senatecommittee/",
+  "source": "https://www.chalkbeat.org/newark/2026/12/01/homeschool-reform-bill-passes-new-jersey-senatecommittee/"
+ },
+ {
+  "kind": "fact",
+  "name": "Turnitin",
+  "text": "Security: Reported unauthorized activity on some systems between Oct 1 and Nov 23; affected institutions to be notified by Dec 14 (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "/education/frontier/#turnitin",
+  "source": "https://www.k12dive.com/news/cybersecurity-incidents-expose-college-board-turnitin-user-data/875907/"
+ },
+ {
+  "kind": "fact",
+  "name": "College Board",
+  "text": "Security: Found unauthorized activity tied to CSS Profile financial aid applications; says no evidence of access to its test score repository (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "/education/frontier/#college-board-digital-sat",
+  "source": "https://www.k12dive.com/news/cybersecurity-incidents-expose-college-board-turnitin-user-data/875907/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
   "text": "Goodman & Nitkin (2026), EdWorkingPaper 26-1663",
   "date": "2026",
   "self_reported": false,
