@@ -91,6 +91,8 @@
       background: var(--green);
       border-color: var(--green);
     }
+    .rh-timeline__item--sub { padding-left: 34px; }
+    .rh-timeline__item--sub::before { left: 14px; top: 7px; width: 5px; height: 5px; }
     .rh-timeline__link {
       display: block;
       font-family: var(--font-mono);
@@ -166,6 +168,18 @@
       padding-top: 16px;
       border-top: 1px solid var(--fg-15);
     }
+    /* A sub-heading: same face as the h2, smaller, and without the rule, so it
+       reads as part of the section above it. */
+    .rh-section h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--fg-70);
+      margin: 0 0 16px 0;
+    }
+    .rh-a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--fg-35); }
+    .rh-a:hover, .rh-a:focus-visible { color: var(--green); border-bottom-color: var(--green); }
     /* A heading that goes somewhere says so, quietly — the arrow is the tell,
        since an underline on a heading this small reads as a mistake. */
     .rh-section__to { color: inherit; text-decoration: none; border-bottom: 1px solid var(--green-30); }
@@ -223,6 +237,14 @@
       color: var(--fg-60); margin-bottom: 12px; overflow-wrap: anywhere; }
     .rh-sources__list li:target { color: var(--fg-85); }
     .rh-sources__list li strong { color: var(--fg-85); }
+    .rh-sources__body { padding: 0 18px 10px; }
+    .rh-section .rh-sources__body p,
+    .rh-section .rh-sources__body .rh-list { font-family: var(--font-serif); font-size: 0.88rem;
+      line-height: 1.65; color: var(--fg-60); overflow-wrap: anywhere; }
+    .rh-section .rh-sources__body p { margin: 0 0 8px; }
+    .rh-section .rh-sources__body p strong { color: var(--fg-85); }
+    .rh-section .rh-sources__body .rh-list { margin: 0 0 16px; }
+    .rh-sources__body .rh-a { border-bottom-color: var(--fg-20); }
     .rh-src__link { color: var(--fg-50); text-decoration: none; border-bottom: 1px solid var(--fg-20); }
     .rh-src__link:hover { color: var(--fg-85); border-bottom-color: var(--fg-50); }
 
