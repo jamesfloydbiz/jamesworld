@@ -117,21 +117,27 @@ const META = {
     ],
   },
   'coaching-and-motivation': {
-    title: 'How to be the Pied Piper',
-    subtitle: 'A summary of ways to motivate kids.',
-    reading: '~11 min',
+    title: 'How to win trust and inspire young people',
+    subtitle: 'Based on the science of motivating young people',
+    reading: '~15 min',
     sections: [
-      { name: 'In the spirit of learning',                        date: 'eight techniques' },
-      { name: '1. Wise Feedback',                                 date: '17% → 71%' },
-      { name: '2. Saying is Believing interventions',             date: 'three interventions' },
-      { name: '3. Stress Arousal Reappraisal',                    date: '~0.23 SD' },
-      { name: '4. Implementation Intentions',                     date: '~0.65 SD' },
-      { name: '5. Re-Attribution Training',                       date: 'a treatment literature' },
-      { name: '6. Guided Mastery',                                date: 'Bandura 1969' },
-      { name: '7. Positive Welcoming',                            date: 'd ~0.93 / ~0.87' },
-      { name: '8. Coaching Training, Regulation and Interventions', date: '26% → 5% dropout' },
-      { name: 'The theories underneath',                          date: 'three frameworks' },
-      { name: 'Sources',                                          date: '9 references' },
+      { name: 'Motivating Young People' },
+      { name: 'Beliefs' },
+      { name: 'Self-Determination Theory',  sub: true },
+      { name: 'Scientific Actions' },
+      { name: 'Transparency Statement',     sub: true },
+      { name: 'Wise Feedback',              sub: true },
+      { name: 'Interventions',              sub: true },
+      { name: 'Stress Arousal Reappraisal', sub: true },
+      { name: 'Implementation Intentions',  sub: true },
+      { name: 'Re-Attribution Training',    sub: true },
+      { name: 'Guided Mastery',             sub: true },
+      { name: 'Positive Welcoming',         sub: true },
+      { name: 'Coaching Training',          sub: true },
+      { name: 'Counter claims' },
+      { name: 'Conclusion' },
+      { name: 'TLDR' },
+      { name: 'Sources' },
     ],
   },
   'learning-science': {
@@ -189,7 +195,12 @@ function escAttr(s) { return esc(s); }
 function emph(s) {
   return String(s)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+    // [text](https://...) — an inline link. Runs on the escaped string like the
+    // rest, and only an http(s) address with no quote or bracket in it matches,
+    // so nothing but a plain link can come out of it.
+    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s()<>"']+)\)/g,
+      '<a class="rh-a" href="$2" target="_blank" rel="noopener">$1</a>');
 }
 // Superscript digit runs in the prose (¹²³⁴⁵...) become links down to the
 // numbered source. Applied AFTER escaping, exactly like emph(), so a document
@@ -239,6 +250,9 @@ function parse(md, sectionSpec) {
      comes from META here, never from the document, so it goes into the page
      without ever passing through the prose path. */
   const hrefByName = new Map(sectionSpec.map((s) => [s.name.trim(), s.href || '']));
+  /* `sub: true` marks a heading that sits under the one before it: an h3 in
+     the article, an indented dot in the timeline. */
+  const subByName = new Map(sectionSpec.map((s) => [s.name.trim(), !!s.sub]));
   const blocks = md
     .replace(/\r\n/g, '\n')
     .split(/\n\s*\n/g)
@@ -250,7 +264,8 @@ function parse(md, sectionSpec) {
 
   const startSection = (heading) => {
     cur = { heading, date: dateByName.get(heading) || '',
-            href: hrefByName.get(heading) || '', blocks: [] };
+            href: hrefByName.get(heading) || '',
+            sub: subByName.get(heading) || false, blocks: [] };
     sections.push(cur);
   };
 
@@ -309,7 +324,7 @@ function renderBlock(block) {
   const numberedLines = lines.filter((l) => /^\d+\.\s+/.test(l));
 
   // Pure bullet list
-  if (bulletLines.length === lines.length && lines.length > 1) {
+  if (bulletLines.length === lines.length && lines.length > 0) {
     return '<ul class="rh-list">' +
       lines.map((l) => `<li>${sup(emph(esc(l.replace(/^-\s+/, ''))))}</li>`).join('') +
       '</ul>';
@@ -349,6 +364,19 @@ function renderBlock(block) {
 // citations under an essay is a wall; anyone who wants them is one click away.
 const SOURCES_HEADING = 'Sources';
 function renderSourcesSection(s) {
+  /* A source list written as plain bullets (labels and links, no numbers to
+     jump to) keeps its own shape inside the same collapsed box. */
+  if (!s.blocks.some((b) => /^\d+\.\s/.test(b.trim()))) {
+    const count = s.blocks.join('\n').split('\n').filter((l) => /^-\s+/.test(l.trim())).length;
+    return `        <section id="${slugify(s.heading)}" class="rh-section">
+          <details class="rh-sources">
+            <summary><span class="rh-sources__k">Sources</span><span class="rh-sources__n">${count} references &mdash; tap to open</span></summary>
+            <div class="rh-sources__body">
+            ${s.blocks.map(renderBlock).join('\n            ')}
+            </div>
+          </details>
+        </section>`;
+  }
   const items = s.blocks.map((block) => {
     const raw = block.split('\n').map((l) => l.trim()).join(' ').replace(/\s+/g, ' ').trim();
     const m = /^(\d+)\.\s*(.*)$/.exec(raw);
@@ -374,7 +402,7 @@ function renderSections(sections) {
   const timelineItems = withIds
     .filter((s) => s.heading)
     .map(
-      (s, idx) => `        <li class="rh-timeline__item${idx === 0 ? ' is-active' : ''}" data-section="${s.id}">
+      (s, idx) => `        <li class="rh-timeline__item${s.sub ? ' rh-timeline__item--sub' : ''}${idx === 0 ? ' is-active' : ''}" data-section="${s.id}">
           <a class="rh-timeline__link" href="#${s.id}">
             <span class="rh-timeline__name">${esc(s.heading)}</span>${s.date ? `
             <span class="rh-timeline__date">${esc(s.date)}</span>` : ''}
@@ -390,10 +418,10 @@ function renderSections(sections) {
         ? `<a class="rh-section__to" href="${escAttr(s.href)}">${esc(s.heading)}</a>`
         : esc(s.heading);
       const heading = s.heading
-        ? `<h2>${name}${s.date ? ` <span class="rh-section__date">${esc(s.date)}</span>` : ''}</h2>`
+        ? `<${s.sub ? 'h3' : 'h2'}>${name}${s.date ? ` <span class="rh-section__date">${esc(s.date)}</span>` : ''}</${s.sub ? 'h3' : 'h2'}>`
         : '';
       const body = s.blocks.map(renderBlock).join('\n');
-      return `        <section id="${s.id}" class="rh-section">\n${heading ? `          ${heading}\n` : ''}          ${body.split('\n').join('\n          ')}\n        </section>`;
+      return `        <section id="${s.id}" class="rh-section${s.sub ? ' rh-section--sub' : ''}">\n${heading ? `          ${heading}\n` : ''}          ${body.split('\n').join('\n          ')}\n        </section>`;
     })
     .join('\n');
 
@@ -494,6 +522,8 @@ function pageTemplate(slug, meta, timelineItems, articleHtml) {
       background: var(--green);
       border-color: var(--green);
     }
+    .rh-timeline__item--sub { padding-left: 34px; }
+    .rh-timeline__item--sub::before { left: 14px; top: 7px; width: 5px; height: 5px; }
     .rh-timeline__link {
       display: block;
       font-family: var(--font-mono);
@@ -569,6 +599,18 @@ function pageTemplate(slug, meta, timelineItems, articleHtml) {
       padding-top: 16px;
       border-top: 1px solid var(--fg-15);
     }
+    /* A sub-heading: same face as the h2, smaller, and without the rule, so it
+       reads as part of the section above it. */
+    .rh-section h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--fg-70);
+      margin: 0 0 16px 0;
+    }
+    .rh-a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--fg-35); }
+    .rh-a:hover, .rh-a:focus-visible { color: var(--green); border-bottom-color: var(--green); }
     /* A heading that goes somewhere says so, quietly — the arrow is the tell,
        since an underline on a heading this small reads as a mistake. */
     .rh-section__to { color: inherit; text-decoration: none; border-bottom: 1px solid var(--green-30); }
@@ -626,6 +668,14 @@ function pageTemplate(slug, meta, timelineItems, articleHtml) {
       color: var(--fg-60); margin-bottom: 12px; overflow-wrap: anywhere; }
     .rh-sources__list li:target { color: var(--fg-85); }
     .rh-sources__list li strong { color: var(--fg-85); }
+    .rh-sources__body { padding: 0 18px 10px; }
+    .rh-section .rh-sources__body p,
+    .rh-section .rh-sources__body .rh-list { font-family: var(--font-serif); font-size: 0.88rem;
+      line-height: 1.65; color: var(--fg-60); overflow-wrap: anywhere; }
+    .rh-section .rh-sources__body p { margin: 0 0 8px; }
+    .rh-section .rh-sources__body p strong { color: var(--fg-85); }
+    .rh-section .rh-sources__body .rh-list { margin: 0 0 16px; }
+    .rh-sources__body .rh-a { border-bottom-color: var(--fg-20); }
     .rh-src__link { color: var(--fg-50); text-decoration: none; border-bottom: 1px solid var(--fg-20); }
     .rh-src__link:hover { color: var(--fg-85); border-bottom-color: var(--fg-50); }
 

@@ -1,166 +1,441 @@
-In the spirit of learning
-
-This is a summary, in the spirit of learning, about eight techniques in coaching and motivation, and the three theories underneath them. With each technique I'll use an example from my own life to illustrate it.
+Motivating Young People
 
 
-1. Wise Feedback
+My goal with this essay is to tell adults the proven ways of motivating young people. The tension between old and young is an ancient one, and one that has the potential to move the world forward. The problem is, there are thousands of studies, books, and many technical terms that can make the process of knowing what is best practice confusing. So I’ve taken the last three months of my reading and writing and put them into this essay’s three sections. First, I will talk about the beliefs that allow an adult to interact positively with a child. Second, I’ll list the specific actions/practices an adult can do to stoke a child’s motivation, and last I’ll address some counter claims and summarize with specific actions you can take today. At the bottom, I’ll include my sources for transparency.
 
 
-Wise Feedback is giving feedback in a way that communicates there are high standards, you believe they can live at or above them, and you'll be there with them in a respectful manner.
+However, before I begin, let me credit the flight attendants on my flight to Las Vegas, and my friend Jarom and his wife Kellie for their inspiration to come back and polish this essay. It is you parents who want so badly for their kids to succeed that give me hope for the future.
 
 
-One of the reasons we know this is that there once was an experiment on the way a teacher gave essay corrections to her kids.
+![An adult crouched in a shop doorway at night, holding the hand of a small child who looks into the brightly lit store](/pictures/coaching-and-motivation/cover.jpg)
 
 
-To one group she gave them their papers back with only her red pen notes. This was the control group, and one that represents the majority of classes around the world. That group, when turning in their essays again, had done 17% of the corrections she asked them to do, but the second group did more.
+Beliefs
 
 
-The second group also received their essays back with the teacher's red marks all over them, and with it they received a short, concise note that said something like "This doesn't meet the standard yet, but I believe you can get there." That group went on to make 71% of the changes that were requested. Double the control group.
+In reverence of the goal to tell you the proven ways of motivating young people, I must give you a strong foundation.
 
 
-While that is significant, there's one more piece of data from that study which is… bonkers. When applying wise feedback to more marginalized students, with lower trust in authority, the difference was with wise feedback 82% did the corrections while 0% were made if the feedback was not wise.
+First and foremost beliefs become actions. Actions either motivate or demotivate. This is because we do not control all of our actions, especially our non-verbals and those that come from what we believe. That is why beliefs matter.
 
 
-For example, I run a pickup soccer league in Brooklyn, NY every Sunday. Sometimes there's thirty people and sometimes there's five. The second time I hosted it some of the neighborhood kids came around to play again, and one of them was getting pushed around a little bit. He was pretty frustrated and thinking about leaving, so I approached him and said, "Hey, you need to pass the ball quicker buddy. I know I'm pushing you a little bit to play hard, but I think you can keep up, and I'm on your team all the way." From that wise feedback I gave, he continued playing and helped us score the winning goal.¹
+It is proven that if an adult believes a child is capable, the child will perform more capably. (Expectancy Effect/Pygmalion Effect)
 
 
-2. Saying is Believing interventions
+It is also proven that if children believe an adult near them cares about them, they perform and feel better. (School connectedness)
 
 
-Have you ever gotten corrected by someone older than you? How did it go? I hear many people talk about getting yelled at or just not really understanding what it means, but the few that have had a great teacher come out stronger. The ones that hold their chin a little higher, they are quiet in chaos, but calm and comfortable, those are the ones that have been coached well. The ones that get up with a smile after being knocked down, have had great interventions.
+**Make sure the young person knows you care about them.**
 
 
-I was able to find studies on belonging interventions, utility value interventions, and values affirmation interventions that show real performance improvement in students.
+**So, the foundation of a child being motivated to do something by an adult, is the adult believing the child can do it.**
 
 
-**Belonging interventions** find their place in transition. When new students arrive to a school, when there are new teachers, and all other times when there is worry from a student about belonging. Walton and Cohen showed in a study that when students in the midst of those worries read studies and narratives of older students exploring the same feelings, and then record advice to younger students themselves, this increased the kids' GPAs significantly. This especially allowed Black students they were studying to reduce the GPA gap between them and White students 52%.
+If you need examples of children achieving big things look to Alexander the Great who conquered Persia at 25, Clara Barton the founder of the Red Cross, who nursed her brother back to health at 11, and yours truly who beat a lawyer in court at 17 in a contested emancipation case, twice.
 
 
-**Utility Value interventions** are most useful when students are wondering when, if ever, they'll use the material they're learning. When students ask 'why are we learning this?' or 'how is this useful?' This comes from Hulleman and Harackiewicz's study in 2009, when they had students write ~2 paragraphs a semester speculating how it might be useful to them. Rather than arguing, or telling them to do it anyway, they expected them to be able to figure it out, instead of giving them the answer. This increased low-performing students' scores on the letter grade system ⅔ of a letter grade.
+Once you believe children can do great things, never ever lower your standards for children. Change only the amount of support you give them. If there is a problem, hold the standard strong and raise the support by troubleshooting with the kid to find what help they need to meet the standard.
 
 
-**Values Affirmations** came in handy when students were worried about being a part of some stereotype. They would be using some part of their brain worrying, instead of having everything focused on working. Pulling them aside for just 10–15 minutes and having them write about values they had in their life allowed more of them to get back to work fully focused and showed positive effects on their GPA.
+**High standards, high support.**
 
 
-For this example I'll create a story of something I'm working towards. Let's say I join Founders School for the first Fall semester, and there are 20 kids. This school's premise is that the kids will get top 1% scores and, by graduation, have made a million dollars in gross profit from a business they built.
+Understand that between any two groups with a difference in power there is a barrier of mistrust. Women and men, bosses and subordinates, and indeed adults and young people. This barrier of mistrust causes more miscommunications because of the assumptions around meaning made by those in differing power positions.
 
 
-Chances are, switching into this school, one of the most expensive in the country, there may be some imposter syndrome. So, I would reach out to some of the past high schoolers at Alpha School like Rhett, who raised over $500k to start the largest mountain bike park in Texas, and get feedback from him to pass along to the kids. Then I would have them record their own videos or opinions in writing for how the next class could succeed.
+As an example, think about a mom telling her son to brush his teeth, a simple, reasonable request. The son however may perceive this as the mom thinking he:
 
 
-It's likely based on the data that they would feel better from that, but then perhaps another problem would come up, like complaints about how they have to do their academics in the morning. 'Why can't we just build all day?' the kids may say. I would respond by having them write a piece speculating how these academics may be helpful to them in that business and beyond.
+1. Does not know he needs to do this, and/or
+2. Does not know how.
 
 
-As they began their businesses they would build expertise in certain areas of curiosity to them. They would crush this, of course, but as they begin to reach out to experts and get to know them, maybe they would fall into the trap of the impostor stereotype. From there I would have them write about values in their life outside of school and success, helping them to affirm their worth from pursuits other than money and school.²
+His mom insinuating those things is both condescending and disrespectful to him.
 
 
-3. Stress Arousal Reappraisal
+He may rebel against this disrespect in an attempt to get status back by not brushing his teeth, or lashing out.
 
 
-Stress arousal reappraisal is a technique used to reframe nervousness, fear, and arousal before endeavors, where the student receives a note or advice that their up-regulation is setting them up for success because it mobilizes resources to their brain and body to be successful.
+This is a failure of communication because the mom likely is just trying to say ‘son I love you and your pretty smile, please take care of yourself.’ And in fact, the mom may assign the meaning to the son’s behavior that it is a personal attack on her or that he is challenging her care for him.
 
 
-This showed a 0.23 SD increase in performance and less perceived anxiety about the endeavor, in a study by Jamieson on community college math students who received either a note to ignore test stress or a note re-appraising it.
+So, it is the responsibility of both parties, especially you as the adult, and one with power to be aware of this barrier and work to heal it.
 
 
-I shared this approach with a friend named Grace recently. She was a professional soccer player in Europe before moving to NY to change some things personally and go into a PhD program. She is very competitive. I noticed she did not play board games, and would often be nervous even before pickup soccer despite her prowess, so I asked about it. "Are you nervous?" "Yes! I get so nervous and antsy before anything, even if I know it doesn't really matter." So I, based on this approach, asked, "What if that's just your body getting ready? More oxygen to the brain, energy to your muscles — you just prepare really well because you care?" She seemed to feel better, and her anxiety loosened.³
+**Understand there is a barrier of mistrust.**
 
 
-4. Implementation Intentions
+Believe that kids are motivated by social status and respect. The reason for this is simple, the best strategy for survival is acceptance by the group. Lone wolves die first, those left behind also die.
 
 
-Implementation intentions are setting up if-then statements through writing to cover ambiguous moments. For example, if you finish brushing your teeth in the evening, then you go to begin reading your book. If you finish reading a chapter in your book, then you turn off the light and go to sleep. Through many different studies, mostly outside of the classroom, this showed a 0.65 SD increase in adherence to one's intentions.
+For this reason, being hyper-aware of social status and respect manifests itself in young kids pumped full of hormones from puberty. Children’s sensitivity to status and respect exists because it is their best means of survival.
 
 
-Every time I close my computer I am greeted with the question "What is your intention?" This allows me to set up exactly the if-thens I need to stay focused and on task, and embed the question into my life outside. As an example: IF I go to the library, THEN I work for 2 hours straight with only 5 minute breaks to reset as needed.⁴
+The best way to be accepted by a society is to be useful to the group. Kids want meaningful work.
 
 
-5. Re-Attribution Training
+**Kids care about status and respect and want to do meaningful work to get it.**
 
 
-After hard losses, or pain, people attribute those occurrences to something, whether it's practice, or traits, or external factors. This training came from literature that showed how to help people who attributed painful occurrences to an absolute about themselves, like "I am bad at soccer" or "I'm unathletic." In this study they were coached to re-attribute the pain to something within their control, like "I haven't practiced enough" or "I haven't worked out enough," therefore giving them a path forward to prevent the pain in the future. Sometimes the issue is effort, but more often the issue is strategy — i.e. a soccer player practicing over and over with bad form needs technique training rather than more training.
+So give kids high standards, support the kids up to those standards, be aware of the mistrust to those in power, communicate with youth intentionally because of that, and give kids paths to status and respect through meaningful work.
 
 
-I take this re-attribution training to the maximum. I find a way to understand my possible effects on everything, including but not limited to: my energy over that week wasn't good enough, I should have smiled a little longer, I could have asked that question with a different tone, or any other manner of stretching it requires to find a way to improve. Simply put, fault is a tool used to improve by those that will not lose.
+To illustrate these beliefs in action let me tell you a story about Big Cig.
 
 
-As an example, I wrote a book and made 3 other projects to apply to Alpha School. But when I cold emailed the founder to get a shot at applying, she told me I still needed to go through their hiring site, which denies me without giving me a chance due to not having a degree. While I certainly did a lot of work to take a shot at working there, I found fault in that I could have put out a little better energy into the world while I was waiting, and I could have asked a better question in my email, like "What would have to happen?" I attribute it to *I didn't do enough*, or *I didn't take the right approach*, rather than *I am not enough*, or *because I don't have a degree I will always lose*.⁵
+In the 1990s tobacco companies kept getting sued and losing because kids were smoking so much. They would settle for millions of dollars with the stipulation the money had to be used for ads telling kids to stop smoking.
 
 
-6. Guided Mastery
+The contracted Ad agencies would run campaigns showing awful pictures, telling kids to stop smoking because cigarettes were unhealthy. On avg every campaign telling kids to stop, INCREASED smoking in youth by ~12%.
 
 
-A week ago Steve swore he was deathly afraid of snakes and would never ever touch one. He avoided that whole section of the zoo and jumped at sticks on the sidewalk that looked like a snake. Then his therapist went through a guided mastery approach in just 3 hours with him. First the therapist showed himself holding the snake, then invited Steve to watch it through the glass. After that, Steve touched it with gloves on, before finally letting it slither across his lap.
+Eventually a young guy named Alex Bugusky, who ran an advertising agency, was able to get into the court room, but he pitched a different angle.
+
+
+The ‘Truth’ campaign. And it worked. Youth smoking decreased 22% from the campaign.
+
+
+You see, Alex’s campaign positioned kids as the heroes in their own story. It positioned them boycotting cigarettes as fighting against the evil corporations hurting their community.
+
+
+Alex made the pathway to status line up with healthy behavior, and gave kids the respect of believing they could do it and that they already knew cigs were bad.
+
+
+**Line up the healthy behavior and status.**
+
+
+Once you have all of these beliefs, your love is one step closer to filling the sails of children. From there, we need to understand what motivation looks like in children, so we’ll use a studied framework to do so.
+
+
+Self-Determination Theory
+
+
+Self determination theory. It is structured into three requirements for internal motivation:
+
+
+- **Autonomy**, meaning power over making their own decisions;
+- **Competence**, a real feeling that they are improving and accomplishing hard things (meaningful work); and
+- **Relatedness**, defined as a connectedness to one’s peers.
+
+
+If a young person does not have autonomy, competence, and relatedness they will not be internally motivated.
+
+
+Self-Determination Theory has thousands of correlational studies showing its bolstering of performance.
+
+
+**Give the young person choices, hard things they can win at, and people to do them with.**
+
+
+Now that you understand beliefs create actions, what beliefs are required for children to be motivated by adults, and what self-determination theory says about internal motivation, let me give you specific, observable actions that, based on science, motivate young people.
+
+
+**NOTE:** In the following practices I use what are called ‘effect sizes’. Essentially this is the mathematical way of communicating the power of a specific change. The measurement unit is called a Standard Deviation. As an example, using someone’s name and a positive affirmation when you greet a kid has a .93 SD positive effect. To translate this, a one standard deviation difference in personal income is on avg +$85,000 a year. HUGE. So, consider that in your reading of the next section.
+
+
+Scientific Actions
+
+
+Transparency Statement
+
+
+They won’t care what you know until they know that you care. To demonstrate your care, to open the barrier of mistrust, use a transparency statement. A clear statement of your intentions, across a barrier of mistrust (in this study the barrier was between police - community member) has a .81 SD of appearing less threatening.
+
+
+Instead of asking your questions immediately, or saying statements with no introduction, make one. Something like “I was wondering about your day”, or “I’m just doing my nighttime checks, THEN have you brushed your teeth?”
+
+
+**Tell the young person why you’re asking before you ask.**
+
+
+Wise Feedback
+
+
+If you are giving feedback then try the **WISE FEEDBACK** strategy.
+
+
+It took accepted essay revisions from 17% → 71%.
+
+
+Wise Feedback is giving feedback in pairing with a note or statement that communicates there are high standards, you believe they can live at or above them, and you’ll be there with them through the process of meeting those standards.
+
+
+We know this because there was an experiment done on the way a teacher gave essay corrections to her kids.
+
+
+To one group of students she gave their papers back with only her red pen notes. This was the control group, and one that represents the majority of classes around the world. That group, when turning in their essays again, had done 17% of the corrections she asked them to do, but the second group did more.
+
+
+The second group also received their essays back with the teacher’s red marks all over them, and with it they received a short, concise note that said something like “This doesn’t meet the standard yet, but I believe you can get there.” That group went on to make 71% of the changes that were requested. More than double the group who did not receive the note.
+
+
+While that is significant, there’s one more piece of data from that study which is… bonkers. When applying wise feedback to more marginalized students, with lower trust in authority, the difference was even greater. With wise feedback 82% did the corrections while 0% were made if the feedback was not wise.
+
+
+I tested this in my own life too. While running a pickup soccer league in Brooklyn, NY, some of the neighborhood kids came around to play, and one of them was getting pushed around a little bit. At one point he was pretty frustrated and literally walking off the pitch, so I approached him and said, “Hey, you need to pass the ball quicker buddy. I know I’m pushing you a little bit to play hard, but I think you can keep up, and I’m on your team all the way.”
+
+
+From that wise feedback I gave, he continued playing and even helped us score the winning goal.
+
+
+After this it was clear to me that there is never a need to lower the standard, only a need to raise support and better communicate using scientific strategies.
+
+
+**Pair every correction with your belief that they can meet the standard.**
+
+
+Interventions
+
+
+This next set of strategies are known as **INTERVENTIONS**.
+
+
+Specifically belonging interventions, utility value interventions, and values affirmation interventions that show real performance improvement in students. These find their place when the student is teetering on the brink of demotivation with worries like ‘I’m not good enough’, ‘this isn’t useful’, or ‘I’m only valuable because I’m good at X.’
+
+
+**Belonging interventions** find their place in transition. When new students arrive at school, when there are new teachers, and all other times when there is imposter syndrome. Walton and Cohen showed in a study that when students in the midst of those worries read studies and narratives of older students exploring the same feelings, but then record advice to younger students themselves, this increased the kids’ GPAs and belonging significantly. This especially allowed Black students to reduce the GPA gap between them and White students 52%.
+
+
+**Basically, get the student to see others felt the same then give advice to a younger self.**
+
+
+**Utility Value interventions** are most useful when students are wondering when, if ever, they’ll use the material they’re learning. When students ask ‘why are we learning this?’ or ‘how is this useful?’ This comes from Hulleman and Harackiewicz’s study in 2009, when they had students write ~2 paragraphs a semester speculating how it might be useful to them. Rather than arguing, or telling them to do it anyway, they expected the students to be able to figure it out. This increased low-performing students’ scores on the letter grade system ⅔ of a letter grade.
+
+
+**Have the young person write a paragraph or two about how they might use the material.**
+
+
+**Values Affirmations** come in handy when students were feeling unbalanced in their identity with thoughts like “I’m only cool cause I’m good at soccer”. In this mode, they would be using some part of their brain worrying, instead of being entirely focused on working. Pulling the child aside for just 10–15 minutes and having them write about values they had in their life outside of the stereotype (in the example above, soccer) allowed more of them to get back to work fully focused and showed positive effects on their GPA. These effects happen because the child realizes they are more than just that stereotype despite their focus on it.
+
+
+**Have the young person write about things that are important to them.**
+
+
+Stress Arousal Reappraisal
+
+
+If a young person is nervous before a big test or sports game then use **STRESS AROUSAL REAPPRAISAL** which shows a ~0.23 SD gain in performance.
+
+
+Stress arousal reappraisal is a technique used to reframe the anticipation. In this practice the child receives a note or advice that their nervousness is mobilizing resources to their brain and body to be successful. That nervousness is them being more prepared.
+
+
+These notes showed a 0.23 SD increase in performance and less perceived anxiety about the endeavor, in a study by Jamieson. While this was tested on community college math students who received either a note to ignore test stress or a note re-appraising it, I’ve also tested this in my own life.
+
+
+I shared this approach with a friend named Grace recently. She was a professional soccer player in Europe before moving to NYC to change some things personally and go into a PhD program. She is very competitive. I noticed she did not play board games, and would often be nervous before pickup soccer despite her prowess, so I asked about it. “Are you nervous?”
+
+
+“Yes! I get so nervous and antsy before anything, even if I know it doesn’t really matter.” she responded.
+
+
+So I, based on this approach, asked, “What if that’s just your body getting ready? More oxygen to the brain, energy to your muscles — you just prepare really well because you care?” She seemed to feel better, and her anxiety loosened.
+
+
+**Tell the young person their nerves are their body getting ready.**
+
+
+Implementation Intentions
+
+
+If a student is struggling with their habits, then try **IMPLEMENTATION INTENTIONS** which shows a ~0.65 SD gain in performance
+
+
+Implementation intentions are setting up if-then statements through writing to cover ambiguous moments. Much like I’ve been doing with these practices. For example, if you finish brushing your teeth in the evening, then you go to begin reading your book. If you finish reading a chapter in your book, then you turn off the light and go to sleep. Through many different studies, mostly outside of the classroom, this showed a 0.65 SD increase in adherence to one’s intentions. In other words using this technique people live in closer alignment with their ideal self.
+
+
+**Have the young person write their habits as if-then statements.**
+
+
+Re-Attribution Training
+
+
+If a student fails, then consider **RE-ATTRIBUTION TRAINING**.
+
+
+After hard losses, or pain, people attribute those occurrences to something, whether it’s practice, or traits, or external factors. With statements like, ‘Wow, that was unlucky’ or ‘I should have studied harder’ or any number of other statements.
+
+
+Sometimes people attributed painful occurrences to an absolute about themselves, like “I am bad at soccer” or “I’m unathletic.” In multiple studies these people were coached to re-attribute the pain to something within their control, like “I haven’t studied enough” or “I haven’t worked out enough,” therefore giving them a path forward to prevent the pain in the future.
+
+
+Sometimes the issue is effort, but more often the issue is strategy — i.e. a soccer player practicing over and over with bad form needs better technique during training rather than more training. Yet, the young person can attribute their failure to training with bad technique, rather than that they are simply unavoidably bad at soccer.
+
+
+I take this re-attribution training to the maximum. I find a way to understand my possible effects on everything, including but not limited to considering that my energy over that week wasn’t good enough, I should have smiled a little longer, I could have asked that question with a different tone, or any other manner of stretching it in order to find a way to improve.
+
+
+Simply put, fault is a tool used to improve by those who will not lose. Encourage students to find what actions of theirs may have changed the outcome and learn to change those actions in the future.
+
+
+As an example, I wrote a book and made 3 other projects to apply to Alpha School. But when I cold emailed the founder to get a shot at applying, she told me I still needed to go through their hiring site, which denies me without giving me a chance due to not having a degree.
+
+
+While I certainly did a lot of work to take a shot at working there, I found fault in that I could have put out a little better energy into the world while I was waiting, and I could have asked a better question in my email, like “What would have to happen?” I attribute it to I didn’t do enough, or I didn’t take the right approach, rather than I am not enough, or because I don’t have a degree I will always lose.
+
+
+**Assure that the young person attributes failure to something within their control.**
+
+
+Guided Mastery
+
+
+If a student has a fear, or limiting belief, then try **GUIDED MASTERY**.
+
+
+As the study goes, a week ago Steve swore he was deathly afraid of snakes and would never ever touch one. He avoided that whole section of the zoo and jumped at sticks on the sidewalk that looked like a snake. But when his therapist went through a guided mastery approach, in just 3 hours he was completely calm around snakes. First the therapist showed himself holding the snake, then invited Steve to watch it through the glass. After that, Steve touched it with gloves on, before finally letting it slither across his lap.
 
 
 In studies using this process, it showed significant improvement in performance, as well as people like Steve reporting they were feeling more confident in other parts of their lives. As the follow up continued, the positive effects grew.
 
 
-I used to be afraid of medical needles. I had seen my mom in the hospital with needles in her arm and, since feeling overwhelmed by that, had developed a fear of them. Through careful practice of being around them, not rushing vaccinations, and breathing, I found my way to even getting my own blood drawn alone.⁶
+In my own life I used to be afraid of medical needles. I had seen my mom in the hospital with needles in her arm and, since feeling overwhelmed by that, had developed a fear of them.
 
 
-7. Positive Welcoming
+Through careful practice of being around them, then holding them, and not rushing vaccinations, and breathing, I found my way to getting my own blood drawn alone.
 
 
-You ever see those videos of teachers greeting kids at the door with dance moves or hugs, high fives or pushups? Well, it's proven that greeting students by name with just a positive statement, let alone dance moves, improves students' behavior and outcomes significantly. In a study in the *Journal of Positive Behavior Interventions*, it showed that with positive greetings at the door, engaged time rose 20 percentage points and disruptive behavior dropped 71%.
+**Walk the young person toward their fear one small step at a time.**
 
 
-Said concisely, welcoming kids welcomes in more engagement and better behavior.
+Positive Welcoming
 
 
-Personally I do this constantly, because of the book *How to Win Friends and Influence People*, on top of common sense. Names are the most magical words to people, and so are positive compliments. Whether it's someone on the street or my housemates (I have 24), I greet them with their name and something awesome about them often.⁷
+If a young person is coming into your space then implement **POSITIVE WELCOMING** which shows an effect size of d ~0.93 / ~0.87
 
 
-8. Coaching Training, Regulation and Interventions
+Have you ever seen those videos of teachers greeting kids at the door with dance moves or hugs, high fives or pushups? Well, it’s proven that greeting students by name with just a positive statement, let alone dance moves, improves students’ behavior and outcomes significantly.
 
 
-The caveat to this is that it is a bundle of techniques, much like Direct Instruction in my learning sciences summary. However, it shows a significant change to youth behavior and illustrates well the potential of combining motivational techniques.
+In a study in the Journal of Positive Behavior Interventions, it showed that with positive greetings at the door, engaged time in class rose 20 percentage points and disruptive behavior dropped 71%.
 
 
-This study was performed with kids on Little League baseball teams. Kids with the same win-loss record were either given a coach who had a 2 hour training on emotional regulation, giving technical feedback instead of frustration, and reinforcing effort; the other group was given no training. The difference was stark: 26% of the kids who got the coaches without training quit, and only 5% quit if their coach was trained.
+Said concisely, welcoming kids welcomes more engagement and better behavior.
 
 
-I spent a year working at the Boys and Girls Club of Bellevue in Washington State. There I was in charge of a class of 30 kids, and often multiple classes. Within a few weeks of beginning, kids were complaining to their teachers that they weren't in my class. When we would go out to play on the playground I would run sports games or playground games, but there was an interesting finding I had. The levels of participation in my games vs the games of my colleagues were often different. In some part it was because I forbade technology, but in another part I believe it was because, rather than reinforcing results or being frustrated, I worked with the kids to find the fun for them, based on training I had prior to my time at the Boys and Girls Club.⁸
+Personally I do this constantly, because of the book How to Win Friends and Influence People, on top of common sense. Names are the most magical words to people, and so are positive compliments. Whether it’s someone on the street or my housemates (I have 24), I greet them with their name and something awesome about them often. Try using your young person’s name and a positive statement more often.
 
 
-The theories underneath
+**Greet the young person by name with something positive.**
 
 
-While these techniques are effective and make significant improvements to students' performance, I also find it important to understand some of the theories behind how these techniques are developed.
+Coaching Training
 
 
-First, a popular one called Self-Determination Theory, which outlines what a person needs to feel internally motivated. It is structured into three requirements: **Autonomy**, meaning power over making their own decisions; **Competence**, a real feeling that they are improving and accomplishing hard things; and **Relatedness**, defined as a connectedness to one's peers.
+If you want to change the world then change yourself. That also means if you want to change them, change yourself. In this case that means getting training in **COACHING, REGULATING yourself AND INTERVENTIONS** which showed a change from a 26% dropout rate to a 5% dropout rate after the coaches were trained.
 
 
-Self-Determination Theory, while not having a specific effect size, has thousands of correlational studies showing its bolstering of performance.
+The caveat to this is that it is a bundle of techniques, however, it shows a significant change to youth behavior and illustrates well the potential of combining motivational techniques.
 
 
-The next is school connectedness, which means the student feels they have at least one adult at school who cares about them and would notice if they don't show up. While this doesn't have an effect size, it is shown across many studies that the students with higher attendance, performance, happiness, etc., have high connectedness within the school.
+This study was performed with kids on Little League baseball teams.
 
 
-What about other students? What in the culture do we want to optimize for there? This comes from a David Yeager study that found peer norms — what is normal to your peers — as predictors of acceptance of growth mindset. Basically, make it socially good to do the desired behavior for your kids and they'll do it and improve on it.
+Kids with the same win-loss record were separated into two groups. One group was given a coach who had a 2 hour training on emotional regulation, giving technical feedback instead of frustration, and reinforcing effort; the other group was given coaches who did not receive that 2 hour training.
 
 
-Why does any of this matter to me? Summarization is depth of knowledge level 2 and a proven way to learn. More importantly, I find raising the generation to be what heals me and helps the world most. It is my life's work, and so I am committed to learning about it.⁹
+The difference in results was stark: 26% of the kids who got the coaches without training quit, and only 5% quit if their coach was trained.
+
+
+In my life I’ve seen this to be true. I spent a year working at the Boys and Girls Club of Bellevue in Washington State. There I was in charge of a class of 30 kids, and often multiple classes. Within a few weeks of beginning, kids were complaining to their teachers that they weren’t in my class. When we would go out to play on the playground I would run sports games or playground games, but there was an interesting finding I had.
+
+
+The levels of participation in my games vs the games of my colleagues were often different. (Kids joined my games more often and stayed longer) This was the effect of using my prior training in building sales teams.
+
+
+**Train yourself before you try to train them.**
+
+
+Counter claims
+
+
+Now, some people may try and claim young people’s brains are simply less capable than adults’ brains. That literally they are smaller and this limits their ability. This is, in parts, true. Kids younger than 16 have a smaller short-term memory than adults, and some parts of their brains have different capabilities.
+
+
+However, despite this, differences between youth capacity and adults’ capacity is often explained by motivational flaws in the ways adults talk to young people rather than worse ability. As an example, more openness in youth brains allows them to pursue different novel solutions which can outperform an adult’s traditional solution, but they are reprimanded for trying new approaches. See the Marshmallow challenge.
+
+
+Sometimes, children outwit their parents. They often sneak out of their homes to hangout with their friends at night, or to party unbeknownst to their parents.
+
+
+**So, despite the difference in capability there isn’t evidence to support that adults are simply better than children.**
+
+
+Conclusion
+
+
+To conclude, If you want to motivate young people, understand and respect their autonomy, competence, and relation to others. If the old try the above techniques, and remember, while youth brains are different they are not less capable. If you do this, you may just be the next László Polgár. (A psychologist who parented all three of his daughters to speaking 3+ languages and being top 20 chess players while being happy). You just might move the world forward.
+
+
+TLDR
+
+
+**Beliefs**
+
+
+- So, the foundation of a child being motivated to do something by an adult, is the adult believing the child can do it.
+- Make sure the young person knows you care about them.
+- High standards, high support.
+- Understand there is a barrier of mistrust.
+- Kids care about status and respect and want to do meaningful work to get it.
+- Line up the healthy behavior and status.
+- Give the young person choices, hard things they can win at, and people to do them with.
+
+
+**Practices**
+
+
+- **Transparency statement:** Tell the young person why you’re asking before you ask.
+- **Wise feedback:** Pair every correction with your belief that they can meet the standard.
+- **Belonging:** Basically, get the student to see others felt the same then give advice to a younger self.
+- **Utility value:** Have the young person write a paragraph or two about how they might use the material.
+- **Values affirmation:** Have the young person write about things that are important to them.
+- **Stress reappraisal:** Tell the young person their nerves are their body getting ready.
+- **Implementation intentions:** Have the young person write their habits as if-then statements.
+- **Re-attribution:** Assure that the young person attributes failure to something within their control.
+- **Guided mastery:** Walk the young person toward their fear one small step at a time.
+- **Positive welcoming:** Greet the young person by name with something positive.
+- **Coaching training:** Train yourself before you try to train them.
+
+
+**Counter claims**
+
+
+- So, despite the difference in capability there isn’t evidence to support that adults are simply better than children.
 
 
 Sources
 
 
-1. 17% → 71% revision rates, and 82% → 0% among the students lowest in trust, from this study: Yeager, Purdie-Vaughns, Garcia, Apfel, Brzustoski, Master, Hessert, Williams & Cohen 2014, *Journal of Experimental Psychology: General*. Worth saying precisely: those rates are for the Black seventh-graders in the sample, and the 82%/0% split is for the Black students who reported the least trust in school. The effect ran in the same direction for White students but smaller.
+**Beliefs**
 
-2. Belonging: Walton & Cohen 2011, *Science* — halved the Black–White GPA gap over three years, on a sample of 92 students at one selective university. Utility value: Hulleman & Harackiewicz 2009, *Science*, 262 students across 30 high school science classrooms — the gains landed on students with low expectations of success and not on the rest. Values affirmation: Cohen, Garcia, Apfel & Master 2006 and Cohen et al. 2009, both *Science*. The honest number for that last one is the meta-analysis — Wu, Spreckelsen & Cohen 2021, *Journal of Social Issues*, 58 studies: Hedges' g = 0.15 for students under identity threat, and g = 0.01 for everyone else. Hanselman, Rozek, Grigg & Borman 2017 ran a large-scale replication in the same setting and found null effects. So: small, real, and only for the people it is aimed at.
 
-3. d = 0.23 from this meta-analysis: *Scientific Reports* 2024, a pooled analysis of randomized controlled trials on stress arousal reappraisal and stress-is-enhancing mindsets. The community college study itself is Jamieson, Peters, Greenwood & Altose 2016, *Social Psychological and Personality Science*, 93 students across five semesters — the 0.23 is the pooled figure across the literature, not that one study's result.
+- [10-25 The Science of Motivating Young People by David Yeager](https://www.amazon.com/dp/1668023881?plpRedirect=mhFallback&ref=clp_hp_h_pc)
+- Expectancy effect: Rosenthal & Jacobson (1968), [Pygmalion in the Classroom](https://doi.org/10.1007/BF02322211)
+- School connectedness: CDC (2009), [School Connectedness: Strategies for Increasing Protective Factors Among Youth](https://stacks.cdc.gov/view/cdc/5767)
+- Tobacco company youth ads and smoking: Wakefield et al. (2006), [Effect of Televised, Tobacco Company–Funded Smoking Prevention Advertising on Youth](https://doi.org/10.2105/AJPH.2005.083352)
+- Truth campaign: Farrelly et al. (2005), [Evidence of a Dose–Response Relationship Between “truth” Antismoking Ads and Youth Smoking Prevalence](https://pmc.ncbi.nlm.nih.gov/articles/PMC1449196)
+- Self-determination theory: Ryan & Deci (2000), [Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being](https://pubmed.ncbi.nlm.nih.gov/11392867/)
 
-4. d = 0.65 from this meta-analysis: Gollwitzer & Sheeran 2006, *Advances in Experimental Social Psychology*, pooling 94 independent tests. It is the largest effect size in this whole write-up, and the one with the least to do with a classroom.
 
-5. No single pooled effect size for this one — attributional retraining is a treatment literature rather than one procedure, and the reviews report it by outcome rather than as one number. The foundations are Wilson & Linville 1982, *Journal of Personality and Social Psychology*, and the review is Haynes, Perry, Stupnisky & Daniels 2009, *Higher Education: Handbook of Theory and Research*, Vol. 24. Same situation as Cognitive Load Theory in my learning science write-up: a framework with real evidence under it and no one headline number.
+**Scientific Actions**
 
-6. Steve is my own illustration, not a case from the paper. The real study is Bandura, Blanchard & Ritter 1969, *Journal of Personality and Social Psychology* — guided participant modeling beat both symbolic modeling and desensitization on snake phobia, and the gains generalized to situations that had nothing to do with snakes. That generalization is the interesting part, and it is where Bandura's self-efficacy theory came from.
 
-7. d = 0.93 on engagement and d = 0.87 on disruption, from this study: Cook, Fiat, Larson, Daikos, Slemrod, Holland, Thayer & Renshaw 2018, *Journal of Positive Behavior Interventions*, 203 students across 10 classrooms. The raw numbers: academic engaged time went 58.75% → 79.70%, and disruptive behavior went 13.68% → 4.13%. That drop is 9.55 percentage points in absolute terms, which is a 70% cut in relative terms — both are the same fact, and the relative one is the one people quote.
+- Transparency statement: Dobson, Dittmann & Yeager (2025), [A Transparency Statement Improves Trust in Community-Police Interactions](https://doi.org/10.1038/s41467-024-55709-6)
+- Wise feedback: Yeager et al. (2014), [Breaking the Cycle of Mistrust: Wise Interventions to Provide Critical Feedback Across the Racial Divide](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/yeager_et_al._2014_-_breaking_the_cycle_of_mistrust.pdf)
+- Belonging: Walton & Cohen (2011), [A Brief Social-Belonging Intervention Improves Academic and Health Outcomes of Minority Students](https://pubmed.ncbi.nlm.nih.gov/21415354/)
+- Utility value: Hulleman & Harackiewicz (2009), [Promoting Interest and Performance in High School Science Classes](https://doi.org/10.1126/science.1177067)
+- Values affirmation: Cohen et al. (2006), [Reducing the Racial Achievement Gap: A Social-Psychological Intervention](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/cohen_et_al._2006_-_reducing_the_racial_achievement_gap.pdf)
+- Stress arousal reappraisal: Jamieson, Peters, Greenwood & Altose (2016), Reappraising Stress Arousal Improves Performance and Reduces Evaluation Anxiety in Classroom Exam Situations ([summary](https://www.psypost.org/reconceptualizing-stress-as-a-coping-tool-improves-students-performance-on-upcoming-math-exam/))
+- Implementation intentions: Gollwitzer & Sheeran (2006), [Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1)
+- Re-attribution training: Wilson & Linville (1982), [Improving the Academic Performance of College Freshmen: Attribution Therapy Revisited](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/wilson_linville_1982_-_improving_the_academic_performance_of_college_freshmen.pdf)
+- Guided mastery: Bandura, Blanchard & Ritter (1969), [Relative Efficacy of Desensitization and Modeling Approaches for Inducing Behavioral, Affective, and Attitudinal Changes](https://doi.org/10.1037/h0028276)
+- Positive welcoming: Cook et al. (2018), [Positive Greetings at the Door: Evaluation of a Low-Cost, High-Yield Proactive Classroom Management Strategy](https://eric.ed.gov/?id=EJ1182943)
+- Coach training: Barnett, Smoll & Smith (1992), Effects of Enhancing Coach-Athlete Relationships on Youth Sport Attrition, The Sport Psychologist, 6, 111–127 ([cited by Project Play](https://projectplay.org/the-8-plays/train-all-coaches))
 
-8. 26% → 5% dropout, from this study: Barnett, Smoll & Smith 1992, *The Sport Psychologist*. One detail worth keeping straight: they did not match the teams on record. They checked afterwards and found that won-lost percentage did not differ between the kids who quit and the kids who came back, which is what rules out "they quit because they lost."
 
-9. Self-Determination Theory: Deci & Ryan, developed from 1985 onward — a theory with a very large correlational literature and no single effect size, which is why I have not given one. School connectedness: Resnick et al. 1997, *JAMA*, from the Add Health study of over 12,000 adolescents — again correlational, so read it as "these travel together," not "this causes that." Peer norms: Yeager et al. 2019, *Nature*, the National Study of Learning Mindsets — 12,490 students across 65 schools, where the mindset intervention worked in schools whose peer norms supported it and did not in schools where they didn't.
+**Counter claims and conclusion**
+
+
+- Marshmallow challenge: Tom Wujec (2010), [Build a Tower, Build a Team](https://www.ted.com/talks/tom_wujec_build_a_tower_build_a_team) (TED talk)
+- [László Polgár](https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Polg%C3%A1r)
