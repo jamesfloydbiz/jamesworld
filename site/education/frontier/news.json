@@ -2,6 +2,114 @@
  {
   "kind": "study",
   "name": "Study",
+  "text": "Malamut, Langlois, Malik, Gormley, Rosenfeld & Demszky (2026), EdWorkingPaper 26-1669",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1669",
+  "source": "https://edworkingpapers.com/ai26-1669"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Jackson & Wolf (2026), EdWorkingPaper 26-1668",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1668",
+  "source": "https://edworkingpapers.com/ai26-1668"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Argueta & Miller (2026), EdWorkingPaper 26-1667",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1667",
+  "source": "https://edworkingpapers.com/ai26-1667"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Department of Education",
+  "text": "Policy: Rescinded 118 guidance documents, more than 1,400 pages, many of them Title IX and Title VI resources, per a Federal Register notice (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/education-department-rescinded-118-guidance-documents-for-districts/876502/",
+  "source": "https://www.k12dive.com/news/education-department-rescinded-118-guidance-documents-for-districts/876502/"
+ },
+ {
+  "kind": "fact",
+  "name": "USDA",
+  "text": "Rulemaking: Proposed school meal standards would limit added sugars, end deep-fat frying and require 100% whole grains; USDA estimates the cost at $4.8B to $13B over five years; comments close Jan 4 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/what-would-usdas-proposed-school-meal-standards-cost/876499/",
+  "source": "https://www.k12dive.com/news/what-would-usdas-proposed-school-meal-standards-cost/876499/"
+ },
+ {
+  "kind": "fact",
+  "name": "National Microschooling Center",
+  "text": "Report: Study by UT Austin's Daniel Hamlin of about 400 students in 27 microschools found more than half beat expected i-Ready growth in reading and 47% in math; sample not random (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://localnews8.com/stacker-k-12/2026/12/04/microschool-students-keep-pace-academically-on-national-test-new-data-shows",
+  "source": "https://localnews8.com/stacker-k-12/2026/12/04/microschool-students-keep-pace-academically-on-national-test-new-data-shows"
+ },
+ {
+  "kind": "fact",
+  "name": "Branching Minds",
+  "text": "Acquisition: Bought IEP&Me (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://educationinvestor.co.uk/branching-minds-acquires-iepme/",
+  "source": "https://educationinvestor.co.uk/branching-minds-acquires-iepme/"
+ },
+ {
+  "kind": "fact",
+  "name": "Home School Graduation Recognition Act",
+  "text": "Policy: Senate passed H.R. 6392 by unanimous consent on Dec 3, sending the president a bill that treats home-school completers as high school graduates for federal student aid (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://hslda.org/post/us-hr-6392-s-3747",
+  "source": "https://hslda.org/post/us-hr-6392-s-3747"
+ },
+ {
+  "kind": "fact",
+  "name": "Boston Public Schools",
+  "text": "Closures: School Committee voted 6-1 to close three schools in 2028; enrollment fell nearly 20% since 2017-18, to 44,846 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/boston-public-schools-to-close-3-schools-in-2028/876364/",
+  "source": "https://www.k12dive.com/news/boston-public-schools-to-close-3-schools-in-2028/876364/"
+ },
+ {
+  "kind": "fact",
+  "name": "Institute of Education Sciences",
+  "text": "Report: GAO found about 90% of IES staff left between Jan 2025 and Jan 2026, NCES fell from 104 staff to 12, and 108 contracts worth about $791M were canceled (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/shrinking-of-education-department-research-arm-puts-mission-at-risk/876179/",
+  "source": "https://www.k12dive.com/news/shrinking-of-education-department-research-arm-puts-mission-at-risk/876179/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Bueno, Hasan, Mawi, Page & Smith (2026), EdWorkingPaper 26-1651",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1651",
+  "source": "https://edworkingpapers.com/ai26-1651"
+ },
+ {
+  "kind": "fact",
+  "name": "England",
+  "text": "Policy: DfE set out a curriculum and assessment overhaul, including cutting about 10% of average GCSE exam time, a new Year 8 reading test and a Year 6 oracy assessment (Nov 2026)",
+  "date": "2026-11",
+  "self_reported": false,
+  "href": "https://www.gov.uk/government/news/curriculum-overhaul-matched-by-testing-shake-up-to-help-every-child-succeed",
+  "source": "https://www.gov.uk/government/news/curriculum-overhaul-matched-by-testing-shake-up-to-help-every-child-succeed"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
   "text": "Kowalski & Hashim (2026), NWEA report",
   "date": "2026",
   "self_reported": false,
