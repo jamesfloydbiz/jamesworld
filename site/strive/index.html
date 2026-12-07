@@ -134,6 +134,16 @@
   .card li{margin:0 0 5px;}
   .card li:last-child{margin-bottom:0;}
   .card p + p{margin-top:9px;}
+  /* A postage-stamp photo in the bottom right of an experience card, where
+     there is a photo of that job on the site. */
+  .card.stamped{display:grid; grid-template-columns:1fr auto; column-gap:18px;}
+  .card.stamped .k,.card.stamped h4{grid-column:1 / -1;}
+  .card.stamped .stamp{align-self:end; display:block; width:108px; height:auto; aspect-ratio:4/3;
+    object-fit:cover; border-radius:6px; border:1px solid var(--rule);}
+  @media (max-width:560px){
+    .card.stamped{grid-template-columns:1fr;}
+    .card.stamped .stamp{justify-self:end; margin-top:12px;}
+  }
   @media (min-width:780px){ .card.wide{grid-column:1 / -1;} }
   .yt{margin:16px auto 0; max-width:880px; font-size:12.5px; color:var(--grey);}
   .yt[hidden]{display:none;}
@@ -228,7 +238,7 @@
   <section id="experience">
     <div class="secthead"><h2>Experience</h2><div class="line"></div></div>
     <div class="cards">
-      <div class="card wide">
+      <div class="card wide stamped">
         <span class="k">Nov 2024 – Dec 2025</span>
         <h4>Chief of Staff — BetterWealth</h4>
         <ul>
@@ -236,8 +246,10 @@
           <li>Covered Marketing, Operations, Event and Content Production, Administration, Partnerships, and Strategy.</li>
           <li>Automated content production with AI agents → 100k+ views and 30 hrs/week saved.</li>
         </ul>
+        <img class="stamp" src="/strive/stamp-betterwealth.jpg" width="320" height="240" loading="lazy" decoding="async"
+             alt="A full room of people seated at long tables at a BetterWealth event.">
       </div>
-      <div class="card">
+      <div class="card stamped">
         <span class="k">Nov 2023 – Jun 2024</span>
         <h4>Chief of Staff — Keiretsu Forum NW, Keiretsu Capital, NW Angel Fund</h4>
         <ul>
@@ -245,6 +257,8 @@
           <li>Analyzed and facilitated hundreds of startup pitches.</li>
           <li>Improved membership sales funnel through measurement; ran inbound and outbound marketing.</li>
         </ul>
+        <img class="stamp" src="/strive/stamp-keiretsu.jpg" width="320" height="240" loading="lazy" decoding="async"
+             alt="A Keiretsu Forum meeting: investors at tables facing a screen in a wood-panelled room.">
       </div>
       <div class="card">
         <span class="k">Jul 2021 – Jul 2022</span>
@@ -263,13 +277,15 @@
           <li>Developed programming and supported site operations.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card stamped">
         <span class="k">Jan 2025 – Feb 2026</span>
         <h4>Event Producer &amp; Operations — Jets and Capital</h4>
         <ul>
           <li>Private jet-hangar parties for family offices. Also dinners, yachts, and resorts.</li>
           <li>Ran events across SLC, Vegas, Miami, NY, and SF.</li>
         </ul>
+        <img class="stamp" src="/strive/stamp-jets.jpg" width="320" height="240" loading="lazy" decoding="async"
+             alt="Open hangar doors framing three private jets, with rows of chairs set out inside.">
       </div>
     </div>
     <p class="refnote">All of it at <a href="/resume/">jamesfloyds.world/resume</a>.</p>
