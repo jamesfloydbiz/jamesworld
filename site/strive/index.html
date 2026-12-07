@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James Floyd — for Strive</title>
+<meta name="description" content="James Floyd's application to Strive Charter School for Head of AI and School Operations.">
+<link rel="canonical" href="https://jamesfloyds.world/strive/">
+<meta property="og:title" content="James Floyd — for Strive">
+<meta property="og:description" content="James Floyd's application to Strive Charter School for Head of AI and School Operations.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jamesfloyds.world/strive/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Same shell as /foundersschool, in Strive's navy and green. Every sentence
+     on the page is James's own or a reference's: the experience bullets are
+     the resume's, the build descriptions are the Tech Builds page's. */
+  :root{
+    --blue:#1D3F7C;
+    --green:#5BAE2E;
+    --ink:#111827;
+    --grey:#6B7280;
+    --faint:#9CA3AF;
+    --rule:#E5E7EB;
+    --paper:#FBFBFD;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:400; line-height:1.68; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:0 24px 40px;}
+
+  /* site mark, top left, same place on every page */
+  .mark{position:fixed; top:18px; left:20px; z-index:80;
+    display:flex; align-items:center; gap:14px;}
+  .mark a{display:inline-flex; align-items:center; text-decoration:none;
+    color:var(--grey); font-size:12.5px; font-weight:500; letter-spacing:.04em;
+    transition:color .2s;}
+  .mark a:hover{color:var(--ink);}
+  .mark .logo{width:30px; height:30px;}
+  /* logo.svg is drawn white for the dark pages; invert it for this one */
+  .mark .logo img{width:100%; height:100%; display:block; filter:invert(1);}
+  @media (max-width:600px){ .mark{top:12px; left:14px; gap:10px;} .mark .logo{width:26px; height:26px;} }
+
+  header{padding:clamp(76px,10vh,116px) 0 0; text-align:left;}
+  .eyebrow{font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--blue); font-weight:600; margin:0 0 18px;}
+  h1{font-size:clamp(26px,4.4vw,40px); line-height:1.14; font-weight:700;
+    letter-spacing:-.022em; margin:0 0 18px;}
+  .sub{margin:0; font-size:clamp(15px,1.7vw,18px);
+    color:var(--grey);}
+
+  /* ── the video ────────────────────────────────────────────────────── */
+  .stage{margin:42px auto 0; max-width:880px;}
+  .frame{position:relative; border-radius:14px; overflow:hidden; background:#0B0B0F;
+    border:1px solid var(--rule);
+    box-shadow:0 1px 2px rgba(17,24,39,.10),
+               0 8px 22px -8px rgba(17,24,39,.20),
+               0 30px 70px -30px rgba(17,24,39,.55);}
+  .slot{position:relative; aspect-ratio:16/9;}
+  .slot video{position:absolute; inset:0; width:100%; height:100%; display:block; background:#0B0B0F;}
+  .waiting[hidden]{display:none;}
+  .waiting{position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:11px; text-align:center;
+    padding:30px; color:var(--faint); background:#0B0B0F;}
+  .waiting b{color:#F3F4F6; font-weight:600; font-size:15px; letter-spacing:.01em;}
+  .waiting a{color:#9BD67A; font-weight:600;}
+  .waiting span{font-size:13.5px; max-width:340px; line-height:1.55;}
+  .unmute{position:absolute; left:14px; bottom:66px; z-index:5;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px 10px 13px; border-radius:99px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; font-weight:600;
+    color:#fff; background:var(--blue); border:0;
+    opacity:.72; transition:opacity .18s, transform .18s;
+    box-shadow:0 6px 18px -8px rgba(0,0,0,.55);}
+  .unmute:hover,.unmute:focus-visible{opacity:1; transform:translateY(-1px);}
+  /* keep the pill small so it does not sit on his face, but give it a real
+     44px touch target underneath */
+  .unmute::after{content:''; position:absolute; inset:-6px -4px;}
+  @media (max-width:560px){
+    .unmute{left:10px; bottom:62px; width:40px; height:40px; padding:0;
+      border-radius:50%; justify-content:center;}
+    .ulab{display:none;}
+    .unmute svg{width:17px; height:17px;}
+  }
+  .unmute[hidden]{display:none;}
+  .unmute svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;}
+  .unmute svg path:first-child{fill:currentColor; stroke:none;}
+
+  section{padding:64px 0 0;}
+  .secthead{display:flex; align-items:center; gap:15px; margin-bottom:26px;}
+  .secthead h2{font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
+    font-weight:600; color:var(--grey); margin:0; white-space:nowrap;}
+  .secthead .line{flex:1; height:1px; background:var(--rule);}
+  .secthead .more{font-size:12.5px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap;}
+  .secthead .more:hover{text-decoration:underline;}
+  /* On a phone the heading and the link do not both fit beside the rule. */
+  @media (max-width:480px){
+    #builds .secthead{justify-content:space-between; gap:10px;}
+    #builds .secthead .line{display:none;}
+    #builds .secthead h2{letter-spacing:.14em;}
+  }
+
+  .lead{font-size:16.5px; color:var(--grey); max-width:72ch; margin:0 0 26px;}
+  .lead a{color:var(--blue); font-weight:600; text-decoration:none;}
+  .lead a:hover{text-decoration:underline;}
+
+  .cards{display:grid; gap:14px;}
+  @media (min-width:780px){ .cards{grid-template-columns:1fr 1fr;} }
+  .card{display:block; text-decoration:none; color:inherit; background:#fff;
+    border:1px solid var(--rule); border-radius:11px; padding:22px;
+    transition:border-color .2s, transform .2s, box-shadow .2s;}
+  .card:hover{border-color:var(--blue); transform:translateY(-2px);
+    box-shadow:0 18px 36px -28px rgba(29,63,124,.55);}
+  .card .k{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--blue); font-weight:700;}
+  .card h4{font-size:18px; font-weight:600; margin:9px 0 7px; letter-spacing:-.012em;}
+  .card p{font-size:14.5px; color:var(--grey); margin:0; line-height:1.6;}
+  /* Experience cards are not links, so they do not lift on hover. */
+  div.card:hover{border-color:var(--rule); transform:none; box-shadow:none;}
+  .card ul{margin:0; padding:0 0 0 18px; font-size:14.5px; color:var(--grey); line-height:1.6;}
+  .card li{margin:0 0 5px;}
+  .card li:last-child{margin-bottom:0;}
+  .card p + p{margin-top:9px;}
+  @media (min-width:780px){ .card.wide{grid-column:1 / -1;} }
+  .yt{margin:16px auto 0; max-width:880px; font-size:12.5px; color:var(--grey);}
+  .yt[hidden]{display:none;}
+  .yt a{color:var(--blue); font-weight:600; text-decoration:none;}
+  .yt a:hover{text-decoration:underline;}
+
+  /* ── references ───────────────────────────────────────────────────── */
+  .refs{display:grid; gap:22px;}
+  /* start, not stretch — otherwise a short quote's rule runs the full height
+     of whatever long quote sits beside it */
+  @media (min-width:780px){ .refs{grid-template-columns:1fr 1fr; align-items:start;} }
+  .ref{border-left:2px solid var(--rule); padding:1px 0 1px 17px;}
+  .ref q{display:block; quotes:'\201C' '\201D'; font-size:15.5px; line-height:1.6;
+    margin-bottom:10px;}
+  .ref .who{font-size:12.5px; font-weight:600;}
+  .ref .role{font-size:11.5px; color:var(--grey); line-height:1.5;}
+  .refnote{margin:26px 0 0; font-size:12.5px; color:var(--grey);}
+  .refnote a{color:var(--blue); text-decoration:none; font-weight:600;}
+  .refnote a:hover{text-decoration:underline;}
+
+  /* ── contact ──────────────────────────────────────────────────────── */
+  .reach{display:grid; gap:14px;}
+  @media (min-width:740px){ .reach{grid-template-columns:repeat(3,1fr);} }
+  .reach .card{display:flex; flex-direction:column;}
+  .reach svg{width:19px; height:19px; color:var(--blue); margin-bottom:12px;}
+  .reach .v{font-size:14.5px; color:var(--ink); margin-top:5px; word-break:break-word;}
+
+  footer{padding:52px 0 72px; text-align:center; font-size:12.5px; color:var(--grey);}
+  footer a{color:var(--blue); text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="mark">
+  <a class="logo" href="/" aria-label="Return to home"><img src="/logo.svg" alt="JF"></a>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <h1>Dear Strive,</h1>
+
+    <div class="stage">
+      <div class="frame">
+        <div class="slot">
+          <video id="vsl" playsinline autoplay muted controls preload="metadata"
+                 poster="/strive/poster.jpg" width="1280" height="720">
+            <source src="/strive/vsl.mp4" type="video/mp4">
+          </video>
+          <button class="unmute" id="unmute" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <span class="ulab">Tap for sound</span>
+          </button>
+          <div class="waiting" id="waiting" hidden>
+            <b>Can't play the video here</b>
+            <span>Just keep scrolling, it is all on this page.</span>
+          </div>
+        </div>
+      </div>
+      <p class="yt" id="yt" hidden>Watch it on <a id="ytlink" href="#" target="_blank" rel="noopener">YouTube</a>.</p>
+    </div>
+  </header>
+
+  <!-- Applied for Head of AI and School Operations, Dec 2026.
+       https://www.comeet.com/jobs/strivecharterschool/BA.00A/head-of-ai-and-school-operations/62.67F
+       The posting asks for AI building, operations or startup experience, and
+       someone who will put in the hours. The references and experience below
+       were picked against that, all from /references, /resume and
+       /projects/tech-builds. -->
+  <section id="references">
+    <div class="secthead"><h2>What people said</h2><div class="line"></div></div>
+    <div class="refs" id="refs">
+      <div class="ref">
+        <q>I've been running events for over 10 years and have managed 150 direct reports over my career, and James is one of the best people I've ever worked with. He's extremely dedicated, a true team player, and just a great guy with a go-hard attitude. When we ran Outlier Summit for 1,200 people, James took over day two completely and managed every floor activation and task, and everything ran smoothly. Whoever works with James next is going to be the luckiest.</q>
+        <div class="who">Maks Lepokhin</div>
+        <div class="role">Head of Events &amp; Design, Andrew’s Mixers &amp; Fibe · Shortlist NYC</div>
+      </div>
+      <div class="ref">
+        <q>James Floyd is your guy. The best by a wide margin at driving the intersection between function, execution, and relationship.</q>
+        <div class="who">Jarom Christensen</div>
+        <div class="role">Family Office Advisor · Investor Relations at Jets &amp; Capital</div>
+      </div>
+      <div class="ref">
+        <q>You lowkey inspire me with how hard you work, how much you work.</q>
+        <div class="who">Dom Rufran</div>
+        <div class="role">President of BetterWealth · Ex-NFL Player</div>
+      </div>
+      <div class="ref">
+        <q>I met James in Austin, Texas at an event and he blew me away then with his hard work, resourcefulness and willingness. I got to know him even more this past week while working the Outliers Summit. I am now in even more awe of him. He took charge in such a natural, kind and efficient way. No ask was too big or too small. He really knew how to take care of his people while making sure we were producing the best event possible. He is truly a remarkable human.</q>
+        <div class="who">Danielle Raskin</div>
+        <div class="role">Curating experiences, community &amp; connection</div>
+      </div>
+      <div class="ref">
+        <q>James, it was a true pleasure. You not only helped but also made it an even better experience. Grateful to be friends!! Thank you for being the person who says yes and figures it out. ☀️</q>
+        <div class="who">Lauren Sawyer</div>
+        <div class="role">Community Builder · Events @ Duel</div>
+      </div>
+      <div class="ref">
+        <q>I've got to know James Floyd over the past year and can vouch for his talent, creativity, work ethic, and connecting skills plus many more. I hope one of my partners in NYC finds this and gets a chance to work with you.</q>
+        <div class="who">Austin Moss</div>
+        <div class="role">Austinmoss.com</div>
+      </div>
+    </div>
+    <p class="refnote">Fifty-eight more at <a href="/references/">jamesfloyds.world/references</a>.</p>
+  </section>
+
+  <section id="experience">
+    <div class="secthead"><h2>Experience</h2><div class="line"></div></div>
+    <div class="cards">
+      <div class="card wide">
+        <span class="k">Nov 2024 – Dec 2025</span>
+        <h4>Chief of Staff — BetterWealth</h4>
+        <ul>
+          <li>Brought ideas into reality and solved problems before and as they happened.</li>
+          <li>Covered Marketing, Operations, Event and Content Production, Administration, Partnerships, and Strategy.</li>
+          <li>Automated content production with AI agents → 100k+ views and 30 hrs/week saved.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Nov 2023 – Jun 2024</span>
+        <h4>Chief of Staff — Keiretsu Forum NW, Keiretsu Capital, NW Angel Fund</h4>
+        <ul>
+          <li>Key member of a 23-person team facilitating $100M+/year in funding into startups and organizing hybrid events with ~2,000 registrants.</li>
+          <li>Analyzed and facilitated hundreds of startup pitches.</li>
+          <li>Improved membership sales funnel through measurement; ran inbound and outbound marketing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Jul 2021 – Jul 2022</span>
+        <h4>Executive Leader — Royal Management, Inc.</h4>
+        <ul>
+          <li>Recruited, hired, managed, and coached a team of 5–30 members, consistently expanding and rebuilding teams.</li>
+          <li>Oversaw strategic and back-end operations: customer segmentation, marketing strategy, payroll, taxes, inventory, and territory development.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Aug 2022 – Jun 2023</span>
+        <h4>Youth Development Specialist — Boys &amp; Girls Clubs of America</h4>
+        <ul>
+          <li>Taught kids ages 5–17 mindset, habits, and gratefulness.</li>
+          <li>Consistently changed sites and built credibility and leadership stake with different groups of kids.</li>
+          <li>Developed programming and supported site operations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Jan 2025 – Feb 2026</span>
+        <h4>Event Producer &amp; Operations — Jets and Capital</h4>
+        <ul>
+          <li>Private jet-hangar parties for family offices. Also dinners, yachts, and resorts.</li>
+          <li>Ran events across SLC, Vegas, Miami, NY, and SF.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="refnote">All of it at <a href="/resume/">jamesfloyds.world/resume</a>.</p>
+  </section>
+
+  <section id="builds">
+    <div class="secthead"><h2>Featured Tech Builds</h2><div class="line"></div><a class="more" href="/projects/tech-builds/" target="_blank" rel="noopener">All tech builds &rarr;</a></div>
+    <div class="cards">
+      <a class="card" href="/foundersschool/signout/demo.html" target="_blank" rel="noopener">
+        <span class="k">Working demo &middot; phone, RA board + family view</span>
+        <h4>Digital Sign-Out &amp; Tracking</h4>
+        <p>Life360 locations synced with Google Calendar events and mapping to have an all in one place dashboard of Founders.School kids.</p>
+        <p>Demo data, built in the structure of the Life360 API. RA board passcode: <strong>demo</strong>.</p>
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <span class="k">Archive</span>
+        <h4>Network Automation</h4>
+        <p>An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.</p>
+        <p>TLDR: Boardy AI before it existed.</p>
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <span class="k">Archive</span>
+        <h4>AI Coded Calculators</h4>
+        <p>Financial calculators coded with Claude Code for internal use at BetterWealth.</p>
+        <p>Life insurance: internal value calculator, external value calculator, IRR calculator.</p>
+        <p>Personal finance: portfolio comparison, 4% rule calculator.</p>
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <span class="k">Archive</span>
+        <h4>Organic YouTube to Calls Booked Dashboard</h4>
+        <p>A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <span class="k">Archive</span>
+        <h4>Multi-Agent Blog Team</h4>
+        <p>An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
+      </a>
+      <a class="card" href="https://jamesfloydbiz.github.io/course-builder/" target="_blank" rel="noopener">
+        <span class="k">New &middot; October 2026</span>
+        <h4>The Practice Machine</h4>
+        <p>Upload a picture of what you need to learn and get practice based on the science of learning.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="secthead"><h2>Reach me</h2><div class="line"></div></div>
+    <div class="reach">
+      <a class="card" href="https://www.linkedin.com/in/jamesfloydl/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.19 1.46-2.19 2.97V21h-4z"/></svg>
+        <span class="k">LinkedIn</span><span class="v">/in/jamesfloydl</span>
+      </a>
+      <a class="card" id="mail" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.6 6.3 12 12.9l8.4-6.6"/></svg>
+        <span class="k">Email</span><span class="v" id="mailv">&nbsp;</span>
+      </a>
+      <a class="card" href="https://www.instagram.com/jamesfloydsworld/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <span class="k">Instagram</span><span class="v">@jamesfloydsworld</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>James Floyd · <a href="https://jamesfloyds.world">jamesfloyds.world</a></footer>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   WHEN THE YOUTUBE LINK EXISTS: paste it into YT_URL and a "Watch it on
+   YouTube" line appears under the video. The video itself stays the native
+   file, because YouTube's player cannot do 1.1x and this one can.
+   ══════════════════════════════════════════════════════════════════════ */
+const YT_URL = 'https://youtu.be/ABBdQV_Ylmo';
+const RATE = 1.1;
+
+(function(){
+  const a = ['jamesfloydbiz', 'gmail.com'].join('@');
+  document.getElementById('mail').setAttribute('href', 'mail' + 'to:' + a);
+  document.getElementById('mailv').textContent = a;
+})();
+
+if (YT_URL) {
+  document.getElementById('ytlink').href = YT_URL;
+  document.getElementById('yt').hidden = false;
+}
+
+const v = document.getElementById('vsl');
+const pill = document.getElementById('unmute');
+const waiting = document.getElementById('waiting');
+
+/* 1.1x from the first frame. defaultPlaybackRate survives a reload of the
+   source; the listener covers browsers that reset the rate when metadata
+   arrives. Set once, so a viewer who picks another speed keeps it. */
+v.defaultPlaybackRate = RATE;
+v.playbackRate = RATE;
+v.addEventListener('loadedmetadata', function(){ v.playbackRate = RATE; }, { once:true });
+
+/* It starts muted because browsers only autoplay muted video. The pill turns
+   the sound on and goes back to the start, so nobody joins mid-sentence. */
+function syncMute(){ pill.hidden = !(v.muted || v.volume === 0); }
+pill.addEventListener('click', function(){
+  v.muted = false; v.volume = 1;
+  v.currentTime = 0;
+  v.playbackRate = RATE;
+  v.play();
+  syncMute();
+});
+v.addEventListener('volumechange', syncMute);
+v.addEventListener('playing', syncMute);
+v.addEventListener('error', function(){ pill.hidden = true; waiting.hidden = false; });
+v.querySelector('source').addEventListener('error', function(){ pill.hidden = true; waiting.hidden = false; });
+syncMute();
+</script>
+  <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
+       Guarded on the hostname so local previews and builds stay out of the stats. -->
+  <script>
+    if (location.hostname === 'jamesfloyds.world') {
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.src = 'https://gc.zgo.at/count.js';
+      gc.setAttribute('data-goatcounter', 'https://jamesfloyd.goatcounter.com/count');
+      document.head.appendChild(gc);
+    }
+  </script>
+</body>
+</html>
