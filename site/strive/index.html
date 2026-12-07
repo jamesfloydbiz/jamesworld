@@ -6,7 +6,6 @@
 <title>James Floyd — for Strive</title>
 <meta name="description" content="James Floyd's application to Strive Charter School for Head of AI and School Operations.">
 <link rel="canonical" href="https://jamesfloyds.world/strive/">
-<!-- Unlisted, as /alpha/ was. Not in routes.config.mjs, so not in the sitemap. -->
 <meta property="og:title" content="James Floyd — for Strive">
 <meta property="og:description" content="James Floyd's application to Strive Charter School for Head of AI and School Operations.">
 <meta property="og:type" content="website">
@@ -100,6 +99,14 @@
   .secthead h2{font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
     font-weight:600; color:var(--grey); margin:0; white-space:nowrap;}
   .secthead .line{flex:1; height:1px; background:var(--rule);}
+  .secthead .more{font-size:12.5px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap;}
+  .secthead .more:hover{text-decoration:underline;}
+  /* On a phone the heading and the link do not both fit beside the rule. */
+  @media (max-width:480px){
+    #builds .secthead{justify-content:space-between; gap:10px;}
+    #builds .secthead .line{display:none;}
+    #builds .secthead h2{letter-spacing:.14em;}
+  }
 
   .lead{font-size:16.5px; color:var(--grey); max-width:72ch; margin:0 0 26px;}
   .lead a{color:var(--blue); font-weight:600; text-decoration:none;}
@@ -279,7 +286,7 @@
   </section>
 
   <section id="builds">
-    <div class="secthead"><h2>Tech Builds</h2><div class="line"></div></div>
+    <div class="secthead"><h2>Featured Tech Builds</h2><div class="line"></div><a class="more" href="/projects/tech-builds/" target="_blank" rel="noopener">All tech builds &rarr;</a></div>
     <div class="cards">
       <a class="card" href="/foundersschool/signout/demo.html" target="_blank" rel="noopener">
         <span class="k">Working demo &middot; phone, RA board + family view</span>
@@ -287,36 +294,35 @@
         <p>Life360 locations synced with Google Calendar events and mapping to have an all in one place dashboard of Founders.School kids.</p>
         <p>Demo data, built in the structure of the Life360 API. RA board passcode: <strong>demo</strong>.</p>
       </a>
-      <div class="card">
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
         <span class="k">Archive</span>
         <h4>Network Automation</h4>
         <p>An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.</p>
         <p>TLDR: Boardy AI before it existed.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
         <span class="k">Archive</span>
         <h4>AI Coded Calculators</h4>
         <p>Financial calculators coded with Claude Code for internal use at BetterWealth.</p>
         <p>Life insurance: internal value calculator, external value calculator, IRR calculator.</p>
         <p>Personal finance: portfolio comparison, 4% rule calculator.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
         <span class="k">Archive</span>
         <h4>Organic YouTube to Calls Booked Dashboard</h4>
         <p>A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
         <span class="k">Archive</span>
         <h4>Multi-Agent Blog Team</h4>
         <p>An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
-      </div>
+      </a>
       <a class="card" href="https://jamesfloydbiz.github.io/course-builder/" target="_blank" rel="noopener">
         <span class="k">New &middot; October 2026</span>
         <h4>The Practice Machine</h4>
         <p>Upload a picture of what you need to learn and get practice based on the science of learning.</p>
       </a>
     </div>
-    <p class="refnote">More at <a href="/projects/tech-builds/">jamesfloyds.world/projects/tech-builds</a>.</p>
   </section>
 
   <section id="contact">

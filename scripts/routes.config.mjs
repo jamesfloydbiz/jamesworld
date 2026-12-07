@@ -34,6 +34,7 @@ export const ROUTES = [
   { path: '/alpha', priority: 0.7, changefreq: 'monthly' },
   { path: '/alpha/workshop', priority: 0.6, changefreq: 'monthly' },
   { path: '/foundersschool', priority: 0.7, changefreq: 'monthly' },
+  { path: '/strive', priority: 0.7, changefreq: 'monthly' },
   { path: '/education', priority: 0.8, changefreq: 'monthly' },
   { path: '/education/us-vs-world', priority: 0.8, changefreq: 'monthly' },
   { path: '/education/school-outlook', priority: 0.8, changefreq: 'monthly' },
