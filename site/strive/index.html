@@ -128,6 +128,16 @@
   .card.pic img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
     border-bottom:1px solid var(--rule); background:#0B0B0F;}
   .card.pic .cap{padding:18px 22px 20px;}
+  /* Every photo opens full size. */
+  img[data-full]{cursor:zoom-in;}
+  .stamp:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  dialog.zoom{border:0; padding:0; background:transparent; max-width:94vw; max-height:92vh; overflow:visible;}
+  dialog.zoom::backdrop{background:rgba(11,11,15,.86);}
+  dialog.zoom img{display:block; max-width:94vw; max-height:92vh; width:auto; height:auto;
+    border-radius:8px; cursor:zoom-out; background:#0B0B0F;}
+  dialog.zoom button{position:fixed; top:14px; right:14px; width:44px; height:44px; border-radius:50%;
+    border:0; cursor:pointer; background:rgba(255,255,255,.14); color:#fff; font-size:22px; line-height:1;}
+  dialog.zoom button:hover{background:rgba(255,255,255,.26);}
   /* Experience cards are not links, so they do not lift on hover. */
   div.card:hover{border-color:var(--rule); transform:none; box-shadow:none;}
   .card ul{margin:0; padding:0 0 0 18px; font-size:14.5px; color:var(--grey); line-height:1.6;}
@@ -246,7 +256,7 @@
           <li>Covered Marketing, Operations, Event and Content Production, Administration, Partnerships, and Strategy.</li>
           <li>Automated content production with AI agents → 100k+ views and 30 hrs/week saved.</li>
         </ul>
-        <img class="stamp" src="/strive/stamp-betterwealth.jpg" width="320" height="240" loading="lazy" decoding="async"
+        <img class="stamp" data-full="/pictures/events/betterwealth-group.jpg" tabindex="0" role="button" src="/strive/stamp-betterwealth.jpg" width="320" height="240" loading="lazy" decoding="async"
              alt="A full room of people seated at long tables at a BetterWealth event.">
       </div>
       <div class="card stamped">
@@ -257,7 +267,7 @@
           <li>Analyzed and facilitated hundreds of startup pitches.</li>
           <li>Improved membership sales funnel through measurement; ran inbound and outbound marketing.</li>
         </ul>
-        <img class="stamp" src="/strive/stamp-keiretsu.jpg" width="320" height="240" loading="lazy" decoding="async"
+        <img class="stamp" data-full="/pictures/events/keiretsu-forum-room.jpg" tabindex="0" role="button" src="/strive/stamp-keiretsu.jpg" width="320" height="240" loading="lazy" decoding="async"
              alt="A Keiretsu Forum meeting: investors at tables facing a screen in a wood-panelled room.">
       </div>
       <div class="card">
@@ -284,7 +294,7 @@
           <li>Private jet-hangar parties for family offices. Also dinners, yachts, and resorts.</li>
           <li>Ran events across SLC, Vegas, Miami, NY, and SF.</li>
         </ul>
-        <img class="stamp" src="/strive/stamp-jets.jpg" width="320" height="240" loading="lazy" decoding="async"
+        <img class="stamp" data-full="/pictures/events/jc-miami-doors-open-crop.jpg" tabindex="0" role="button" src="/strive/stamp-jets.jpg" width="320" height="240" loading="lazy" decoding="async"
              alt="Open hangar doors framing three private jets, with rows of chairs set out inside.">
       </div>
     </div>
@@ -295,7 +305,7 @@
     <div class="secthead"><h2>Featured Tech Builds</h2><div class="line"></div><a class="more" href="/projects/tech-builds/" target="_blank" rel="noopener">All tech builds &rarr;</a></div>
     <div class="cards">
       <a class="card pic" href="/foundersschool/signout/demo.html" target="_blank" rel="noopener">
-        <img src="/foundersschool/signout/media/demo-poster.jpg" width="1512" height="944" loading="lazy" decoding="async" style="object-position:top;"
+        <img data-full="/foundersschool/signout/media/demo-poster.jpg" src="/foundersschool/signout/media/demo-poster.jpg" width="1512" height="944" loading="lazy" decoding="async" style="object-position:top;"
              alt="The sign-out demo on two phones: a student choosing a return time, and the Heading out? screen.">
         <div class="cap">
           <span class="k">Working demo &middot; phone, RA board + family view</span>
@@ -305,7 +315,7 @@
         </div>
       </a>
       <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <img src="/ops-images/AI_Auto_Intro_1.png" width="1019" height="731" loading="lazy" decoding="async" style="object-position:center;"
+        <img data-full="/ops-images/AI_Auto_Intro_1.png" src="/ops-images/AI_Auto_Intro_1.png" width="1019" height="731" loading="lazy" decoding="async" style="object-position:center;"
              alt="Workflow diagram: a chat message goes to an AI agent with memory, a chat model and a tool that updates the network sheet.">
         <div class="cap">
           <span class="k">Archive</span>
@@ -315,7 +325,7 @@
         </div>
       </a>
       <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <img src="/ops-images/YT_Video_Views_Dashboard2.png" width="1199" height="896" loading="lazy" decoding="async" style="object-position:top;"
+        <img data-full="/ops-images/YT_Video_Views_Dashboard2.png" src="/ops-images/YT_Video_Views_Dashboard2.png" width="1199" height="896" loading="lazy" decoding="async" style="object-position:top;"
              alt="Dashboard with YouTube views, site views, forms started and forms submitted, and a chart of all four by day.">
         <div class="cap">
           <span class="k">Archive</span>
@@ -324,7 +334,7 @@
         </div>
       </a>
       <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <img src="/ops-images/Multi-Agent1.png" width="1115" height="714" loading="lazy" decoding="async" style="object-position:center;"
+        <img data-full="/ops-images/Multi-Agent1.png" src="/ops-images/Multi-Agent1.png" width="1115" height="714" loading="lazy" decoding="async" style="object-position:center;"
              alt="Workflow diagram: an AI agent directing a research agent, a keyword agent and a writing agent, saving to Google Docs and Sheets.">
         <div class="cap">
           <span class="k">Archive</span>
@@ -333,7 +343,7 @@
         </div>
       </a>
       <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <img src="/ops-images/Video_to_Blog_2.png" width="1889" height="983" loading="lazy" decoding="async" style="object-position:top;"
+        <img data-full="/ops-images/Video_to_Blog_2.png" src="/ops-images/Video_to_Blog_2.png" width="1889" height="983" loading="lazy" decoding="async" style="object-position:top;"
              alt="A blog post generated from a YouTube video, with the video embedded under the headline.">
         <div class="cap">
           <span class="k">Archive</span>
@@ -362,6 +372,11 @@
     </div>
   </section>
 
+  <dialog class="zoom" id="zoom">
+    <button type="button" id="zoomClose" aria-label="Close">&times;</button>
+    <img id="zoomImg" alt="">
+  </dialog>
+
   <footer>James Floyd · <a href="https://jamesfloyds.world">jamesfloyds.world</a></footer>
 
 </div>
@@ -385,6 +400,24 @@ if (YT_URL) {
   document.getElementById('ytlink').href = YT_URL;
   document.getElementById('yt').hidden = false;
 }
+
+/* Photos open full size in a dialog. On a build card the picture expands and
+   the rest of the card still follows its link. */
+(function(){
+  const dlg = document.getElementById('zoom');
+  const big = document.getElementById('zoomImg');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  /* Clear the last photo here, not on close: the close event lands late and
+     would wipe a photo opened straight after. */
+  function open(img){ big.removeAttribute('src'); big.src = img.dataset.full; big.alt = img.alt; dlg.showModal(); }
+  document.querySelectorAll('img[data-full]').forEach(function(img){
+    img.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); open(img); });
+    img.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+  dlg.addEventListener('click', function(){ dlg.close(); });
+})();
 
 const v = document.getElementById('vsl');
 const pill = document.getElementById('unmute');
