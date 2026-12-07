@@ -120,6 +120,7 @@ const META = {
     title: 'How to win trust and inspire young people',
     subtitle: 'Based on the science of motivating young people',
     reading: '~15 min',
+    substack: 'https://jamesfloyd.substack.com/p/how-to-win-trust-and-inspire-people',
     sections: [
       { name: 'Motivating Young People' },
       { name: 'Beliefs' },
@@ -141,22 +142,27 @@ const META = {
     ],
   },
   'learning-science': {
-    title: 'Is Learning 2x in 2 Hours Possible?',
-    subtitle: 'Eight science-backed techniques, one bundle, and one theory — with the evidence, and what each looked like in my own life.',
+    title: 'How Humans Learn Best',
+    subtitle: 'The science explained for parents',
     reading: '~12 min',
+    substack: 'https://jamesfloyd.substack.com/p/how-humans-learn-best',
     sections: [
-      { name: 'How learning works',                       date: 'the four steps' },
-      { name: '1. Worked examples with faded support',    date: '~0.5–0.6 SD' },
-      { name: '2. The testing effect',                    date: '~0.50 SD' },
-      { name: '3. Mastery learning',                      date: '~0.5 SD' },
-      { name: '4. Spacing',                               date: '~0.4–0.6 SD' },
-      { name: '5. Interleaving',                          date: '~0.42 SD' },
-      { name: '6. Feedback',                              date: '~0.4 SD' },
-      { name: '7. Tutoring',                              date: '~0.37 SD' },
-      { name: '8. Self Explanation',                      date: 'g ~0.55' },
-      { name: 'The Bundle Example: Direct Instruction',   date: '~0.5–0.6 SD' },
+      { name: 'Step 1: Information consumption' },
+      { name: 'Step 2: Hold in your working memory' },
+      { name: 'Step 3: Encoding' },
+      { name: 'Step 4: Retrieval' },
+      { name: '1. Worked examples with faded support.', date: '~0.5–0.6 SD' },
+      { name: '2. The ‘testing’ effect',                 date: '~0.50 SD' },
+      { name: '3. Mastery sequencing',                   date: '~0.5 SD' },
+      { name: '4. Spaced repetition',                    date: '~0.4–0.6 SD' },
+      { name: '5. Interleaving',                         date: '~0.42 SD' },
+      { name: '6. Feedback',                             date: '~0.4 SD' },
+      { name: '7. Tutoring',                             date: '~0.37 SD' },
+      { name: '8. Self Explanation',                     date: 'g ~0.55' },
+      { name: 'The Bundle Example: Direct Instruction',  date: '~0.5–0.6 SD' },
       { name: 'The important concept: Cognitive Load Theory', date: 'a framework' },
-      { name: 'So, is 2x possible?',                      date: '' },
+      { name: 'TLDR:' },
+      { name: 'Sources' },
     ],
   },
   'social-classes-and-mobility': {
@@ -226,7 +232,7 @@ function sup(s) {
 // already been escaped, so `&` is `&amp;` — which is what an href wants
 // anyway. Trailing sentence punctuation is left outside the link.
 function linkify(escaped) {
-  return String(escaped).replace(/https?:\/\/[^\s<)\]]+/g, (u) => {
+  return String(escaped).replace(/(?<!href=")https?:\/\/[^\s<)\]]+/g, (u) => {
     const clean = u.replace(/[.,;:]+$/, '');
     const tail = u.slice(clean.length);
     const label = clean.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -297,6 +303,9 @@ function renderBlock(block) {
       (caption ? `<figcaption>${emph(esc(caption))}</figcaption>` : '') +
       '</figure>';
   }
+
+  /* A rule between two parts of a section: a block that is exactly `---`. */
+  if (lines.length === 1 && lines[0] === '---') return '<hr class="rh-rule">';
 
   /* A pull quote: every line of the block starting with "> ". */
   if (lines.length && lines.every((l) => /^>\s?/.test(l))) {
@@ -587,6 +596,9 @@ function pageTemplate(slug, meta, timelineItems, articleHtml) {
       text-transform: uppercase;
       color: var(--brown-70);
     }
+    .rh-article__ss { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .rh-article__ss:hover { color: var(--fg); }
+    .rh-rule { border: 0; border-top: 1px solid var(--fg-15); margin: 36px 0; }
 
     .rh-section { margin-bottom: 40px; scroll-margin-top: 96px; }
     .rh-section h2 {
@@ -851,7 +863,7 @@ ${timelineItems}
           <span class="rh-article__eyebrow">Rabbit Hole · ${esc(meta.reading)}</span>
           <h1 class="rh-article__title">${esc(meta.title)}</h1>
           <p class="rh-article__subtitle">${esc(meta.subtitle)}</p>
-          <p class="rh-article__meta">by James Floyd</p>
+          <p class="rh-article__meta">by James Floyd${meta.substack ? ` · <a class="rh-article__ss" href="${escAttr(meta.substack)}" target="_blank" rel="noopener">Read on Substack ↗</a>` : ''}</p>
         </header>
 
         <div id="rh-readable">

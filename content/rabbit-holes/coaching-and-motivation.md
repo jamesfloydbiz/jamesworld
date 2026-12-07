@@ -1,7 +1,19 @@
 Motivating Young People
 
 
-My goal with this essay is to tell adults the proven ways of motivating young people. The tension between old and young is an ancient one, and one that has the potential to move the world forward. The problem is, there are thousands of studies, books, and many technical terms that can make the process of knowing what is best practice confusing. So I’ve taken the last three months of my reading and writing and put them into this essay’s three sections. First, I will talk about the beliefs that allow an adult to interact positively with a child. Second, I’ll list the specific actions/practices an adult can do to stoke a child’s motivation, and last I’ll address some counter claims and summarize with specific actions you can take today. At the bottom, I’ll include my sources for transparency.
+My goal with this essay is to tell adults the proven ways of motivating young people.
+
+
+The tension between old and young is an ancient one, and one that has the potential to move the world forward. So the old must learn to communicate with the new, and vice versa.
+
+
+The problem is, there are thousands of studies, books, and many technical terms that can make the process of knowing what is best practice confusing.
+
+
+So I’ve taken the last three months of my reading and writing and put them into this essay’s three sections.
+
+
+First, I will talk about the beliefs that allow an adult to interact positively with a child. Second, I’ll list the specific actions/practices an adult can do to stoke a child’s motivation, and last I’ll address some counter claims and summarize with specific actions you can take today. At the bottom, I’ll include my sources for transparency.
 
 
 However, before I begin, let me credit the flight attendants on my flight to Las Vegas, and my friend Jarom and his wife Kellie for their inspiration to come back and polish this essay. It is you parents who want so badly for their kids to succeed that give me hope for the future.
