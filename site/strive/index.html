@@ -123,6 +123,11 @@
     color:var(--blue); font-weight:700;}
   .card h4{font-size:18px; font-weight:600; margin:9px 0 7px; letter-spacing:-.012em;}
   .card p{font-size:14.5px; color:var(--grey); margin:0; line-height:1.6;}
+  /* Build cards carry a screenshot from the Tech Builds page above the text. */
+  .card.pic{padding:0; overflow:hidden;}
+  .card.pic img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
+    border-bottom:1px solid var(--rule); background:#0B0B0F;}
+  .card.pic .cap{padding:18px 22px 20px;}
   /* Experience cards are not links, so they do not lift on hover. */
   div.card:hover{border-color:var(--rule); transform:none; box-shadow:none;}
   .card ul{margin:0; padding:0 0 0 18px; font-size:14.5px; color:var(--grey); line-height:1.6;}
@@ -139,12 +144,12 @@
   .refs{display:grid; gap:22px;}
   /* start, not stretch — otherwise a short quote's rule runs the full height
      of whatever long quote sits beside it */
-  @media (min-width:780px){ .refs{grid-template-columns:1fr 1fr; align-items:start;} }
+  @media (min-width:780px){ .refs{grid-template-columns:repeat(3,1fr); align-items:start;} }
   .ref{border-left:2px solid var(--rule); padding:1px 0 1px 17px;}
-  .ref q{display:block; quotes:'\201C' '\201D'; font-size:15.5px; line-height:1.6;
+  .ref q{display:block; quotes:'\201C' '\201D'; font-size:14px; line-height:1.6;
     margin-bottom:10px;}
-  .ref .who{font-size:12.5px; font-weight:600;}
-  .ref .role{font-size:11.5px; color:var(--grey); line-height:1.5;}
+  .ref .who{font-size:12px; font-weight:600;}
+  .ref .role{font-size:11px; color:var(--grey); line-height:1.5;}
   .refnote{margin:26px 0 0; font-size:12.5px; color:var(--grey);}
   .refnote a{color:var(--blue); text-decoration:none; font-weight:600;}
   .refnote a:hover{text-decoration:underline;}
@@ -216,23 +221,8 @@
         <div class="who">Dom Rufran</div>
         <div class="role">President of BetterWealth · Ex-NFL Player</div>
       </div>
-      <div class="ref">
-        <q>I met James in Austin, Texas at an event and he blew me away then with his hard work, resourcefulness and willingness. I got to know him even more this past week while working the Outliers Summit. I am now in even more awe of him. He took charge in such a natural, kind and efficient way. No ask was too big or too small. He really knew how to take care of his people while making sure we were producing the best event possible. He is truly a remarkable human.</q>
-        <div class="who">Danielle Raskin</div>
-        <div class="role">Curating experiences, community &amp; connection</div>
-      </div>
-      <div class="ref">
-        <q>James, it was a true pleasure. You not only helped but also made it an even better experience. Grateful to be friends!! Thank you for being the person who says yes and figures it out. ☀️</q>
-        <div class="who">Lauren Sawyer</div>
-        <div class="role">Community Builder · Events @ Duel</div>
-      </div>
-      <div class="ref">
-        <q>I've got to know James Floyd over the past year and can vouch for his talent, creativity, work ethic, and connecting skills plus many more. I hope one of my partners in NYC finds this and gets a chance to work with you.</q>
-        <div class="who">Austin Moss</div>
-        <div class="role">Austinmoss.com</div>
-      </div>
     </div>
-    <p class="refnote">Fifty-eight more at <a href="/references/">jamesfloyds.world/references</a>.</p>
+    <p class="refnote">Sixty-one more at <a href="/references/">jamesfloyds.world/references</a>.</p>
   </section>
 
   <section id="experience">
@@ -288,39 +278,52 @@
   <section id="builds">
     <div class="secthead"><h2>Featured Tech Builds</h2><div class="line"></div><a class="more" href="/projects/tech-builds/" target="_blank" rel="noopener">All tech builds &rarr;</a></div>
     <div class="cards">
-      <a class="card" href="/foundersschool/signout/demo.html" target="_blank" rel="noopener">
-        <span class="k">Working demo &middot; phone, RA board + family view</span>
-        <h4>Digital Sign-Out &amp; Tracking</h4>
-        <p>Life360 locations synced with Google Calendar events and mapping to have an all in one place dashboard of Founders.School kids.</p>
-        <p>Demo data, built in the structure of the Life360 API. RA board passcode: <strong>demo</strong>.</p>
+      <a class="card pic" href="/foundersschool/signout/demo.html" target="_blank" rel="noopener">
+        <img src="/foundersschool/signout/media/demo-poster.jpg" width="1512" height="944" loading="lazy" decoding="async" style="object-position:top;"
+             alt="The sign-out demo on two phones: a student choosing a return time, and the Heading out? screen.">
+        <div class="cap">
+          <span class="k">Working demo &middot; phone, RA board + family view</span>
+          <h4>Digital Sign-Out &amp; Tracking</h4>
+          <p>Life360 locations synced with Google Calendar events and mapping to have an all in one place dashboard of Founders.School kids.</p>
+          <p>Demo data, built in the structure of the Life360 API. RA board passcode: <strong>demo</strong>.</p>
+        </div>
       </a>
-      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <span class="k">Archive</span>
-        <h4>Network Automation</h4>
-        <p>An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.</p>
-        <p>TLDR: Boardy AI before it existed.</p>
+      <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <img src="/ops-images/AI_Auto_Intro_1.png" width="1019" height="731" loading="lazy" decoding="async" style="object-position:center;"
+             alt="Workflow diagram: a chat message goes to an AI agent with memory, a chat model and a tool that updates the network sheet.">
+        <div class="cap">
+          <span class="k">Archive</span>
+          <h4>Network Automation</h4>
+          <p>An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.</p>
+          <p>TLDR: Boardy AI before it existed.</p>
+        </div>
       </a>
-      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <span class="k">Archive</span>
-        <h4>AI Coded Calculators</h4>
-        <p>Financial calculators coded with Claude Code for internal use at BetterWealth.</p>
-        <p>Life insurance: internal value calculator, external value calculator, IRR calculator.</p>
-        <p>Personal finance: portfolio comparison, 4% rule calculator.</p>
+      <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <img src="/ops-images/YT_Video_Views_Dashboard2.png" width="1199" height="896" loading="lazy" decoding="async" style="object-position:top;"
+             alt="Dashboard with YouTube views, site views, forms started and forms submitted, and a chart of all four by day.">
+        <div class="cap">
+          <span class="k">Archive</span>
+          <h4>Organic YouTube to Calls Booked Dashboard</h4>
+          <p>A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
+        </div>
       </a>
-      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <span class="k">Archive</span>
-        <h4>Organic YouTube to Calls Booked Dashboard</h4>
-        <p>A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
+      <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <img src="/ops-images/Multi-Agent1.png" width="1115" height="714" loading="lazy" decoding="async" style="object-position:center;"
+             alt="Workflow diagram: an AI agent directing a research agent, a keyword agent and a writing agent, saving to Google Docs and Sheets.">
+        <div class="cap">
+          <span class="k">Archive</span>
+          <h4>Multi-Agent Blog Team</h4>
+          <p>An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
+        </div>
       </a>
-      <a class="card" href="/projects/tech-builds/" target="_blank" rel="noopener">
-        <span class="k">Archive</span>
-        <h4>Multi-Agent Blog Team</h4>
-        <p>An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
-      </a>
-      <a class="card" href="https://jamesfloydbiz.github.io/course-builder/" target="_blank" rel="noopener">
-        <span class="k">New &middot; October 2026</span>
-        <h4>The Practice Machine</h4>
-        <p>Upload a picture of what you need to learn and get practice based on the science of learning.</p>
+      <a class="card pic" href="/projects/tech-builds/" target="_blank" rel="noopener">
+        <img src="/ops-images/Video_to_Blog_2.png" width="1889" height="983" loading="lazy" decoding="async" style="object-position:top;"
+             alt="A blog post generated from a YouTube video, with the video embedded under the headline.">
+        <div class="cap">
+          <span class="k">Archive</span>
+          <h4>YT Video to Blog</h4>
+          <p>If it's on video, it might as well be a blog</p>
+        </div>
       </a>
     </div>
   </section>
