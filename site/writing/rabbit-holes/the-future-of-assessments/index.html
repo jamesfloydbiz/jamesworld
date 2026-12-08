@@ -156,6 +156,9 @@
       text-transform: uppercase;
       color: var(--brown-70);
     }
+    .rh-article__ss { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .rh-article__ss:hover { color: var(--fg); }
+    .rh-rule { border: 0; border-top: 1px solid var(--fg-15); margin: 36px 0; }
 
     .rh-section { margin-bottom: 40px; scroll-margin-top: 96px; }
     .rh-section h2 {
@@ -238,6 +241,9 @@
     .rh-sources__list li:target { color: var(--fg-85); }
     .rh-sources__list li strong { color: var(--fg-85); }
     .rh-sources__body { padding: 0 18px 10px; }
+    .rh-src__n { font-family: var(--font-mono); font-size: 0.72em; color: var(--fg-40); margin-right: 2px; }
+    .rh-sources__body li:target { color: var(--fg-85); }
+    .rh-sources li[id] { scroll-margin-top: 96px; }
     .rh-section .rh-sources__body p,
     .rh-section .rh-sources__body .rh-list { font-family: var(--font-serif); font-size: 0.88rem;
       line-height: 1.65; color: var(--fg-60); overflow-wrap: anywhere; }
@@ -606,6 +612,23 @@
         requestAnimationFrame(function() { update(); ticking = false; });
       }, { passive: true });
       update();
+    })();
+
+    // ── A footnote number opens the Sources box before jumping to its source
+    (function() {
+      function reveal(hash) {
+        if (!/^#src-d+$/.test(hash)) return;
+        var li = document.getElementById(hash.slice(1));
+        var box = li && li.closest('details');
+        if (!box) return;
+        box.open = true;
+        li.scrollIntoView({ block: 'center' });
+      }
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest && e.target.closest('.rh-fn a');
+        if (a) reveal(a.getAttribute('href'));
+      });
+      reveal(location.hash);
     })();
   </script>
   <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
