@@ -187,7 +187,7 @@ While that is significant, there’s one more piece of data from that study whic
 I tested this in my own life too. While running a pickup soccer league in Brooklyn, NY, some of the neighborhood kids came around to play, and one of them was getting pushed around a little bit. At one point he was pretty frustrated and literally walking off the pitch, so I approached him and said, “Hey, you need to pass the ball quicker buddy. I know I’m pushing you a little bit to play hard, but I think you can keep up, and I’m on your team all the way.”
 
 
-From that wise feedback I gave, he continued playing and even helped us score the winning goal.
+From that wise feedback I gave, he continued playing and even helped us score the winning goal.¹
 
 
 After this it was clear to me that there is never a need to lower the standard, only a need to raise support and better communicate using scientific strategies.
@@ -241,7 +241,7 @@ I shared this approach with a friend named Grace recently. She was a professiona
 “Yes! I get so nervous and antsy before anything, even if I know it doesn’t really matter.” she responded.
 
 
-So I, based on this approach, asked, “What if that’s just your body getting ready? More oxygen to the brain, energy to your muscles — you just prepare really well because you care?” She seemed to feel better, and her anxiety loosened.
+So I, based on this approach, asked, “What if that’s just your body getting ready? More oxygen to the brain, energy to your muscles — you just prepare really well because you care?” She seemed to feel better, and her anxiety loosened.²
 
 
 **Tell the young person their nerves are their body getting ready.**
@@ -283,7 +283,7 @@ Simply put, fault is a tool used to improve by those who will not lose. Encourag
 As an example, I wrote a book and made 3 other projects to apply to Alpha School. But when I cold emailed the founder to get a shot at applying, she told me I still needed to go through their hiring site, which denies me without giving me a chance due to not having a degree.
 
 
-While I certainly did a lot of work to take a shot at working there, I found fault in that I could have put out a little better energy into the world while I was waiting, and I could have asked a better question in my email, like “What would have to happen?” I attribute it to I didn’t do enough, or I didn’t take the right approach, rather than I am not enough, or because I don’t have a degree I will always lose.
+While I certainly did a lot of work to take a shot at working there, I found fault in that I could have put out a little better energy into the world while I was waiting, and I could have asked a better question in my email, like “What would have to happen?” I attribute it to I didn’t do enough, or I didn’t take the right approach, rather than I am not enough, or because I don’t have a degree I will always lose.³
 
 
 **Assure that the young person attributes failure to something within their control.**
@@ -304,7 +304,7 @@ In studies using this process, it showed significant improvement in performance,
 In my own life I used to be afraid of medical needles. I had seen my mom in the hospital with needles in her arm and, since feeling overwhelmed by that, had developed a fear of them.
 
 
-Through careful practice of being around them, then holding them, and not rushing vaccinations, and breathing, I found my way to getting my own blood drawn alone.
+Through careful practice of being around them, then holding them, and not rushing vaccinations, and breathing, I found my way to getting my own blood drawn alone.⁴
 
 
 **Walk the young person toward their fear one small step at a time.**
@@ -325,7 +325,7 @@ In a study in the Journal of Positive Behavior Interventions, it showed that wit
 Said concisely, welcoming kids welcomes more engagement and better behavior.
 
 
-Personally I do this constantly, because of the book How to Win Friends and Influence People, on top of common sense. Names are the most magical words to people, and so are positive compliments. Whether it’s someone on the street or my housemates (I have 24), I greet them with their name and something awesome about them often. Try using your young person’s name and a positive statement more often.
+Personally I do this constantly, because of the book How to Win Friends and Influence People, on top of common sense. Names are the most magical words to people, and so are positive compliments. Whether it’s someone on the street or my housemates (I have 24), I greet them with their name and something awesome about them often. Try using your young person’s name and a positive statement more often.⁵
 
 
 **Greet the young person by name with something positive.**
@@ -352,7 +352,7 @@ The difference in results was stark: 26% of the kids who got the coaches without
 In my life I’ve seen this to be true. I spent a year working at the Boys and Girls Club of Bellevue in Washington State. There I was in charge of a class of 30 kids, and often multiple classes. Within a few weeks of beginning, kids were complaining to their teachers that they weren’t in my class. When we would go out to play on the playground I would run sports games or playground games, but there was an interesting finding I had.
 
 
-The levels of participation in my games vs the games of my colleagues were often different. (Kids joined my games more often and stayed longer) This was the effect of using my prior training in building sales teams.
+The levels of participation in my games vs the games of my colleagues were often different. (Kids joined my games more often and stayed longer) This was the effect of using my prior training in building sales teams.⁶
 
 
 **Train yourself before you try to train them.**
@@ -434,16 +434,16 @@ Sources
 
 
 - Transparency statement: Dobson, Dittmann & Yeager (2025), [A Transparency Statement Improves Trust in Community-Police Interactions](https://doi.org/10.1038/s41467-024-55709-6)
-- Wise feedback: Yeager et al. (2014), [Breaking the Cycle of Mistrust: Wise Interventions to Provide Critical Feedback Across the Racial Divide](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/yeager_et_al._2014_-_breaking_the_cycle_of_mistrust.pdf)
+- ¹ Wise feedback: Yeager et al. (2014), [Breaking the Cycle of Mistrust: Wise Interventions to Provide Critical Feedback Across the Racial Divide](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/yeager_et_al._2014_-_breaking_the_cycle_of_mistrust.pdf)
 - Belonging: Walton & Cohen (2011), [A Brief Social-Belonging Intervention Improves Academic and Health Outcomes of Minority Students](https://pubmed.ncbi.nlm.nih.gov/21415354/)
 - Utility value: Hulleman & Harackiewicz (2009), [Promoting Interest and Performance in High School Science Classes](https://doi.org/10.1126/science.1177067)
 - Values affirmation: Cohen et al. (2006), [Reducing the Racial Achievement Gap: A Social-Psychological Intervention](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/cohen_et_al._2006_-_reducing_the_racial_achievement_gap.pdf)
-- Stress arousal reappraisal: Jamieson, Peters, Greenwood & Altose (2016), Reappraising Stress Arousal Improves Performance and Reduces Evaluation Anxiety in Classroom Exam Situations ([summary](https://www.psypost.org/reconceptualizing-stress-as-a-coping-tool-improves-students-performance-on-upcoming-math-exam/))
+- ² Stress arousal reappraisal: Jamieson, Peters, Greenwood & Altose (2016), Reappraising Stress Arousal Improves Performance and Reduces Evaluation Anxiety in Classroom Exam Situations ([summary](https://www.psypost.org/reconceptualizing-stress-as-a-coping-tool-improves-students-performance-on-upcoming-math-exam/))
 - Implementation intentions: Gollwitzer & Sheeran (2006), [Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1)
-- Re-attribution training: Wilson & Linville (1982), [Improving the Academic Performance of College Freshmen: Attribution Therapy Revisited](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/wilson_linville_1982_-_improving_the_academic_performance_of_college_freshmen.pdf)
-- Guided mastery: Bandura, Blanchard & Ritter (1969), [Relative Efficacy of Desensitization and Modeling Approaches for Inducing Behavioral, Affective, and Attitudinal Changes](https://doi.org/10.1037/h0028276)
-- Positive welcoming: Cook et al. (2018), [Positive Greetings at the Door: Evaluation of a Low-Cost, High-Yield Proactive Classroom Management Strategy](https://eric.ed.gov/?id=EJ1182943)
-- Coach training: Barnett, Smoll & Smith (1992), Effects of Enhancing Coach-Athlete Relationships on Youth Sport Attrition, The Sport Psychologist, 6, 111–127 ([cited by Project Play](https://projectplay.org/the-8-plays/train-all-coaches))
+- ³ Re-attribution training: Wilson & Linville (1982), [Improving the Academic Performance of College Freshmen: Attribution Therapy Revisited](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/wilson_linville_1982_-_improving_the_academic_performance_of_college_freshmen.pdf)
+- ⁴ Guided mastery: Bandura, Blanchard & Ritter (1969), [Relative Efficacy of Desensitization and Modeling Approaches for Inducing Behavioral, Affective, and Attitudinal Changes](https://doi.org/10.1037/h0028276)
+- ⁵ Positive welcoming: Cook et al. (2018), [Positive Greetings at the Door: Evaluation of a Low-Cost, High-Yield Proactive Classroom Management Strategy](https://eric.ed.gov/?id=EJ1182943)
+- ⁶ Coach training: Barnett, Smoll & Smith (1992), Effects of Enhancing Coach-Athlete Relationships on Youth Sport Attrition, The Sport Psychologist, 6, 111–127 ([cited by Project Play](https://projectplay.org/the-8-plays/train-all-coaches))
 
 
 **Counter claims and conclusion**

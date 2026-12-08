@@ -373,15 +373,18 @@ function renderBlock(block) {
 // citations under an essay is a wall; anyone who wants them is one click away.
 const SOURCES_HEADING = 'Sources';
 function renderSourcesSection(s) {
-  /* A source list written as plain bullets (labels and links, no numbers to
-     jump to) keeps its own shape inside the same collapsed box. */
+  /* A source list written as plain bullets (labels and links) keeps its own
+     shape inside the same collapsed box. A bullet that opens with a superscript
+     number is the source that footnote in the prose jumps to. */
   if (!s.blocks.some((b) => /^\d+\.\s/.test(b.trim()))) {
     const count = s.blocks.join('\n').split('\n').filter((l) => /^-\s+/.test(l.trim())).length;
     return `        <section id="${slugify(s.heading)}" class="rh-section">
           <details class="rh-sources">
             <summary><span class="rh-sources__k">Sources</span><span class="rh-sources__n">${count} references &mdash; tap to open</span></summary>
             <div class="rh-sources__body">
-            ${s.blocks.map(renderBlock).join('\n            ')}
+            ${s.blocks.map(renderBlock).join('\n            ').replace(
+              /<li><sup class="rh-fn"><a href="#src-(\d+)">\d+<\/a><\/sup>\s*/g,
+              '<li id="src-$1"><span class="rh-src__n">$1</span> ')}
             </div>
           </details>
         </section>`;
@@ -681,6 +684,9 @@ function pageTemplate(slug, meta, timelineItems, articleHtml) {
     .rh-sources__list li:target { color: var(--fg-85); }
     .rh-sources__list li strong { color: var(--fg-85); }
     .rh-sources__body { padding: 0 18px 10px; }
+    .rh-src__n { font-family: var(--font-mono); font-size: 0.72em; color: var(--fg-40); margin-right: 2px; }
+    .rh-sources__body li:target { color: var(--fg-85); }
+    .rh-sources li[id] { scroll-margin-top: 96px; }
     .rh-section .rh-sources__body p,
     .rh-section .rh-sources__body .rh-list { font-family: var(--font-serif); font-size: 0.88rem;
       line-height: 1.65; color: var(--fg-60); overflow-wrap: anywhere; }
@@ -944,6 +950,23 @@ ${articleHtml}
         requestAnimationFrame(function() { update(); ticking = false; });
       }, { passive: true });
       update();
+    })();
+
+    // ── A footnote number opens the Sources box before jumping to its source
+    (function() {
+      function reveal(hash) {
+        if (!/^#src-\d+$/.test(hash)) return;
+        var li = document.getElementById(hash.slice(1));
+        var box = li && li.closest('details');
+        if (!box) return;
+        box.open = true;
+        li.scrollIntoView({ block: 'center' });
+      }
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest && e.target.closest('.rh-fn a');
+        if (a) reveal(a.getAttribute('href'));
+      });
+      reveal(location.hash);
     })();
   </script>
   <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
