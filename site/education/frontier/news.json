@@ -1,5 +1,95 @@
 [
  {
+  "kind": "fact",
+  "name": "Indianapolis Public Schools",
+  "text": "Closures: Board voted 6-1 to close six schools after this school year, moving about 2,000 students, amid a $20M budget shortfall (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/indiana/2026/12/09/ips-will-close-six-schools-next-year/",
+  "source": "https://www.chalkbeat.org/indiana/2026/12/09/ips-will-close-six-schools-next-year/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Equal Employment Opportunity Commission",
+  "text": "Policy: Voted 2-1 to end EEO-5 demographic data reporting for school districts with 100 or more employees (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/eeoc-votes-to-end-eeo-5-demographic-data-reporting-for-school-districts/876768/",
+  "source": "https://www.k12dive.com/news/eeoc-votes-to-end-eeo-5-demographic-data-reporting-for-school-districts/876768/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Baron, Baum, Doyle, Fitzpatrick, Jacob & Ryan (2026), EdWorkingPaper 26-1671",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1671",
+  "source": "https://edworkingpapers.com/ai26-1671"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Litschwartz (2026), EdWorkingPaper 26-1670",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1670",
+  "source": "https://edworkingpapers.com/ai26-1670"
+ },
+ {
+  "kind": "fact",
+  "name": "Ohio",
+  "text": "Policy: Senate passed House Bill 486 22-10, which would allow public schools to display the Ten Commandments; sent to Gov. DeWine (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.the74million.org/article/ohio-lawmakers-pass-bill-that-would-allow-public-schools-to-display-10-commandments/",
+  "source": "https://www.the74million.org/article/ohio-lawmakers-pass-bill-that-would-allow-public-schools-to-display-10-commandments/"
+ },
+ {
+  "kind": "fact",
+  "name": "School District of Philadelphia",
+  "text": "Budget: Proposed $60M in FY2027 cuts, including nearly 200 vacant central office positions, toward closing a $300M structural deficit by 2030 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/philadelphia/2026/12/04/district-proposes-60-million-in-budget-cuts-for-fiscal-year-2027/",
+  "source": "https://www.chalkbeat.org/philadelphia/2026/12/04/district-proposes-60-million-in-budget-cuts-for-fiscal-year-2027/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "von Hippel (2026), EdWorkingPaper 26-1666",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1666",
+  "source": "https://edworkingpapers.com/ai26-1666"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Bartanen, Avitabile & Kwok (2026), EdWorkingPaper 25-1275",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai25-1275",
+  "source": "https://edworkingpapers.com/ai25-1275"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Gilbert & Himmelsbach (2026), EdWorkingPaper 26-1394",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1394",
+  "source": "https://edworkingpapers.com/ai26-1394"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Singer, Nienstedt, Lenhoff & Lyle (2026), EdWorkingPaper 26-1497",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1497",
+  "source": "https://edworkingpapers.com/ai26-1497"
+ },
+ {
   "kind": "study",
   "name": "Study",
   "text": "Malamut, Langlois, Malik, Gormley, Rosenfeld & Demszky (2026), EdWorkingPaper 26-1669",
