@@ -1,6 +1,87 @@
 [
  {
   "kind": "fact",
+  "name": "Head Start",
+  "text": "Rulemaking: HHS final rule removes federal class-size and child-to-staff ratio requirements; it dropped the proposed English-only instruction rule and kept the 15% administrative cost cap (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/head-start-to-be-deregulated-under-hhs-final-rule/876969/",
+  "source": "https://www.k12dive.com/news/head-start-to-be-deregulated-under-hhs-final-rule/876969/"
+ },
+ {
+  "kind": "fact",
+  "name": "Colorado",
+  "text": "Court: Boulder District Court judge temporarily blocked Proposition 134, the transgender student athlete ban voters passed with 52.2%, before its Jan. 1 start (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/colorado/2026/12/10/judge-temporarily-blocks-colorado-transgender-student-athlete-ban-prop-134/",
+  "source": "https://www.chalkbeat.org/colorado/2026/12/10/judge-temporarily-blocks-colorado-transgender-student-athlete-ban-prop-134/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Department of Education",
+  "text": "Investigation: Opened Section 504 and ADA probes of the New York State Education Department and at least five districts over denied medical vaccine exemptions for students with disabilities (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/new-york-denying-valid-vaccine-exemptions-for-students-with-disabilities/877152/",
+  "source": "https://www.k12dive.com/news/new-york-denying-valid-vaccine-exemptions-for-students-with-disabilities/877152/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "von Hippel, Hogan, Kwon, He & Bogolasky Fliman (2026), EdWorkingPaper 26-1672",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/sites/default/files/ai26-1672.pdf",
+  "source": "https://edworkingpapers.com/sites/default/files/ai26-1672.pdf"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Asker, Brunner & Schwegman (2026), EdWorkingPaper 26-1675",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1675",
+  "source": "https://edworkingpapers.com/ai26-1675"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Mountjoy & Hickman (2026), EdWorkingPaper 26-1674",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1674",
+  "source": "https://edworkingpapers.com/ai26-1674"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Pendola & Smith-Murphy (2026), EdWorkingPaper 26-1673",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1673",
+  "source": "https://edworkingpapers.com/ai26-1673"
+ },
+ {
+  "kind": "fact",
+  "name": "National Student Clearinghouse Research Center",
+  "text": "Report: 64.3% of the 2.1M students who entered college in fall 2020 earned a credential within six years, the highest rate on record (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.highereddive.com/news/6-year-completion-rate-hits-record-high-with-pandemics-first-cohort/876720/",
+  "source": "https://www.highereddive.com/news/6-year-completion-rate-hits-record-high-with-pandemics-first-cohort/876720/"
+ },
+ {
+  "kind": "fact",
+  "name": "School Specialty",
+  "text": "Acquisition: Bought the operating assets of Steps to Literacy, a K-12 classroom library curator (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": true,
+  "href": "https://www.prnewswire.com/news-releases/school-specialty-acquires-operating-assets-of-steps-to-literacy-to-expand-custom-k12-classroom-library-solutions-302953580.html",
+  "source": "https://www.prnewswire.com/news-releases/school-specialty-acquires-operating-assets-of-steps-to-literacy-to-expand-custom-k12-classroom-library-solutions-302953580.html"
+ },
+ {
+  "kind": "fact",
   "name": "Indianapolis Public Schools",
   "text": "Closures: Board voted 6-1 to close six schools after this school year, moving about 2,000 students, amid a $20M budget shortfall (Dec 2026)",
   "date": "2026-12",
