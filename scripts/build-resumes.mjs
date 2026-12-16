@@ -9,7 +9,7 @@
  *
  * Run by hand after editing, then commit the output: it needs Chrome, so the
  * deploy does not run it. Exits 1 if any version is not exactly one page.
- * highlights.html holds the three every version carries; `lead` is the fourth.
+ * highlights.html is shared; each version lists which rows it shows, and in what order.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -33,8 +33,13 @@ for (const v of ['events', 'education', 'business']) {
   const V = v[0].toUpperCase() + v.slice(1);
   const src = read(`${v}.html`);
   const meta = (k) => new RegExp(`<!-- ${k}: (.*?) -->`).exec(src)[1];
-  // Three highlights are the same everywhere; each version adds its own first one.
-  const ordered = highlights.replace('{{lead}}', () => meta('lead'));
+  // Highlights are shared rows; each version picks its own, in its own order.
+  const rows = meta('highlights').split(', ').map((k) => {
+    const row = highlights.split('\n').find((l) => l.startsWith(`<div class="hl"><b>${k}</b>`));
+    if (!row) throw new Error(`${v}: no highlight row "${k}"`);
+    return '  ' + row;
+  });
+  const ordered = `<section>\n  <h2>Highlights</h2>\n${rows.join('\n')}\n</section>`;
   const body = src.replace(/<!--.*?-->\n/g, '').replace('{{highlights}}', () => ordered).trim();
   const page = (extra = '') => `<!DOCTYPE html>
 <html lang="en">

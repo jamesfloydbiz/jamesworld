@@ -20,6 +20,9 @@
 .r .rdate { font-size: 7.8pt; color: #5b6673; white-space: nowrap; }
 .r ul { list-style: disc; margin: 1.5pt 0 0; padding: 0 0 0 12pt; }
 .r li { display: list-item; margin: 0 0 .6pt; color: #232a33; }
+.r .hl { display: grid; grid-template-columns: 42pt 1fr; margin: 0 0 1.5pt; }
+.r .hl > b { font-size: 8.4pt; }
+.r .hl p { margin: 0 0 1pt; }
 .r p { margin: 0 0 2pt; color: #232a33; }
 .r p:last-child { margin-bottom: 0; }
 .r b { font-weight: 700; color: #0d1117; }
