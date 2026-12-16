@@ -1,6 +1,87 @@
 [
  {
   "kind": "fact",
+  "name": "Tucson Unified School District",
+  "text": "Closures: Governing Board approved closing one elementary and two middle schools in 2028-29, saving nearly $1.9M a year; enrollment is about 35,000, down more than 20,000 since 2006-07 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/tucson-usd-to-close-3-schools-in-2028-29/877305/",
+  "source": "https://www.k12dive.com/news/tucson-usd-to-close-3-schools-in-2028-29/877305/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Supreme Court",
+  "text": "Court: Declined to review challenges to Texas and Louisiana laws requiring Ten Commandments displays in public school classrooms, with no noted dissents; the denial did not rule on constitutionality (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.edweek.org/policy-politics/the-debate-over-the-ten-commandments-in-classrooms-wont-be-resolved-in-the-near-term/2026/12",
+  "source": "https://www.edweek.org/policy-politics/the-debate-over-the-ten-commandments-in-classrooms-wont-be-resolved-in-the-near-term/2026/12"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Saltmarsh, Kissel & Nikiema (2026), EdWorkingPaper 26-1677",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1677",
+  "source": "https://edworkingpapers.com/ai26-1677"
+ },
+ {
+  "kind": "fact",
+  "name": "Penn State",
+  "text": "Divestment: Board approved selling four regional campuses: Fayette, Mont Alto and New Kensington for $1 each to public entities, and Wilkes-Barre to Misericordia University for $5.3M (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.highereddive.com/news/penn-state-board-approves-sale-of-4-more-regional-campuses/877303/",
+  "source": "https://www.highereddive.com/news/penn-state-board-approves-sale-of-4-more-regional-campuses/877303/"
+ },
+ {
+  "kind": "fact",
+  "name": "Purdue Global",
+  "text": "Contract: Trustees approved paying an estimated $680M to end its 30-year Kaplan services contract about two decades early, financed through a 10-year note; not yet final (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.highereddive.com/news/purdue-global-plans-to-pay-680m-to-end-kaplan-contract/877313/",
+  "source": "https://www.highereddive.com/news/purdue-global-plans-to-pay-680m-to-end-kaplan-contract/877313/"
+ },
+ {
+  "kind": "fact",
+  "name": "Save the Children Global Ventures",
+  "text": "Funding: $80M first close of the Generation Empowerment Fund, anchored by $67.5M from M&G Investments, to lend to low-fee community schools in sub-Saharan Africa using IDP Foundation's Rising Schools model (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": true,
+  "href": "https://prnewswire.com/in/news-releases/idp-foundation-welcomes-us80-million-first-close-of-a-fund-built-to-scale-its-rising-schools-model-across-africa-302964149.html",
+  "source": "https://prnewswire.com/in/news-releases/idp-foundation-welcomes-us80-million-first-close-of-a-fund-built-to-scale-its-rising-schools-model-across-africa-302964149.html"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Kuhfeld & Lewis (2026), EdWorkingPaper 26-1652",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1652",
+  "source": "https://edworkingpapers.com/ai26-1652"
+ },
+ {
+  "kind": "fact",
+  "name": "DREAM Charter Schools",
+  "text": "Funding: $15M from an anonymous donor through the Bronx Bright Futures Fund to train teachers at 15 Bronx charter schools to use AI in instruction over three years (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/newyork/2026/12/08/bronx-charter-network-gets-15-million-to-expand-ai/",
+  "source": "https://www.chalkbeat.org/newyork/2026/12/08/bronx-charter-network-gets-15-million-to-expand-ai/"
+ },
+ {
+  "kind": "fact",
+  "name": "Mississippi",
+  "text": "Report: 83.8% of third graders passed the state reading gate in 2025-26, down from 84.6%; 75.7% passed on the first attempt (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://mississippitoday.org/2026/12/07/third-grade-reading-gate-scores/",
+  "source": "https://mississippitoday.org/2026/12/07/third-grade-reading-gate-scores/"
+ },
+ {
+  "kind": "fact",
   "name": "Head Start",
   "text": "Rulemaking: HHS final rule removes federal class-size and child-to-staff ratio requirements; it dropped the proposed English-only instruction rule and kept the 15% administrative cost cap (Dec 2026)",
   "date": "2026-12",
