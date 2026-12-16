@@ -23,11 +23,27 @@
      districts exist for 2014-2024 and at the model's five-year steps, states
      for all of it. */
   const UH = window.WL_USHIST || null;
-  const UHL = UH && UH.levels.k12;
-  const AXIS = UH ? UH.years : YEARS;                  // every year the map can show
+  /* The model is run at 2030 and every five years after. With only those on the
+     slider, one notch past 2024 threw the reader six years forward while every
+     notch before it was one year. So the slider carries every year, and a year
+     between two model years is read off the straight line joining them (2024,
+     the last count, being the first point on that line). The data files still
+     hold only what was counted or modelled; the filling-in happens here. */
+  const AXIS = !UH ? YEARS : UH.years.filter((y) => y <= UH.counted)
+    .concat(Array.from({ length: UH.years[UH.years.length - 1] - UH.counted }, (_, k) => UH.counted + 1 + k));
+  function everyYear(a) {
+    return AXIS.map((y) => {
+      const k = UH.years.indexOf(y); if (k >= 0) return a[k];
+      const b = UH.years.findIndex((x) => x > y), p = a[b - 1], q = a[b];
+      return p == null || q == null ? null
+        : Math.round(p + (q - p) * (y - UH.years[b - 1]) / (UH.years[b] - UH.years[b - 1]));
+    });
+  }
+  const UHL = UH && { ...UH.levels.k12, total: everyYear(UH.levels.k12.total),
+    rows: Object.fromEntries(Object.entries(UH.levels.k12.rows).map(([k, a]) => [k, everyYear(a)])) };
   const HIST_FROM = 2014;                              // county history starts here
   const COUNTY_YEARS = new Set(YEARS.concat(
-    UH ? UH.years.filter((y) => y >= HIST_FROM && y <= UH.counted) : []));
+    UH ? AXIS.filter((y) => y >= HIST_FROM) : []));
   const stIdx = new Map();
   if (UH) UH.provinces.forEach((p) => stIdx.set(p.iso, p.iso));
 
@@ -35,8 +51,28 @@
     sel: null, hover: null, minn: 500, dtype: 'reg', shown: 50, sort: null, dir: 1,
     scope: 'place' };
   const year = () => AXIS[S.y];
-  /* A counted year is history; the model only speaks from 2030. */
+  /* Everything after the last count is the model's. */
   const counted = () => UH && year() <= UH.counted;
+  /* S.h is a position along the model years, not only an index into them:
+     0 is 2030, 1 is 2035, 0.4 is 2032, and -0.5 is 2027, half-way from the
+     2024 count. hYear() is the year it stands for. The breakdown and the
+     worked arithmetic exist only for years the model was run, so they use
+     hStep(), the model year at or just after the one showing. */
+  const BASE = 2024;
+  const hPos = (y) => { const k = YEARS.findIndex((x) => x >= y), a = k ? YEARS[k - 1] : BASE;
+    return k - 1 + (y - a) / (YEARS[k] - a); };
+  const hYear = () => { const k = Math.floor(S.h), a = k < 0 ? BASE : YEARS[k];
+    return S.h === k ? a : Math.round(a + (S.h - k) * (YEARS[k + 1] - a)); };
+  const hStep = () => Math.ceil(S.h);
+  const onStep = () => S.h === hStep();
+  /* A change array read at any position. Change is measured from 2024, so the
+     point before the first model year is zero by definition. */
+  function at(a, off, h) {
+    const k = Math.floor(h), p = k < 0 ? 0 : a[off + k]; if (h === k) return p;
+    const q = a[off + k + 1];
+    return p == null || q == null ? null : p + (q - p) * (h - k);
+  }
+  const usChg = (s = S.s, h = S.h) => at(S.f ? M.us_chg_f['S' + s + 'f'] : M.us_chg['S' + s], 0, h);
   const hasPlaces = (y = year()) => COUNTY_YEARS.has(y);
 
   /* ---- the historical measure -------------------------------------------
@@ -131,7 +167,7 @@
      way is the point of having one slider. */
   function projCount(g, i) {
     if (g === 'st') return uhVal(i);
-    const e = enr(g, i), p = chgPct(g, i);
+    const e = count24(g, i), p = chgPct(g, i);
     return e == null || p == null ? null : Math.round(e * (1 + p / 100));
   }
   function uhShare(fips, yi = S.y) {
@@ -143,16 +179,23 @@
   const T = (g) => (g === 'c' ? CT : DT);
   const fam = (g) => (g === 'c' ? 'c' : 'd');
   const val = (g, i, k) => T(g).rows[i][T(g).ix[k]];
-  function chgPct(g, i, s = S.s, h = S.h, f = S.f) { const a = val(g, i, f ? 'chgf' : 'chg'); const v = a ? a[s * NH + h] : null; return v == null ? null : v / 10; }
+  function chgPct(g, i, s = S.s, h = S.h, f = S.f) { const a = val(g, i, f ? 'chgf' : 'chg'); const v = a ? at(a, s * NH, h) : null; return v == null ? null : v / 10; }
   const enr = (g, i) => val(g, i, 'enr');
-  function students(g, i, s = S.s, h = S.h) { const p = chgPct(g, i, s, h), e = enr(g, i); return p == null || !e ? null : e * p / 100; }
-  function drivers(g, i, s = S.s, h = S.h) {
+  /* The 2024 count as the counted years show it, prekindergarten included. The
+     model works from graded K-12 (enr), about 3% fewer, and starting the
+     projected years from that gave nearly every place a drop at 2024 that
+     never happened -- 94 counties changed colour for it. Its % change is
+     applied to the count instead, which is what the chart has always done and
+     what the state and national series do. */
+  const count24 = (g, i) => placeVal(g, i, BASE) ?? enr(g, i);
+  function students(g, i, s = S.s, h = S.h) { const p = chgPct(g, i, s, h), e = count24(g, i); return p == null || !e ? null : e * p / 100; }
+  function drivers(g, i, s = S.s, h = hStep()) {
     const fert = S.f ? (chgPct(g, i, s, h, 1) - chgPct(g, i, s, h, 0)) : null;   // extra change from falling birth rates
     if (fam(g) === 'c') { const d = val('c', i, 'drv'); return { obs: d[0] / 10, births: d[1 + h] / 10, moving: d[1 + NH + h] / 10, immig: d[1 + 2 * NH + s * NH + h] / 10, fert }; }
     const d = DD.rows[i][DD.ix.drv]; return { births: d[h] / 10, moving: d[NH + h] / 10, immig: d[2 * NH + s * NH + h] / 10, fert };
   }
   function mainReason(g, i) {
-    const p = chgPct(g, i); if (p == null) return null; if (p >= 0) return 'grow';
+    const p = chgPct(g, i, S.s, hStep()); if (p == null) return null; if (p >= 0) return 'grow';
     const d = drivers(g, i); const c = [['births', d.births + (d.fert || 0)], ['moving', d.moving], ['immig', d.immig]].sort((a, b) => a[1] - b[1]);
     return c[0][1] < 0 ? c[0][0] : 'grow';
   }
@@ -309,7 +352,7 @@
   // ------------------------------------------------------------------ tooltip + pointer
   const tip = $('#tip');
   function tipLine(g, i) {
-    const m = metric(), y = YEARS[S.h];
+    const m = metric(), y = hYear();
     if (m === 'pct') return `${fmtPct(chgPct(g, i))} students by ${y}`;
     if (m === 'n') return `${fmtStu(students(g, i))} students by ${y}`;
     const r = mainReason(g, i); return r === 'grow' ? `Growing: ${fmtPct(chgPct(g, i))} by ${y}` : `Biggest reason: ${REASON[r]} (${fmtPct(chgPct(g, i))})`;
@@ -317,7 +360,7 @@
   function showTip(n, sx, sy) {
     const f = getLayer(S.geo).feats[n], g = S.geo;
     tip.innerHTML = f.i == null ? `<b>${esc(f.name || f.id)}</b>No forecast for this area`
-      : `<b>${esc(placeName(g, f.i))}</b><span class="v">${tipLine(g, f.i)}</span><br>${fmtN(enr(g, f.i))} students (2024–25)`;
+      : `<b>${esc(placeName(g, f.i))}</b><span class="v">${tipLine(g, f.i)}</span><br>${fmtN(count24(g, f.i))} students (2024–25)`;
     tip.hidden = false; const wr = canvas.parentElement.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
     let x = cr.left - wr.left + sx + 14, y = cr.top - wr.top + sy + 14;
     if (x + tip.offsetWidth > wr.width - 8) x = cr.left - wr.left + sx - tip.offsetWidth - 14;
@@ -392,7 +435,7 @@
     .concat([`${short(H[H.length - 1])} or more`]);
 
   function legend() {
-    const m = metric(), y = YEARS[S.h]; let html = '';
+    const m = metric(), y = hYear(); let html = '';
     if (S.geo === 'st' || pastView()) {
       /* A counted year is not a change from 2024, so the legend changes with
          the measure rather than keeping a scale that no longer applies. */
@@ -414,7 +457,7 @@
       return;
     }
     if (m === 'drv') {
-      html = `<span class="ttl">Biggest reason for decline by ${y}</span>` + ['births', 'moving', 'immig', 'grow'].map((r) =>
+      html = `<span class="ttl">Biggest reason for decline by ${YEARS[hStep()]}</span>` + ['births', 'moving', 'immig', 'grow'].map((r) =>
         `<span class="cat"><i style="background:${COL.drv[r]}"></i>${REASON[r]}</span>`).join('') +
         `<span class="cat"><i style="background:${COL.nodata}"></i>No forecast</span>`;
     } else {
@@ -446,7 +489,7 @@
      is still there once you have scrolled the sentence off or panned away. */
   function cornerBox() {
     const el = $('#hbox'); if (!el) return;
-    const y = YEARS[S.h];
+    const y = hYear();
     if (pastView()) {
       /* In a counted year the corner box shows what was counted, not a change
          to a horizon that is not being displayed. */
@@ -481,7 +524,7 @@
         `<span class="s">students, fall 2024 \u2192 fall ${y}</span>`;
       return;
     }
-    const us = (S.f ? M.us_chg_f['S' + S.s + 'f'] : M.us_chg['S' + S.s])[S.h];
+    const us = usChg();
     if (metric() === 'lvl') {
       /* A count in a counted year and a percentage in a projected one made
          the same box mean two different things as the reader dragged. It
@@ -532,7 +575,7 @@
   function findings() {
     const el = $('#found'); if (!el) return;
     if (pastView()) return pastFindings();
-    const y = YEARS[S.h];
+    const y = hYear();
     let dec = 0, grow = 0, n = 0, lost = 0, gained = 0;
     CT.rows.forEach((r, i) => {
       const p = chgPct('c', i); if (p == null) return;
@@ -543,7 +586,7 @@
     const sts = ST_ROWS.map((o) => ({ o, p: stPct(o) })).filter((x) => x.p != null && x.o.enr >= 50000);
     sts.sort((a, b) => a.p - b.p);
     const worst = sts[0], best = sts[sts.length - 1];
-    const us = (S.f ? M.us_chg_f['S' + S.s + 'f'] : M.us_chg['S' + S.s])[S.h];
+    const us = usChg();
     const big = CT.rows.map((r, i) => [students('c', i), i]).filter((x) => x[0] != null).sort((a, b) => a[0] - b[0])[0];
     const items = [
       `<b>${fmtPct(us)}</b> fewer public K\u201312 students nationally by ${y}, about <b>${fmtStu(M.us_enr_2024 * us / 100)}</b>.`,
@@ -574,8 +617,8 @@
       return;
     }
     let dec = 0, n = 0; CT.rows.forEach((r, i2) => { const p = chgPct('c', i2); if (p != null) { n++; if (p < 0) dec++; } });
-    const us = (S.f ? M.us_chg_f['S' + S.s + 'f'] : M.us_chg['S' + S.s])[S.h];
-    el.innerHTML = `U.S. public K–12 students, fall 2024 → fall ${YEARS[S.h]}: <b>${fmtPct(us)}</b> if immigration ${SCEN[S.s]} and births ${S.f ? 'keep falling' : 'stay at the 2025 rate'}. <b>${nf.format(dec)}</b> of ${nf.format(n)} counties shrink.`;
+    const us = usChg();
+    el.innerHTML = `U.S. public K–12 students, fall 2024 → fall ${hYear()}: <b>${fmtPct(us)}</b> if immigration ${SCEN[S.s]} and births ${S.f ? 'keep falling' : 'stay at the 2025 rate'}. <b>${nf.format(dec)}</b> of ${nf.format(n)} counties shrink.`;
   }
 
 
@@ -597,7 +640,7 @@
     const band = [[2024, base, base]].concat(YEARS.map((yr, h) => [yr, Math.min(proj[0][h], proj[1][h], proj[2][h]), Math.max(proj[0][h], proj[1][h], proj[2][h])]));
     const bandPath = 'M' + band.map((b) => `${x(b[0])},${y(b[2])}`).join('L') + 'L' + band.slice().reverse().map((b) => `${x(b[0])},${y(b[1])}`).join('L') + 'Z';
     const sel = [[2024, base]].concat(YEARS.map((yr, h) => [yr, proj[S.s][h]]));
-    const endV = proj[S.s][S.h]; const c = proj[S.s][NH - 1] < base ? 'var(--neg3)' : 'var(--pos3)'; const xt = x(YEARS[TESTED]);
+    const endV = base + at(proj[S.s].map((v) => v - base), 0, S.h); const c = proj[S.s][NH - 1] < base ? 'var(--neg3)' : 'var(--pos3)'; const xt = x(YEARS[TESTED]);
     const fmtT = (t) => (t >= 1e6 ? (t / 1e6).toFixed(t % 1e6 ? 1 : 0) + 'M' : t >= 1e3 ? nf.format(t / 1e3) + 'k' : nf.format(t));
     return `<svg class="chart" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Students, actual and projected to ${X1}">
       <rect x="${xt}" y="${Tp}" width="${Wd - R - xt}" height="${Ht - B - Tp}" fill="var(--line)" fill-opacity=".45"/><text x="${(xt + Wd - R) / 2}" y="${Tp - 5}" text-anchor="middle">beyond tested range</text>
@@ -606,7 +649,7 @@
       <path d="${bandPath}" fill="${c}" fill-opacity=".14" stroke="none"/>
       ${pts.length ? `<polyline points="${pts.map((p) => `${x(p[0])},${y(p[1])}`).join(' ')}" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linejoin="round"/>` : ''}
       <polyline points="${sel.map((p) => `${x(p[0])},${y(p[1])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-      <circle cx="${x(YEARS[S.h])}" cy="${y(endV)}" r="4" fill="${c}" stroke="var(--surface)" stroke-width="2"/>
+      <circle cx="${x(hYear())}" cy="${y(endV)}" r="4" fill="${c}" stroke="var(--surface)" stroke-width="2"/>
       ${[2014, 2024, 2040, X1].map((yr) => `<text x="${x(yr)}" y="${Ht - 6}" text-anchor="middle">${yr}</text>`).join('')}
     </svg>`;
   }
@@ -634,9 +677,9 @@
   const srcOf = (id) => { const m = M.sources.find((x) => x.id === id); return m ? `<span class="src">Source: <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(SRC[id] || id)}</a></span>` : ''; };
   const fx = (v, d = 3) => (v == null ? '—' : Number(v).toFixed(d));
   function mathCounty(i) {
-    const c = CC.rows[i], ix = CC.ix, y = YEARS[S.h]; const p24 = val('c', i, 'p24'), e = enr('c', i);
-    const projH = c[ix.abs][S.s * NH + S.h], projF = c[ix.absf][S.s * NH + S.h], proj = S.f ? projF : projH, pc = chgPct('c', i); const g20 = c[ix.grp20], g25 = c[ix.grp25], raw = c[ix.ccr_raw], used = c[ix.ccr][S.s];
-    const rho = [1, M.rho.S1, M.rho.S2][S.s]; const b = val('c', i, 'births'); const da = c[ix.drv_abs], h = S.h;
+    const c = CC.rows[i], ix = CC.ix, h = hStep(), y = YEARS[h]; const p24 = val('c', i, 'p24'), e = enr('c', i);
+    const projH = c[ix.abs][S.s * NH + h], projF = c[ix.absf][S.s * NH + h], proj = S.f ? projF : projH, pc = chgPct('c', i, S.s, h); const g20 = c[ix.grp20], g25 = c[ix.grp25], raw = c[ix.ccr_raw], used = c[ix.ccr][S.s];
+    const rho = [1, M.rho.S1, M.rho.S2][S.s]; const b = val('c', i, 'births'); const da = c[ix.drv_abs];
     const d = { obs: da[0], births: da[1 + h], moving: da[1 + NH + h], immig: da[1 + 2 * NH + S.s * NH + h], fert: projF - projH }; const kids = (v) => fmtStu(v); const ratio = proj / p24;
     const rows = [['0–4', '5–9', 0], ['5–9', '10–14', 1], ['10–14', '15–19', 2]].map(([a, bb, g]) =>
       `<tr><td>${a} → ${bb}</td><td>${fmtN(g20[g])}</td><td>${fmtN(g25[g + 1])}</td><td>${fx(raw[g])}</td><td>${fx(used[g])}</td></tr>`).join('');
@@ -645,43 +688,43 @@
       <li><b>Move each age group forward 5 years.</b> Each group changes the way the same group changed in this county from 2020 to 2025. That ratio captures families moving and immigration.
         <table><thead><tr><th>Age group</th><th>2020</th><th>2025</th><th>Ratio</th><th>Used</th></tr></thead><tbody>${rows}</tbody></table>
         "Used" = <span class="eq">1 + ½ × (ratio − 1)</span>: moving trends count at half strength, which tested most accurate. Immigration is scaled to ${fx(rho * 100, 0)}% of this county's 2021–25 inflow (${fmtN(c[ix.nim])} net arrivals from abroad). Blended ${fx(c[ix.w] * 100, 1)}% county, ${fx((1 - c[ix.w]) * 100, 1)}% state.<br>${srcOf('pep25')} ${srcOf('acsus')}</li>
-      <li><b>Future kindergartners come from births.</b> Children 0–4 per woman aged 15–44 in 2025: <span class="eq">${fx(c[ix.cwr])}</span>, applied to the projected number of women. ${S.f ? `With births falling 1.4% a year, children born in the 5 years before ${YEARS[S.h]} are multiplied by <span class="eq">0.9856^${(5 * (S.h + 1) - 2.5).toFixed(1)} = ${fx(Math.pow(1 + M.fert_r, 5 * (S.h + 1) - 2.5))}</span>, and earlier 5-year groups by smaller factors.` : 'The birth rate per woman is held at its 2025 level.'} Births here: ${fmtN(b[0])} in 2011 → ${fmtN(b[14])} in 2025.<br>${srcOf('pep20')} ${srcOf('pep25')}</li>
+      <li><b>Future kindergartners come from births.</b> Children 0–4 per woman aged 15–44 in 2025: <span class="eq">${fx(c[ix.cwr])}</span>, applied to the projected number of women. ${S.f ? `With births falling 1.4% a year, children born in the 5 years before ${y} are multiplied by <span class="eq">0.9856^${(5 * (h + 1) - 2.5).toFixed(1)} = ${fx(Math.pow(1 + M.fert_r, 5 * (h + 1) - 2.5))}</span>, and earlier 5-year groups by smaller factors.` : 'The birth rate per woman is held at its 2025 level.'} Births here: ${fmtN(b[0])} in 2011 → ${fmtN(b[14])} in 2025.<br>${srcOf('pep20')} ${srcOf('pep25')}</li>
       <li><b>Result.</b> Projected children aged 5–17 in July ${y}: ${fmtN(proj)}. <span class="eq">${fmtN(proj)} ÷ ${fmtN(p24)} − 1 = ${fmtPct(pc)}</span>.
         Change in children: already under way 2024–25 ${kids(d.obs)}; births &amp; aging ${kids(d.births)}; families moving ${kids(d.moving)}; immigration ${kids(d.immig)}${S.f ? `; birth rates keep falling ${kids(d.fert)}` : ''}. Total ${kids(d.obs + d.births + d.moving + d.immig + (S.f ? d.fert : 0))} = ${fmtN(proj)} − ${fmtN(p24)}.</li>
-      <li><b>Students.</b> Public K–12 students, fall 2024: ${fmtN(e)}. <span class="eq">${fmtN(e)} × ${fx(ratio, 4)} = ${fmtN(e * ratio)}</span> (${fmtStu(e * ratio - e)} students). Assumes public schools keep today's share of children.<br>${srcOf('enr2024')} ${srcOf('schdir')}</li>
+      <li><b>Students.</b> Public K–12 students, fall 2024, without prekindergarten: ${fmtN(e)}. <span class="eq">${fmtN(e)} × ${fx(ratio, 4)} = ${fmtN(e * ratio)}</span> (${fmtStu(e * ratio - e)} students). Assumes public schools keep today's share of children.<br>${srcOf('enr2024')} ${srcOf('schdir')}</li>
       </ol></details>`;
   }
   function mathDistrict(i) {
-    const y = YEARS[S.h], e = enr('d', i), pc = chgPct('d', i), id = val('d', i, 'id');
+    const h = hStep(), y = YEARS[h], e = enr('d', i), pc = chgPct('d', i, S.s, h), id = val('d', i, 'id');
     const w = DW[id] || [[val('d', i, 'county'), 1]];
-    const where = w.map(([f, x]) => { const ci = cIdx.get(f); return `${ci != null ? esc(val('c', ci, 'name')) : f} (${fx(x * 100, 0)}%${ci != null ? `, ${fmtPct(chgPct('c', ci))} children` : ''})`; }).join('; ');
+    const where = w.map(([f, x]) => { const ci = cIdx.get(f); return `${ci != null ? esc(val('c', ci, 'name')) : f} (${fx(x * 100, 0)}%${ci != null ? `, ${fmtPct(chgPct('c', ci, S.s, h))} children` : ''})`; }).join('; ');
     return `<details class="math"><summary>Show the math and sources</summary><ol>
-      <li><b>Students now.</b> Public K–12 students, fall 2024: ${fmtN(e)}, counted by grade.<br>${srcOf('enr2024')}</li>
+      <li><b>Students now.</b> Public K–12 students, fall 2024, without prekindergarten: ${fmtN(e)}, counted by grade.<br>${srcOf('enr2024')}</li>
       <li><b>Where its students live.</b> By where its schools are: ${where}.<br>${srcOf('schdir')}</li>
       <li><b>Grade by grade.</b> Each grade's 2024 count is multiplied by the projected change in children of that grade's age in those counties, from each county's Census-based forecast (open a county to see its math). Students already enrolled move up with their class.<br>${srcOf('age25')}</li>
       <li><b>Result.</b> Projected students, fall ${y}: <span class="eq">${fmtN(e)} × (1 ${pc < 0 ? '−' : '+'} ${fx(Math.abs(pc) / 100, 3)}) = ${fmtN(e * (1 + pc / 100))}</span>, which is ${fmtPct(pc)}. In past tests, district forecasts ran high because students kept moving to charter, private and home schooling.</li>
       </ol></details>`;
   }
   function renderUS(P) {
-    const UC = S.f ? M.us_chg_f : M.us_chg, h = S.h, y = YEARS[h], u = M.us, pc = UC['S' + S.s + (S.f ? 'f' : '')][h];
+    const UC = S.f ? M.us_chg_f : M.us_chg, h = hStep(), y = YEARS[h], u = M.us, pc = usChg(S.s, h), yr = hYear(), pcy = usChg();
     const projH = u.abs[S.s * NH + h], projF = u.absf[S.s * NH + h], proj = S.f ? projF : projH, ratio = proj / u.p24;
     const da = u.drv_abs, d = { obs: da[0], births: da[1 + h], moving: da[1 + NH + h], immig: da[1 + 2 * NH + S.s * NH + h], fert: projF - projH };
     const pctOf = (v) => (v / u.p24) * 100; const dp = { obs: pctOf(d.obs), births: pctOf(d.births), moving: pctOf(d.moving), immig: pctOf(d.immig), fert: pctOf(d.fert) };
     const uc = (k, hh) => UC['S' + k + (S.f ? 'f' : '')][hh];
-    const scen = [0, 1, 2].map((k) => `<span>${['Recent pace', '2025 level', 'Near zero'][k]}: <b class="${cls(uc(k, h))}">${fmtPct(uc(k, h))}</b></span>`).join('');
+    const scen = [0, 1, 2].map((k) => `<span>${['Recent pace', '2025 level', 'Near zero'][k]}: <b class="${cls(usChg(k))}">${fmtPct(usChg(k))}</b></span>`).join('');
     const chart = lineChart([], u.enr, [0, 1, 2].map((k) => YEARS.map((_, hh) => u.enr * (1 + uc(k, hh) / 100))));
     const r = Object.entries(dp).filter(([k]) => k !== 'obs').sort((a, b) => a[1] - b[1])[0];
     P.innerHTML = `
       <div><div class="kind">Nation · ${nf.format(CT.rows.length)} counties</div><h2>United States</h2>
         <div class="sub">${fmtN(u.enr)} public K–12 students, fall 2024. Click any county or district for its own numbers.</div></div>
-      <div class="blk"><h3>Enrollment outlook, fall ${y}</h3>
-        <div class="big"><span class="n ${cls(pc)}">${fmtPct(pc)}</span><span class="u">${fmtStu(u.enr * pc / 100)} students if immigration ${SCEN[S.s]}</span></div>
+      <div class="blk"><h3>Enrollment outlook, fall ${yr}</h3>
+        <div class="big"><span class="n ${cls(pcy)}">${fmtPct(pcy)}</span><span class="u">${fmtStu(u.enr * pcy / 100)} students if immigration ${SCEN[S.s]}</span></div>
         <div class="scen">${scen}</div>
-        ${h > TESTED ? `<p class="note">${y} is beyond the 15-year range tested against real outcomes. Treat it as today's trends carried forward.</p>` : ''}
+        ${S.h > TESTED ? `<p class="note">${yr} is beyond the 15-year range tested against real outcomes. Treat it as today's trends carried forward.</p>` : ''}
         ${chart}
         <p class="note">Dashed: projection. The shaded band spans the three immigration settings; the gray area is beyond the tested range.</p>
       </div>
-      <div class="blk"><h3>What drives the change (percentage points)</h3>${barsHTML(dp, ['obs', 'births', 'moving', 'immig'].concat(S.f ? ['fert'] : []))}
+      <div class="blk"><h3>What drives the change${onStep() ? '' : ` to ${YEARS[hStep()]}`} (percentage points)</h3>${barsHTML(dp, ['obs', 'births', 'moving', 'immig'].concat(S.f ? ['fert'] : []))}
         <p class="note">${r && r[1] < 0 ? `Biggest reason: <b>${REASON[r[0]]}</b>. ` : ''}Families moving is the net of people moving into and out of counties, as captured in each county's 2020–25 age ratios.</p></div>
       <div class="blk"><h3>U.S. births</h3>${birthsChartArr(u.births)}<p class="note">Census state totals. Lighter bars (2024–25) are provisional.</p></div>
       <details class="math"><summary>Show the math and sources</summary><ol>
@@ -738,7 +781,7 @@
     if (S.sel && S.sel.g === 'st') return renderStatePanel(P, S.sel.i);
     if (!S.sel) { renderUS(P); return; }
     if (pastView()) return renderPastPlace(P, S.sel.g, S.sel.i);
-    const { g, i } = S.sel; const isC = g === 'c'; const y = YEARS[S.h];
+    const { g, i } = S.sel; const isC = g === 'c'; const y = hYear();
     const p = chgPct(g, i), st = students(g, i), err = isC ? val('c', i, 'err') : DD.rows[i][DD.ix.err];
     const kind = isC ? `County · FIPS ${val('c', i, 'id')}` : `${TYPE[val('d', i, 'type')] || 'District'}${LOCALE[String(val('d', i, 'locale'))[0]] ? ' · ' + LOCALE[String(val('d', i, 'locale'))[0]] : ''} · NCES ${val('d', i, 'id')}`;
     const members = !isC && val('d', i, 'members') > 1 ? ` (${val('d', i, 'members')} districts combined)` : '';
@@ -749,17 +792,17 @@
     const avg = (a) => (a && a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
     P.innerHTML = `
       <div><button class="ghost" data-us="1">← U.S. overview</button><div class="kind" style="margin-top:8px">${esc(kind)}</div><h2>${esc(placeName(g, i))}</h2>
-        <div class="sub">${fmtN(enr(g, i))} public K–12 students, fall 2024${members}</div></div>
+        <div class="sub">${fmtN(count24(g, i))} public school students, fall 2024${members}</div></div>
       <div class="blk"><h3>Enrollment outlook, fall ${y}</h3>
         <div class="big"><span class="n ${cls(p)}">${fmtPct(p)}</span><span class="u">${fmtStu(st)} students if immigration ${SCEN[S.s]}</span></div>
         <div class="scen">${scen}</div>
-        ${S.h > TESTED ? `<p class="note">${YEARS[S.h]} is beyond the 15-year range tested against real outcomes, so no error estimate exists. Treat it as today's trends carried forward.</p>` : err && err[S.h] != null ? `<p class="note">Typical error for places this size in past tests: about ±${err[S.h].toFixed(0)}%.</p>` : ''}
+        ${S.h > TESTED ? `<p class="note">${hYear()} is beyond the 15-year range tested against real outcomes, so no error estimate exists. Treat it as today's trends carried forward.</p>` : err && err[hStep()] != null ? `<p class="note">Typical error for places this size in past tests: about ±${err[hStep()].toFixed(0)}%.</p>` : ''}
         ${enrollChart(g, i)}
         <p class="note">Solid: actual students, all grades. Dashed: projection; the shaded band spans the three immigration settings.</p>
       </div>
       ${isC ? mathCounty(i) : mathDistrict(i)}
-      <div class="blk"><h3>What drives the change (percentage points)</h3>${driverBars(g, i)}
-        <p class="note">${r && r !== 'grow' ? `Biggest reason: <b>${REASON[r]}</b>.` : p != null ? 'This place is projected to grow.' : ''} Bars add up to the total change.</p></div>
+      <div class="blk"><h3>What drives the change${onStep() ? '' : ` to ${YEARS[hStep()]}`} (percentage points)</h3>${driverBars(g, i)}
+        <p class="note">${r && r !== 'grow' ? `Biggest reason: <b>${REASON[r]}</b>.` : p != null ? 'This place is projected to grow.' : ''} Bars add up to the total change${onStep() ? '' : ` by ${YEARS[hStep()]}`}.</p></div>
       ${cty != null ? `<div class="blk"><h3>Births in ${esc(val('c', cty, 'name'))}</h3>${birthsChart(cty)}
         <div class="kv"><span>Families moving in or out, 2021–25 (per 1,000 residents/yr)</span><span class="${cls(avg(rdom))}">${fmtPts(avg(rdom))}</span>
         <span>Net immigration, 2024 → 2025 (per 1,000)</span><span>${rnim ? fmtPts(rnim[3]) + ' → ' + fmtPts(rnim[4]) : '—'}</span></div>
@@ -783,7 +826,7 @@
     { k: 'name', t: 'Place', get: (g, i) => placeName(g, i), fmt: (v) => esc(v), txt: true },
     // what the map is coloured by, so the table and the map agree
     { k: 'lvl', t: 'Students YEAR', get: (g, i) => projCount(g, i), fmt: fmtN },
-    { k: 'enr', t: 'Students 2024–25', get: (g, i) => enr(g, i), fmt: fmtN },
+    { k: 'enr', t: 'Students 2024–25', get: (g, i) => count24(g, i), fmt: fmtN },
     { k: 'pct', t: 'Change by YEAR', get: (g, i) => chgPct(g, i), fmt: (v) => `<span class="${cls(v)}">${fmtPct(v)}</span>` },
     { k: 'n', t: 'Students ±', get: (g, i) => students(g, i), fmt: fmtStu },
     { k: 'drv', t: 'Biggest reason', get: (g, i) => mainReason(g, i), fmt: (v) => (v ? `<span class="chip"><i style="background:${COL.drv[v]}"></i>${REASON[v]}</span>` : '—'), txt: true },
@@ -843,7 +886,7 @@
   ];
 
   function renderStates() {
-    const y = YEARS[S.h];
+    const y = hYear();
     const key = S.sort || 'pct';
     const col = SCOLS.find((c) => c.k === key) || SCOLS[2];
     const dir = S.sort ? S.dir : 1;
@@ -884,7 +927,7 @@
     if (S.geo === 'st' || (S.scope === 'st' && pastView())) return renderPastStates();
     if (S.scope === 'st') return renderStates();
     const past = pastView();
-    const g = fam(S.geo), rows = tableRows(), y = past ? year() : YEARS[S.h];
+    const g = fam(S.geo), rows = tableRows(), y = past ? year() : hYear();
     const cols = past ? PAST_COLS : COLS;
     const key = past ? (S.sort && cols.some((c) => c.k === S.sort) ? S.sort
                        : (S.pm === 'pk' ? 'pastpct' : 'pastn'))
@@ -928,9 +971,9 @@
         return [val(g, i, 'id'), placeName(g, i), placeVal(g, i), pk,
                 sh == null ? '' : sh.toFixed(1)].map(q).join(','); });
     } else {
-      const g = fam(S.geo), y = YEARS[S.h]; rows = tableRows();
+      const g = fam(S.geo), y = hYear(); rows = tableRows();
       head = ['id', 'place', 'students_2024', `pct_change_${y}`, `students_change_${y}`, 'biggest_reason'];
-      body = rows.map((i) => [val(g, i, 'id'), placeName(g, i), enr(g, i), chgPct(g, i),
+      body = rows.map((i) => [val(g, i, 'id'), placeName(g, i), count24(g, i), chgPct(g, i),
         students(g, i) == null ? '' : Math.round(students(g, i)),
         REASON[mainReason(g, i)] || ''].map(q).join(','));
     }
@@ -966,7 +1009,7 @@
         <li>Public schools keep today's share of children. Shifts to charter, private or home schooling are not modeled.</li>
         <li>Births: by default, births per woman keep falling about 1.4% a year, continuing the national decline: the U.S. fertility rate fell 23% from 2007 to 2025 (<a href="https://www.cdc.gov/nchs/data/vsrr/vsrr043.pdf" target="_blank" rel="noopener">NCHS</a>). This extends the trend; nobody knows how long the decline will last. The "stay at the 2025 rate" setting holds each county's 2025 births per woman instead; that is the version tested against real outcomes.</li>
         <li>2045–2055: nearly all of the future parents are already born (U.S. mothers' average age at first birth was 27.5 in 2023, <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-09.pdf" target="_blank" rel="noopener">NCHS</a>). The uncertain part is how many children each will have, which is held at 2025 rates. Accuracy tests only reach 15 years (2040), so later years are marked "beyond tested range."</li></ol>
-        <p class="note">Enrollment is graded K–12 from NCES, fall 2024. Virtual schools are left out of county totals. Covers the 50 states and D.C.; Puerto Rico and the territories are not in the Census county series used here.</p></article>
+        <p class="note">The forecast is worked out on graded K–12 enrollment from NCES, fall 2024, and applied to each place's full count, prekindergarten included. Virtual schools are left out of county totals. Covers the 50 states and D.C.; Puerto Rico and the territories are not in the Census county series used here.</p></article>
       <article class="card"><h2>How accurate is it?</h2>
         <p>Each method was run on old data and scored against what actually happened. Figures are median error for each place; "beats" is the share of places where the method did better than assuming no change.</p>
         <h3>Counties, children aged 5–14</h3><div class="acc"><table><thead><tr><th>Method</th><th>Median error</th><th>Beats no change</th><th>U.S. total error</th></tr></thead><tbody>${cty}</tbody></table></div>
@@ -994,16 +1037,15 @@
   /* ---- the year -----------------------------------------------------------
      One axis across the whole series. Before 2014 only states have figures, so
      the map falls back to them and the place controls say why rather than
-     silently doing nothing. From 2030 the year IS a model horizon, so S.h is
-     kept in step and every scenario, driver and math-panel path keeps working
+     silently doing nothing. After 2024 S.h is
+     kept in step with it and every scenario, driver and math-panel path keeps working
      untouched. */
   function setYear(i) {
     S.y = Math.max(0, Math.min(AXIS.length - 1, i));
     const y = year();
-    const h = YEARS.indexOf(y);
-    if (h >= 0) S.h = h;
+    if (!counted()) S.h = hPos(y);
     if (!hasPlaces(y) && S.geo !== 'st') { S.prevGeo = S.geo; S.geo = 'st'; S.sel = null; }
-    else if (hasPlaces(y) && S.geo === 'st') { S.geo = S.prevGeo || 'c'; S.sel = null; }
+    else if (hasPlaces(y) && S.geo === 'st' && S.prevGeo) { S.geo = S.prevGeo; S.prevGeo = null; S.sel = null; }
     // a selection made in one geography means nothing in another
     if (S.sel && S.sel.g !== S.geo && !(S.sel.g === fam(S.geo))) S.sel = null;
     syncYear();
@@ -1016,7 +1058,7 @@
     const ticks = $('#us-ticks');
     if (ticks && !ticks.childElementCount) {
       /* The slider steps through the years that EXIST, not through time: 1899
-         to 1980 is six of the fifty-seven steps because that is how many years
+         to 1980 is six of the eighty-two steps because that is how many years
          could be proved. So each label is placed at its real position on the
          track. Spacing them evenly would put 1965 a quarter of the way along
          when the handle for 1965 sits near the left end -- a caption that
@@ -1024,7 +1066,7 @@
       const last = AXIS.length - 1;
       // The middle two are dropped on a narrow screen, where the early years
       // sit so close together that their labels would overlap.
-      [[AXIS[0], 0], [1965, 1], [1990, 0], [2010, 1], [UH ? UH.counted : 2024, 0],
+      [[AXIS[0], 0], [1980, 1], [1990, 0], [2010, 1], [UH ? UH.counted : 2024, 0], [2040, 1],
        [AXIS[last], 1]].forEach(([yy, tight]) => {
         const k = AXIS.indexOf(yy);
         if (k < 0) return;
@@ -1038,7 +1080,7 @@
     sl.setAttribute('aria-valuetext', y + (counted() ? ', counted' : ', modelled'));
     $('#us-yearlab').textContent = y;
     const chip = $('#us-projchip');
-    chip.hidden = !!counted();
+    chip.hidden = !!counted();      // hidden, but it keeps its place: see .yb-read
     chip.textContent = 'modelled';
     const sel = $('#geo');
     if (sel) {
@@ -1054,7 +1096,9 @@
     const note = $('#us-yearnote');
     if (note) {
       note.textContent = hasPlaces(y)
-        ? (counted() ? '' : 'Projected from the fall 2024 count.')
+        ? (counted() ? `Counted, fall ${y}.`
+            : 'Projected from the fall 2024 count.' + (onStep() ? ''
+              : ` ${y} is read off the line between ${S.h < 0 ? BASE : YEARS[hStep() - 1]} and ${YEARS[hStep()]}.`))
         : 'Counties and districts are counted only from ' + HIST_FROM
           + ', so ' + y + ' is shown by state.';
     }
@@ -1077,7 +1121,7 @@
 
   function setGeo(g) { S.geo = g; $('#geo').value = g; S.hover = null; S.shown = 50; getLayer(g); refresh(); }
   function refresh() { readColors(); legend(); headline(); renderTable(); renderPanel(); requestDraw(); }
-  $('#geo').addEventListener('change', (e) => setGeo(e.target.value));
+  $('#geo').addEventListener('change', (e) => { S.prevGeo = null; setGeo(e.target.value); });   // states picked by hand stay picked
   /* The horizon buttons are now shortcuts along the year axis, so they and
      the slider can never disagree about which year is showing. */
   $('#horizon').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;

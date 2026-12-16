@@ -284,7 +284,12 @@ footer{font-size:12px; color:var(--muted)}
   text-transform:uppercase; color:var(--muted); white-space:nowrap}
 .yearbar .yb-geo select{padding:6px 8px; font-size:13px}
 .yb-note{margin:0; min-height:1.15em; font-size:12px; color:var(--muted); padding-inline:clamp(12px,2vw,18px)}
-.yb-note:empty{min-height:0}
+/* The label beside the year comes and goes at the edge of the counted years.
+   It keeps its place while hidden: when it did not, the slider got 50px
+   narrower and the map dropped a line at 2024, so the handle slid out from
+   under the cursor exactly where the forecast begins. */
+.yb-read .kr-proj{box-sizing:border-box; min-width:86px; text-align:center}
+.yb-read .kr-proj[hidden]{display:inline-block !important; visibility:hidden}
 
 /* Everything that is not the year: real controls, but not ones you hold, so
    they fold away rather than standing between the reader and the map. */
@@ -301,6 +306,7 @@ footer{font-size:12px; color:var(--muted)}
 @media (max-width: 720px){
   .yearbar{flex-wrap:wrap; gap:10px 12px; position:static}
   .yb-slide{order:3; flex-basis:100%}
+  .yb-note{min-height:3.15em}
   .yb-read{order:2; margin-left:auto}
   .yearbar .yb-geo{order:4; flex-basis:100%; border-left:0; padding-left:0; margin-left:0}
   .yearbar .yb-geo select{flex:1}
@@ -311,6 +317,7 @@ footer{font-size:12px; color:var(--muted)}
   /* a legend that takes half the screen is not helping anyone see the map */
   .legend{gap:4px 8px}
   .legend .ttl{font-size:12px}
+  #legend .ttl{min-height:3.15em}   /* the title takes a second line past 2040; hold the room so the map stays put */
   .legend .sw{min-width:0}
   .legend .sw span{font-size:10px}
   /* The U.S. is about twice as wide as it is tall, so a tall canvas on a

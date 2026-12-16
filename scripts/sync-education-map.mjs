@@ -22,6 +22,21 @@ import { applyHubTheme } from './education-hub-theme.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://jamesfloyds.world';
+/* Pageview counts, the same block every other page carries. The dashboards' own
+   builds do not have it, so a sync used to drop it without a word. */
+const ANALYTICS = `
+<!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
+     Guarded on the hostname so local previews and builds stay out of the stats. -->
+<script>
+  if (location.hostname === 'jamesfloyds.world') {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://jamesfloyd.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+</script>
+`;
 // Where the frontier map's repo is checked out (github.com/jamesfloydbiz/education-frontier-map). On this Mac it is
 // ~/Projects/education-frontier-map; a cloud task that clones it elsewhere sets FRONTIER_DIR.
 const FRONTIER_DIR = process.env.FRONTIER_DIR || join(homedir(), 'Projects/education-frontier-map');
@@ -99,6 +114,9 @@ for (const m of MAPS) {
       else { copyFileSync(f, t); copied++; bytes += statSync(f).size; }
     }
   };
+  // the structured data was written into the page here, so it is read before the copy lands on it
+  const before = existsSync(join(dest, 'index.html')) ? readFileSync(join(dest, 'index.html'), 'utf8') : '';
+  const ld = (before.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/) || [''])[0];
   walk(m.src, dest);
 
   /* frontier: put back the items the scheduled task added (see top of file) */
@@ -185,6 +203,10 @@ for (const m of MAPS) {
      site/education/hub-theme.css after the dashboard's own <style>. One shared
      stylesheet in this repo, so the dashboards' repos stay untouched. */
   html = applyHubTheme(html, m.slug);
+
+  if (!/^\s*<!doctype/i.test(html)) html = '<!doctype html>\n' + html;
+  if (ld && !html.includes('application/ld+json')) html = html.replace('<link rel="canonical"', () => ld + '<link rel="canonical"');
+  if (!html.includes('goatcounter')) html = html.includes('</body>') ? html.replace('</body>', () => ANALYTICS + '</body>') : html + ANALYTICS;
 
   writeFileSync(page, html);
   console.log(`✓ ${m.slug} — ${copied} files, ${(bytes / 1e6).toFixed(1)}MB, from ${m.src}`);
