@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume — James Floyd</title>
-  <meta name="description" content="James Floyd's resume — educator, Chief of Staff, event operator, and entrepreneurial builder. 12+ years of youth work spanning classroom, camp, coaching, and international teaching, alongside operations leadership at BetterWealth, Keiretsu Forum, and Jets and Capital.">
+  <meta name="description" content="James Floyd's resume — educator, Chief of Staff, event operator, and entrepreneurial builder. 15+ years of youth work spanning classroom, camp, coaching, and international teaching, alongside operations leadership at BetterWealth, Keiretsu Forum, and Jets and Capital.">
   <link rel="canonical" href="https://jamesfloyds.world/resume/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jamesfloyds.world/resume/">
@@ -139,10 +139,37 @@
       transition: border-color 0.2s, color 0.2s;
     }
     .resume-print:hover { border-color: var(--fg-45); color: var(--fg); }
+    .resume-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.1rem; }
+    .resume-pdf__k { font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-60); width: 100%; }
+    a.resume-print { text-decoration: none; }
+
+    /* One company, several roles: the roles hang off a line, newest first,
+       the way LinkedIn draws them. */
+    .xp { margin-bottom: 1.5rem; }
+    .xp__row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+    .xp h4 { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; }
+    .xp__place { font-size: 0.85rem; color: var(--fg-60); }
+    .xp__intro { margin-top: 0.5rem; }
+    .xp ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+    .page-content .xp__line { list-style: none; margin: 1rem 0 0; padding: 0; }
+    .page-content .xp__role { display: block; position: relative; padding: 0 0 1.25rem 1.5rem; margin: 0; }
+    .page-content .xp__role:last-child { padding-bottom: 0; }
+    .xp__role::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+    .xp__role::after { content: ""; position: absolute; left: 4px; top: 1.35rem; bottom: -0.25rem; width: 1px; background: var(--fg-30); }
+    .xp__role:last-child::after { display: none; }
+    .xp__about p { margin-bottom: 0.35rem; }
+    .page-content .xp__high { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .page-content .xp__high li { padding: 0.8rem 1rem; margin: 0; }
+
+    /* Cmd+P prints a one-page version, not this page. The script at the
+       bottom fills it; if that never ran, the rules below print the page. */
+    #one-pager { display: none; }
 
     @media print {
+      html.has-one-pager body > *:not(#one-pager) { display: none !important; }
+      html.has-one-pager #one-pager { display: block; }
       :root { --bg: #fff; --card-bg: #fff; --border: hsl(0 0% 80%); }
-      @page { margin: 14mm 12mm; }
+      @page { size: Letter; margin: 0.5in 0.55in; }
       .site-header, .site-nav, .resume-print, .resume-jump, .btn-row { display: none !important; }
       .page { padding-top: 0; min-height: 0; }
       .page-content { max-width: none; padding: 0; }
@@ -225,208 +252,248 @@
       <header style="margin-bottom:2rem;">
         <h1 class="page-title">JAMES FLOYD</h1>
         <p style="color:var(--fg-60); font-size:0.85rem; display:flex; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-          <span>📍 United States</span>
+          <span>📍 New York, NY</span>
           <a href="mailto:jamesfloydbiz@gmail.com" class="text-link">jamesfloydbiz@gmail.com</a>
           <a href="https://www.linkedin.com/in/jamesfloydl/" class="text-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/jamesfloydl ↗</a>
         </p>
-        <p style="margin-top:1rem;">
-          <button type="button" class="resume-print" onclick="window.print()">Print / Save as PDF</button>
-        </p>
+        <div class="resume-pdf" role="group" aria-label="One-page resume PDFs">
+          <span class="resume-pdf__k">Print / Save as PDF &middot; one page</span>
+          <a class="resume-print" data-v="events" href="/resume/James-Floyd-Resume-Events.pdf" target="_blank" rel="noopener">Events</a>
+          <a class="resume-print" data-v="education" href="/resume/James-Floyd-Resume-Education.pdf" target="_blank" rel="noopener">Education</a>
+          <a class="resume-print" data-v="business" href="/resume/James-Floyd-Resume-Business.pdf" target="_blank" rel="noopener">Business</a>
+        </div>
       </header>
 
       <nav class="resume-jump" aria-label="Resume sections">
         <a href="#summary-heading">Summary</a>
-        <a href="#skills-heading">Skills</a>
         <a href="#highlights-heading">Highlights</a>
-        <a href="#education-work-heading">Youth work</a>
         <a href="#experience-heading">Experience</a>
-        <a href="#volunteering-heading">Volunteering</a>
-        <a href="#certifications-heading">Certifications</a>
         <a href="#projects-heading">Projects</a>
-        <a href="#formal-education-heading">Education</a>
+        <a href="#volunteering-heading">Volunteering</a>
         <a href="#notable-heading">Honors</a>
+        <a href="#formal-education-heading">Education</a>
+        <a href="#certifications-heading">Certifications</a>
+        <a href="#skills-heading">Skills</a>
       </nav>
 
 
-      <!-- Summary -->
       <section aria-labelledby="summary-heading" style="margin-bottom:2rem;">
         <h2 class="section-heading" id="summary-heading">SUMMARY</h2>
-        <p style="line-height:1.8;">
-          Educator, intrapreneur, and operator with 12+ years spanning classroom, camp, coaching, event production, and Chief of Staff work. James translates chaos into structure — whether that's the front of a funnel for a wealth brand, a hangar full of family offices, or a room of kids learning self-regulation. He builds outcomes, not overhead.
-        </p>
-      </section>
 
-      <div class="divider"></div>
-
-      <!-- Skills -->
-      <section aria-labelledby="skills-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="skills-heading">SKILLS</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Teaching &amp; Coaching</h3>
-            <p>Youth Development, Coaching, Public Speaking, Curriculum Design, Recruiting/Training/Development, Progressive Discipline, Psychology, Communication</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Operations &amp; Strategy</h3>
-            <p>Event Production, Scaling Sales Teams, Project Management, Business Analysis, Process Improvement, Analytics, Deal Making</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">AI &amp; Automation</h3>
-            <p>AI Agents, Prompt Engineering, Automations, Generative AI Tools, Process Automation, N8N</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Marketing &amp; Content</h3>
-            <p>Funnel Design, SEO, CRM, Sales, Partnerships, Creative Writing, Content Strategy, Video Production</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Languages</h3>
-            <p>English (native / bilingual), Spanish (native / bilingual), Translation, Foreign Languages</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Tools</h3>
-            <p>GSuite, HubSpot, Webflow, Typeform, Figma, N8N, ChatGPT, Gemini, Claude, WordPress, Wix, Squarespace</p>
-          </div>
+        <div class="xp__about">
+          <p>Left college, but needed work</p>
+          <p>So led and built sales teams, but didn’t take care of myself</p>
+          <p>So left and found chief of staff work at an investment group and then a youtube channel, but I was still looking for my life’s work</p>
+          <p>So worked through parties in private jet hangars, on resorts, yachts, in nightclubs for investors and entrepreneurs.</p>
+          <p>But then I found the problem I care about most.</p>
+          <p>Making kids better than their parents.</p>
+          <p>So now I’m learning learning, and looking for work on the frontier of education</p>
         </div>
       </section>
 
       <div class="divider"></div>
 
-      <!-- Highlights -->
       <section aria-labelledby="highlights-heading" style="margin-bottom:2rem;">
         <h2 class="section-heading" id="highlights-heading">HIGHLIGHTS</h2>
-        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.75rem;">
-          <li class="border-section" style="padding:1rem;">
-            <strong>Full year teaching kids 5–17</strong> at Boys &amp; Girls Clubs of America — mindset, habits, gratefulness, and site operations.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>Taught abroad in India and Ecuador</strong> — English, business, mindset, and coaching sports for kids ages 5–20.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>The Sonder Series:</strong> 100 interviews with 125 New Yorkers in 32 days. 180 miles walked (Manhattan × 13), all 5 boroughs, 20 parks, ages 11–86.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>Funnel Overhaul:</strong> Led Website, Forms, Tracking, and SEO overhaul that resulted in a <strong>64-point increase</strong> in site health, <strong>19.1%</strong> site-view-to-call conversion, and a Google rank increase <strong>from 57 to 21</strong>, in <strong>2 months</strong>.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>Sales Records:</strong> Broke the record of products sold in one day multiple times.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>Deal-Flow:</strong> Consistently facilitated connections for <strong>$500M+</strong> deals, startup financing, etc.
-          </li>
-          <li class="border-section" style="padding:1rem;">
-            <strong>Adecco CEO for One Month:</strong> Top 200 of 27,000 applicants (top 1%).
-          </li>
+
+        <ul class="xp__high">
+          <li class="border-section"><strong>$100M+/year into startups:</strong> Chief of Staff on a 23-person team at the most active angel investor community in the world.</li>
+          <li class="border-section"><strong>Helped raise $200M+</strong> at fundraising galas and investor events.</li>
+          <li class="border-section"><strong>Outliers Summit:</strong> 1,200 guests and a team of 60. Recognized by the host as MVP.</li>
+          <li class="border-section"><strong>Private jet hangar parties</strong> for family offices in 5 cities, with $400B to $2T+ in AUM in the room.</li>
+          <li class="border-section"><strong>BetterWealth website:</strong> bottom 30% in the world to top 1% technically, tripled customer visits, Google rank 57 to 21 in 2 months.</li>
+          <li class="border-section"><strong>Top 200 of 27,000+ applicants</strong> (top 1%) for Adecco US “CEO for One Month.” Led the nation in sales, MVP at Royal Management.</li>
+          <li class="border-section"><strong>The Sonder Series:</strong> 100 interviews with 125 New Yorkers in 32 days, all 5 boroughs, ages 11 to 86.</li>
+          <li class="border-section"><strong>15+ years with children,</strong> from a family daycare to Boys &amp; Girls Clubs to teaching in India and Ecuador.</li>
+          <li class="border-section"><strong>LinkedIn:</strong> 1.2 posts a day for 150 days straight. 161,223 impressions (up 6,601%).</li>
+          <li class="border-section"><strong>Deal-Flow:</strong> Consistently facilitated connections for $500M+ deals, startup financing, etc.</li>
         </ul>
       </section>
 
       <div class="divider"></div>
 
-      <!-- Education &amp; Youth Work -->
-      <section aria-labelledby="education-work-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="education-work-heading">EDUCATION &amp; YOUTH WORK</h2>
+      <section aria-labelledby="experience-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="experience-heading">EXPERIENCE</h2>
 
-        <!-- BGC -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Youth Development Specialist &mdash; Boys &amp; Girls Clubs of America</h3>
-            <span class="tag">Aug 2022 – Jun 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
+        <article class="card xp">
+          <div class="xp__row"><h3>Sabbatical &mdash; James as a Service</h3><span class="tag">Jan 2026 – Present</span></div>
+          <p class="xp__place">United States</p>
+          <ul>
+            <li>Ran Jet Hangar Parties, Tech Parties, and more</li>
+            <li>Moved to NYC</li>
+            <li>Interviewed 125 People</li>
+            <li>Decided life’s work = make kids better than parents</li>
+            <li>Wrote three books</li>
+          </ul>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3>Fibe &amp; Andrew’s Mixers</h3><span class="tag">Mar 2026 – Nov 2026</span></div>
+          <p class="xp__place">New York, NY &amp; Austin, TX</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>Outliers Summit</h4><span class="tag">Oct 2026 – Nov 2026</span></div>
+              <ul>
+                <li><strong>1,200 unique guests</strong>, over <strong>$1.5B</strong> in exits of speakers.</li>
+                <li>Managed security for speakers, planned and organized AV, Internet, food and drinks, and staff and set-up logistics for a <strong>team of 60</strong>.</li>
+                <li>Set clear roles and responsibilities for <strong>55 volunteers</strong>, and gave them the training and support to do their jobs effectively.</li>
+                <li>Reduced set-up and take-down time from Day 1 to Day 2 by <strong>~66%</strong>.</li>
+                <li>Negotiated rates from vendors for an average of a <strong>20% discount</strong>.</li>
+                <li>Recognized by Andrew and his team as the MVP.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Tech Extravaganza</h4><span class="tag">Jun 2026</span></div>
+              <ul>
+                <li>Took over a 3 story nightclub with the Fibe team for NYC tech week.</li>
+                <li>Ran a team of volunteers, took care of key last minute material buys, and kept the event clean and smooth.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>A-Team Volunteer, SXSW Garden Party</h4><span class="tag">Mar 2026</span></div>
+              <ul>
+                <li><strong>1 of 14</strong> people selected from Andrew Yeung’s audience.</li>
+                <li>Organized volunteers, built relationships with venue staff, solved setup problems, trained a volunteer on security protocol.</li>
+                <li>Recognized by Andrew and the event planner for agency and ability.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3><a href="https://jetsandcapital.com" class="text-link" target="_blank" rel="noopener noreferrer">Jets and Capital</a></h3><span class="tag">Sep 2024 – Nov 2026</span></div>
+          <p class="xp__place">SLC · Vegas · Miami · New York · San Francisco</p>
+          <p class="xp__intro">Private jet hangar parties for family offices. Also dinners, yachts, and resorts.</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>Event Producer &amp; Operations</h4><span class="tag">Jan 2025 – Nov 2026</span></div>
+              <ul>
+                <li>Ran events across <strong>SLC, Vegas, Miami, NY, and SF</strong>, at venues including Trump Doral Miami, Caesars Palace, The Intrepid Aircraft Carrier, and private jet hangars.</li>
+                <li>Managed everything from executive protection of Senators, Governors, and Billionaires to vendor and staff logistics for million dollar events.</li>
+                <li>Cumulative AUM in the room: <strong>$400B to $2+ trillion</strong>.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Volunteer</h4><span class="tag">Sep 2024 – Jan 2025</span></div>
+              <ul>
+                <li>Started as a volunteer, worked my way up to running the events.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3>Chief of Staff &mdash; <a href="https://youtube.com/betterwealth" class="text-link" target="_blank" rel="noopener noreferrer">BetterWealth</a></h3><span class="tag">Nov 2024 – Dec 2025</span></div>
+          <p class="xp__place">Nashville, TN</p>
+          <ul>
+            <li>Brought ideas into reality and solved problems before and as they happened.</li>
+            <li>Covered Marketing, Operations, Event and Content Production, Administration, Partnerships, and Strategy.</li>
+            <li>Ran a successful overhaul of website, top-of-funnel, and search marketing — moved the site <strong>from bottom 30% globally to top 1% technically</strong> and <strong>tripled</strong> impressions and customer visits.</li>
+            <li>Built a podcast studio and equipment setup → <strong>100k+</strong> views.</li>
+            <li>Automated content production with AI agents → <strong>100k+</strong> views and <strong>30 hrs/week</strong> saved.</li>
+          </ul>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3><a href="https://www.k4northwest.com/cpages/home" class="text-link" target="_blank" rel="noopener noreferrer">Keiretsu Forum</a></h3><span class="tag">Nov 2023 – Oct 2024</span></div>
+          <p class="xp__place">Seattle, WA</p>
+          <p class="xp__intro">The largest and most active angel investor community in the world, with <strong>$1B+</strong> of angel investments into <strong>2,400+</strong> companies (per Pitchbook and the HALO Report).</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>Event Production and Operations (part-time)</h4><span class="tag">Jun 2024 – Oct 2024</span></div>
+              <ul>
+                <li>Managed and ensured the run-of-show for a gathering of ~<strong>2,000 family offices and qualified individuals</strong>.</li>
+                <li>Traveled to establish in-person (hybrid) events in place of virtual — the transition <strong>more than doubled investment interest</strong>.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Chief of Staff</h4><span class="tag">Nov 2023 – Jun 2024</span></div>
+              <ul>
+                <li>Key member of a <strong>23-person team</strong> facilitating <strong>$100M+/year</strong> in funding into startups and organizing hybrid events with ~2,000 registrants.</li>
+                <li>Led teams in event operations → <strong>900+</strong> attendees.</li>
+                <li>Analyzed and facilitated <strong>hundreds</strong> of startup pitches.</li>
+                <li>Learned and facilitated due diligence.</li>
+                <li>Improved membership sales funnel through measurement; ran inbound and outbound marketing.</li>
+                <li>Built websites (WordPress, Wix, Squarespace) — Keiretsu Family Office, KSN, and NW Angel.</li>
+                <li>Also worked with Keiretsu Capital, the exclusive fund partner (~<strong>$50M AUM</strong>), and NW Angel Fund, a new venture of the McDonalds starting with a <strong>$10M fund</strong>.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3>Teacher and Coach (Teaching Abroad)</h3><span class="tag">Jun 2023 – Aug 2023</span></div>
+          <p class="xp__place">India &amp; Ecuador</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>iSpiice</h4><span class="tag">Jul 2023 – Aug 2023</span></div>
+              <p class="xp__place">Andreta, India</p>
+              <ul>
+                <li>Lived deep in Northern India and taught English, business, and mindset to villagers.</li>
+                <li>Traveled to learn from monks, Sikhs, mountain men, and many others.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Local Dreamers Foundation</h4><span class="tag">Jun 2023 – Jul 2023</span></div>
+              <p class="xp__place">Quito, Ecuador</p>
+              <ul>
+                <li>Coached sports, taught English, and trained mentality in kids ages 5–20.</li>
+                <li>Spent time networking and learning from everyone possible — from 95+ year-old tribal leaders to big and small business owners.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3>Youth Soccer Coach &amp; Basketball Referee &mdash; Private sessions and youth leagues</h3><span class="tag">Aug 2022 – Oct 2023</span></div>
+          <ul>
+            <li>Skill development, game IQ, and self-regulation on the field.</li>
+            <li>Officiated youth basketball games — game management, sportsmanship, and clear communication with players and parents.</li>
+          </ul>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3>Youth Development Specialist &mdash; Boys &amp; Girls Clubs of America</h3><span class="tag">Aug 2022 – Jun 2023</span></div>
+          <ul>
             <li>Taught kids ages 5–17 mindset, habits, and gratefulness.</li>
             <li>Consistently changed sites and built credibility and leadership stake with different groups of kids.</li>
             <li>Developed programming and supported site operations.</li>
           </ul>
         </article>
 
-        <!-- Private Soccer Coach -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Private Soccer Coach</h3>
-            <span class="tag">Aug 2022 – Jun 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Private-session coaching for kids alongside Boys &amp; Girls Clubs work.</li>
-            <li>Skill development, game IQ, and self-regulation on the field.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Executive Leader &mdash; Royal Management, Inc.</h3><span class="tag">Jul 2021 – Jul 2022</span></div>
+          <p class="xp__place">San Diego County, CA</p>
+          <ul>
+            <li>Consistently led the nation in sales and broke sales records.</li>
+            <li>Top leader within the organization — earned an <strong>MVP award</strong>.</li>
+            <li>Recruited, hired, managed, and coached a team of <strong>5–30 members</strong>, consistently expanding and rebuilding teams.</li>
+            <li>Oversaw strategic and back-end operations: customer segmentation, marketing strategy, payroll, taxes, inventory, and territory development.</li>
           </ul>
         </article>
 
-        <!-- Basketball Referee -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Kids Basketball Referee</h3>
-            <span class="tag">Aug 2022 – Jun 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Officiated youth basketball games — game management, sportsmanship, and clear communication with players and parents.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Priority Team Associate &mdash; Amazon</h3><span class="tag">Jun 2020 – Aug 2020</span></div>
+          <p class="xp__place">Vacaville, CA</p>
+          <ul>
+            <li>Part of founding a specialty team within the warehouse — entrepreneurial-spirited associates solving problems.</li>
+            <li>Everything from sorting packages to fixing machines; constant observation and alertness for problems.</li>
           </ul>
         </article>
 
-        <!-- Local Dreamers Ecuador -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Teacher and Coach &mdash; Local Dreamers Foundation (Quito, Ecuador)</h3>
-            <span class="tag">Jun 2023 – Jul 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Coached sports, taught English, and trained mentality in kids ages 5–20.</li>
-            <li>Spent time networking and learning from everyone possible — from 95+ year-old tribal leaders to big and small business owners.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Food Server &mdash; University Retirement Community</h3><span class="tag">Jun 2019 – Jul 2020</span></div>
+          <p class="xp__place">Davis, CA</p>
+          <ul>
+            <li>Fast-paced customer service for elderly residents — greeting, taking orders, delivering meals, resolving issues.</li>
+            <li>Learned and strictly maintained COVID precautions.</li>
           </ul>
         </article>
 
-        <!-- iSpiice India -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Teacher and Trainer &mdash; iSpiice (Andreta, India)</h3>
-            <span class="tag">Jul 2023 – Aug 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Lived deep in Northern India and taught English, business, and mindset to villagers.</li>
-            <li>Traveled to learn from monks, Sikhs, mountain men, and many others.</li>
-          </ul>
-        </article>
-
-        <!-- Sports Coach post-India -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Sports Coach for Kids</h3>
-            <span class="tag">Aug 2023 – Oct 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Coached kids between the India trip and Chief of Staff work at Keiretsu — sports and character development.</li>
-          </ul>
-        </article>
-
-        <!-- Camp Kesem -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Camp Counselor &amp; Camper &mdash; Camp Kesem at UC Davis</h3>
-            <span class="tag">Jan 2012 – Dec 2020</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Camp for children of parents affected by cancer.</li>
-            <li>Organized events and led campers in activities — from rock climbing to facilitating difficult conversations about the realities of life.</li>
-          </ul>
-        </article>
-
-        <!-- Boy Scouts -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Leader &mdash; Boy Scouts of America</h3>
-            <span class="tag">Jan 2013 – Jan 2019</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Service organization establishing positive values and skills in young men.</li>
-            <li>Leader and experienced scout — skills spanning survival, event organization, and mentorship.</li>
-          </ul>
-        </article>
-
-        <!-- Grandma's Daycare -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Daycare Provider &mdash; Grandma's Daycare</h3>
-            <span class="tag">Jan 2012 – Jan 2016</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
+        <article class="card xp">
+          <div class="xp__row"><h3>Daycare Provider &mdash; Grandma’s Daycare</h3><span class="tag">Jan 2012 – Jan 2016</span></div>
+          <p class="xp__place">Sacramento County, CA</p>
+          <ul>
             <li>First long-term job — helping with kids ages 0–5.</li>
             <li>Learned to motivate, excite, and keep kids happy while doing basic math, letters, and language exercises.</li>
           </ul>
@@ -436,126 +503,71 @@
 
       <div class="divider"></div>
 
-      <!-- Work Experience -->
-      <section aria-labelledby="experience-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="experience-heading">WORK EXPERIENCE</h2>
+      <section aria-labelledby="projects-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="projects-heading">PROJECTS</h2>
 
-        <!-- Jets and Capital -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>
-              Event Producer &amp; Operations &mdash;
-              <a href="https://jetsandcapital.com" class="text-link" target="_blank" rel="noopener noreferrer">Jets and Capital</a>
-            </h3>
-            <span class="tag">Jan 2025 – Feb 2026</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Private jet-hangar parties for family offices. Also dinners, yachts, and resorts.</li>
-            <li>Ran events across <strong>SLC, Vegas, Miami, NY, and SF.</strong></li>
-            <li>Ran or supported event production at high-profile venues including Trump Doral Miami, Caesars Palace, The Intrepid Aircraft Carrier, and private jet hangars.</li>
-            <li>Cumulative AUM in the room: <strong>$400B to $2+ trillion</strong>.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3><a href="/projects/" class="text-link">Getting to the Frontier of Education</a> &mdash; Making kids better than their parents</h3><span class="tag">Jun 2026 – Present</span></div>
+          <ul>
+            <li><a href="/education/" class="text-link">Education Dashboards</a>: my visual understandings of the education space.</li>
+            <li><a href="/alpha/" class="text-link">Public Pitch to Alpha School</a>: a children’s book, a CCAT trainer, and a life-skills workshop. Built before anyone asked.</li>
+            <li><a href="/foundersschool/" class="text-link">Public Pitch to Founders School</a>: a student life handbook, a sample week, and a working sign-out app.</li>
+            <li>Pathfinder Partner Pilot: ESA families pay partners with the Pathfinder card at the front desk. Partners start with a 13-minute course.</li>
           </ul>
         </article>
 
-        <!-- BetterWealth -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>
-              Chief of Staff &mdash;
-              <a href="https://youtube.com/betterwealth" class="text-link" target="_blank" rel="noopener noreferrer">BetterWealth</a>
-            </h3>
-            <span class="tag">Nov 2024 – Dec 2025</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Brought ideas into reality and solved problems before and as they happened.</li>
-            <li>Covered Marketing, Operations, Event and Content Production, Administration, Partnerships, and Strategy.</li>
-            <li>Ran a successful overhaul of website, top-of-funnel, and search marketing — moved the site <strong>from bottom 30% globally to top 1% technically</strong> and <strong>tripled</strong> impressions and customer visits.</li>
-            <li>Built a podcast studio and equipment setup → <strong>100k+</strong> views.</li>
-            <li>Automated content production with AI agents → <strong>100k+</strong> views and <strong>30 hrs/week</strong> saved.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3><a href="/sonder/" class="text-link">The Sonder Series</a> &mdash; 100 interviews</h3><span class="tag">Apr 2026 – May 2026</span></div>
+          <ul>
+            <li>125 New Yorkers in 32 days, ~5 people/day.</li>
+            <li><strong>180 miles walked (Manhattan × 13)</strong>, all 5 boroughs, 20 parks.</li>
+            <li>Ages 11–86, 61 women / 64 men, 29 hours 37 minutes of footage.</li>
           </ul>
         </article>
 
-        <!-- Keiretsu Event Ops -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Event Production and Operations &mdash; Keiretsu Forum</h3>
-            <span class="tag">Jun 2024 – Oct 2024</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Managed and ensured the run-of-show for a gathering of ~<strong>2,000 family offices and qualified individuals</strong>.</li>
-            <li>Traveled to establish in-person (hybrid) events in place of virtual — the transition <strong>more than doubled investment interest</strong>.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Building in Public</h3><span class="tag">2022 – Present</span></div>
+          <p class="xp__place">Writing, video, and a monthly update</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>LinkedIn Writing</h4><span class="tag">Jan 2026 – May 2026</span></div>
+              <ul>
+                <li>1.2 posts/day for 150 days straight.</li>
+                <li><strong>161,223 impressions (up 6,601%)</strong>, 63,649 members reached, 2,956 engagements (up 5,275%), <strong>1,187 followers (up 113%)</strong>.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4><a href="https://jamesfloyd.substack.com" class="text-link" target="_blank" rel="noopener noreferrer">The James Floyd Update</a></h4><span class="tag">Oct 2025 – Present</span></div>
+              <ul>
+                <li>Startups write updates to those who’ve invested in them. I write updates to those who’ve invested in me.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Content Creation</h4><span class="tag">Aug 2025 – Sep 2025</span></div>
+              <ul>
+                <li>An experiment to learn the process of creating quality content and see what performs. <strong>30k views, 120 posts, 60 days.</strong></li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Recorded Memories</h4><span class="tag">2022 – Present</span></div>
+              <ul>
+                <li>An early experiment in capturing life for the long run.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card xp">
+          <div class="xp__row"><h3><a href="/photography/" class="text-link">Street Photography</a> &mdash; New York</h3><span class="tag">Oct 2026 – Present</span></div>
+          <ul>
+            <li>122 frames and counting.</li>
           </ul>
         </article>
 
-        <!-- Keiretsu COS -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>
-              Chief of Staff &mdash;
-              <a href="https://www.k4northwest.com/cpages/home" class="text-link" target="_blank" rel="noopener noreferrer">Keiretsu Forum</a>
-              NW, Keiretsu Capital, NW Angel Fund
-            </h3>
-            <span class="tag">Nov 2023 – Jun 2024</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Key member of a <strong>23-person team</strong> facilitating <strong>$100M+/year</strong> in funding into startups and organizing hybrid events with ~2,000 registrants.</li>
-            <li>Supported the world's largest, most active angel investor community — <strong>$1B+</strong> Angel investments into <strong>2,400+</strong> companies (per Pitchbook and the HALO Report).</li>
-            <li>Keiretsu Capital (the exclusive fund partner): ~<strong>$50M AUM</strong>.</li>
-            <li>NW Angel Fund: new venture of the McDonalds family, starting with a <strong>$10M fund</strong>.</li>
-            <li>Led teams in event operations → <strong>900+</strong> attendees.</li>
-            <li>Analyzed and facilitated <strong>hundreds</strong> of startup pitches.</li>
-            <li>Learned and facilitated due diligence.</li>
-            <li>Improved membership sales funnel through measurement; ran inbound and outbound marketing.</li>
-            <li>Built websites (WordPress, Wix, Squarespace) — Keiretsu Family Office, KSN, and NW Angel.</li>
-          </ul>
-        </article>
-
-        <!-- Adecco -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>US CEO for One Month — Top 200 &mdash; The Adecco Group</h3>
-            <span class="tag">Mar 2023 – May 2023</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li><strong>Top 200 of 27,000 applicants</strong> — top 1% — invited for interview and down-selected for CEO consideration.</li>
-          </ul>
-        </article>
-
-        <!-- Royal Management -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Executive Leader &mdash; Royal Management, Inc.</h3>
-            <span class="tag">Jul 2021 – Jul 2022</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Consistently led the nation in sales and broke sales records.</li>
-            <li>Top leader within the organization — earned an <strong>MVP award</strong>.</li>
-            <li>Recruited, hired, managed, and coached a team of <strong>5–30 members</strong>, consistently expanding and rebuilding teams.</li>
-            <li>Oversaw strategic and back-end operations: customer segmentation, marketing strategy, payroll, taxes, inventory, and territory development.</li>
-          </ul>
-        </article>
-
-        <!-- Amazon -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Priority Team Associate &mdash; Amazon</h3>
-            <span class="tag">Jun 2020 – Aug 2020</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Part of founding a specialty team within the warehouse — entrepreneurial-spirited associates solving problems.</li>
-            <li>Everything from sorting packages to fixing machines; constant observation and alertness for problems.</li>
-          </ul>
-        </article>
-
-        <!-- Food Server -->
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Food Server &mdash; University Retirement Community</h3>
-            <span class="tag">Jun 2019 – Jul 2020</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Fast-paced customer service for elderly residents — greeting, taking orders, delivering meals, resolving issues.</li>
-            <li>Learned and strictly maintained COVID precautions.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Find the Top YouTube Videos by Topic &mdash; Automation</h3><span class="tag">Jun 2025 – Jan 2026</span></div>
+          <ul>
+            <li>Finds the most-viewed YouTube videos and sorts by topic, duration (shorts / medium / longform), recency, and language.</li>
           </ul>
         </article>
 
@@ -563,51 +575,113 @@
 
       <div class="divider"></div>
 
-      <!-- Volunteering -->
       <section aria-labelledby="volunteering-heading" style="margin-bottom:2rem;">
         <h2 class="section-heading" id="volunteering-heading">VOLUNTEERING</h2>
 
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Gala &amp; Auction Operations, Special Event Operations &mdash; Montero Productions</h3>
-            <span class="tag">May 2023 – Dec 2024</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Worked events with the <strong>Seattle Seahawks, Seattle Sounders, KJ Wright's Wright Way Foundation, the Jacob Green Foundation, Climate Pledge Arena, the Champions of Change Foundation,</strong> and an Oscar-winning singer, among others.</li>
-            <li>Started by improvising a fix for a 1,200-lb stage set up in the wrong place using kids' toys with wheels — invited to the Gala as a guest, then chose to work the room instead.</li>
+        <article class="card xp">
+          <div class="xp__row"><h3>Gala &amp; Auction Operations, Special Event Operations &mdash; Montero Productions</h3><span class="tag">May 2023 – Dec 2024</span></div>
+          <p class="xp__place">Seattle, WA</p>
+          <ul>
+            <li>Right hand for <strong>7 galas and events</strong> with the <strong>Seattle Seahawks, Seattle Sounders, KJ Wright’s Wright Way Foundation, the Jacob Green Foundation, Climate Pledge Arena, the Champions of Change Foundation,</strong> and an Oscar-winning singer, among others.</li>
+            <li>Started by improvising a fix for a 1,200-lb stage set up in the wrong place using kids’ toys with wheels — invited to the Gala as a guest, then chose to work the room instead.</li>
           </ul>
         </article>
 
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Event Ops &mdash; Jets and Capital Events</h3>
-            <span class="tag">Sep 2024 – Feb 2025</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>Jets, supercars, and connecting high-level humans — before the freelance role solidified.</li>
-          </ul>
+        <article class="card xp">
+          <div class="xp__row"><h3>Camp Kesem at UC Davis &amp; Summer Camps</h3><span class="tag">Jan 2012 – Dec 2020</span></div>
+          <p class="xp__place">Davis, CA</p>
+          <ol class="xp__line">
+            <li class="xp__role">
+              <div class="xp__row"><h4>Camp Kesem, Counselor in Training &amp; Camper</h4><span class="tag">2012 – 2020</span></div>
+              <ul>
+                <li>A free week of summer camp for children of families affected by cancer. UC Davis is the biggest chapter in the country.</li>
+                <li>Attended as a camper for 5 years before becoming a CIT.</li>
+                <li>Organized events and led campers in activities — from rock climbing to facilitating difficult conversations about the realities of life.</li>
+              </ul>
+            </li>
+            <li class="xp__role">
+              <div class="xp__row"><h4>Church and School Camps</h4><span class="tag">2015 – 2020</span></div>
+              <ul>
+                <li>Ran summer camps and cared for kids during church services and school trips.</li>
+              </ul>
+            </li>
+          </ol>
         </article>
 
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Mission Team Member &mdash; Merge Ministries</h3>
-            <span class="tag">Apr 2016 – Apr 2020</span>
-          </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
+        <article class="card xp">
+          <div class="xp__row"><h3>Mission Team Member &mdash; Merge Ministries</h3><span class="tag">Apr 2016 – Apr 2020</span></div>
+          <ul>
             <li>Construction-oriented mission trips — building and maintaining buildings on-site, working with children to facilitate connection.</li>
           </ul>
         </article>
 
+        <article class="card xp">
+          <div class="xp__row"><h3>Leader &mdash; Boy Scouts of America</h3><span class="tag">Jan 2013 – Jan 2019</span></div>
+          <ul>
+            <li>Service organization establishing positive values and skills in young men.</li>
+            <li>Leader and experienced scout — skills spanning survival, event organization, and mentorship.</li>
+          </ul>
+        </article>
+
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Notable Details -->
+      <section aria-labelledby="notable-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="notable-heading">HONORS, ORGS &amp; NOTABLE DETAILS</h2>
+
+        <div style="margin-bottom:1.5rem;">
+          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Honors</h3>
+          <ul style="padding-left:1.25rem; line-height:1.9;">
+            <li><strong>Most Inspirational</strong> — voted by a 240-person track team (Jun 2019).</li>
+            <li><strong>MVP</strong> — Royal Management, Inc. for consistent high-achievement in building skills and team (Mar 2022).</li>
+            <li><strong>Adecco US CEO for One Month — Top 200</strong> of 27,000 applicants (May 2023).</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Organizations</h3>
+          <ul style="padding-left:1.25rem; line-height:1.9;">
+            <li><strong>Zeta Beta Tau fraternity</strong> — Website Designer, Recruitment Chair, Health &amp; Wellness Director (Sep 2020 – Jun 2021). Built new site and grew membership <strong>from 36 to 100+ in 6 months.</strong></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Notable Details</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <span class="tag">15+ Countries</span>
+            <span class="tag">Fluent in Spanish</span>
+            <span class="tag">90+ Poems written</span>
+            <span class="tag">Ex-Professional Gamer</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Formal Education -->
+      <section aria-labelledby="formal-education-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="formal-education-heading">FORMAL EDUCATION</h2>
+
         <article class="card" style="margin-bottom:1.5rem;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>A-Team Volunteer &mdash; Andrew's Mixers</h3>
-            <span class="tag">Mar 2026</span>
+            <h3>Davis Senior High School</h3>
+            <span class="tag">2016 – 2020</span>
           </div>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li>1 of 14 people selected from Andrew Yeung's audience.</li>
-            <li>Organized volunteers, built relationships with venue staff, solved setup problems, trained a volunteer on security protocol.</li>
-            <li>Recognized by Andrew and the event planner for agency and ability.</li>
-          </ul>
+          <p style="line-height:1.8;">
+            Helped run a 37-year-old club called Friendship Day. Voted best to bring home to parents AND most likely to win The Bachelor. Ran a 5-minute mile. Got the principal in trouble. Moved GPA from 2.8 to 4.0.
+          </p>
+        </article>
+
+        <article class="card" style="margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <h3>Mentorships (self-directed)</h3>
+            <span class="tag">Jun 2016 – Present</span>
+          </div>
+          <p style="line-height:1.8;">
+            Cold-emailed strangers and made friends with them. Now I have friendtors.
+          </p>
         </article>
 
       </section>
@@ -663,133 +737,33 @@
 
       <div class="divider"></div>
 
-      <!-- Projects -->
-      <section aria-labelledby="projects-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="projects-heading">NOTABLE PROJECTS</h2>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>
-              <a href="/sonder/" class="text-link">The Sonder Series</a>
-            </h3>
-            <span class="tag">Apr 2026 – May 2026</span>
+      <!-- Skills -->
+      <section aria-labelledby="skills-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="skills-heading">SKILLS</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Teaching &amp; Coaching</h3>
+            <p>Youth Development, Coaching, Public Speaking, Curriculum Design, Recruiting/Training/Development, Progressive Discipline, Psychology, Communication</p>
           </div>
-          <p style="line-height:1.8;">
-            100 interviews with 125 New Yorkers in 32 days. <strong>180 miles walked (Manhattan × 13)</strong>, all 5 boroughs, 20 parks, ages 11–86, 61 women / 64 men, 29 hours 37 minutes of footage, ~5 people/day.
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>LinkedIn Writing</h3>
-            <span class="tag">Jan 2026 – May 2026</span>
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Operations &amp; Strategy</h3>
+            <p>Event Production, Scaling Sales Teams, Project Management, Business Analysis, Process Improvement, Analytics, Deal Making</p>
           </div>
-          <p style="line-height:1.8;">
-            1.2 posts/day for 150 days straight. <strong>161,223 impressions (up 6,601%)</strong>, 63,649 members reached, 2,956 engagements (up 5,275%), <strong>1,187 followers (up 113%)</strong>. Brought audience along as I shared stories from exploring in public.
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Content Creation</h3>
-            <span class="tag">Aug 2025 – Sep 2025</span>
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">AI &amp; Automation</h3>
+            <p>AI Agents, Prompt Engineering, Automations, Generative AI Tools, Process Automation, N8N</p>
           </div>
-          <p style="line-height:1.8;">
-            An experiment to learn the process of creating quality content and see what performs. <strong>30k views, 120 posts, 60 days.</strong>
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>
-              <a href="https://jamesfloyd.substack.com" class="text-link" target="_blank" rel="noopener noreferrer">The James Floyd Update</a>
-            </h3>
-            <span class="tag">Oct 2025 – Present</span>
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Marketing &amp; Content</h3>
+            <p>Funnel Design, SEO, CRM, Sales, Partnerships, Creative Writing, Content Strategy, Video Production</p>
           </div>
-          <p style="line-height:1.8;">
-            Startups write updates to those who've invested in them. I write updates to those who've invested in me.
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Find the Top YouTube Videos by Topic</h3>
-            <span class="tag">Jun 2025 – Jan 2026</span>
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Languages</h3>
+            <p>English (native / bilingual), Spanish (native / bilingual), Translation, Foreign Languages</p>
           </div>
-          <p style="line-height:1.8;">
-            Automation that finds the most-viewed YouTube videos and sorts by topic, duration (shorts / medium / longform), recency, and language.
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Recorded Memories</h3>
-            <span class="tag">2022</span>
-          </div>
-          <p style="line-height:1.8;">
-            An early experiment in capturing life for the long run.
-          </p>
-        </article>
-
-      </section>
-
-      <div class="divider"></div>
-
-      <!-- Formal Education -->
-      <section aria-labelledby="formal-education-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="formal-education-heading">FORMAL EDUCATION</h2>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Davis Senior High School</h3>
-            <span class="tag">2016 – 2020</span>
-          </div>
-          <p style="line-height:1.8;">
-            Helped run a 37-year-old club called Friendship Day. Voted best to bring home to parents AND most likely to win The Bachelor. Ran a 5-minute mile. Got the principal in trouble. Moved GPA from 2.8 to 4.0.
-          </p>
-        </article>
-
-        <article class="card" style="margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3>Mentorships (self-directed)</h3>
-            <span class="tag">Jun 2016 – Present</span>
-          </div>
-          <p style="line-height:1.8;">
-            Cold-emailed strangers and made friends with them. Now I have friendtors.
-          </p>
-        </article>
-
-      </section>
-
-      <div class="divider"></div>
-
-      <!-- Notable Details -->
-      <section aria-labelledby="notable-heading" style="margin-bottom:2rem;">
-        <h2 class="section-heading" id="notable-heading">HONORS, ORGS &amp; NOTABLE DETAILS</h2>
-
-        <div style="margin-bottom:1.5rem;">
-          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Honors</h3>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li><strong>Most Inspirational</strong> — voted by a 240-person track team (Jun 2019).</li>
-            <li><strong>MVP</strong> — Royal Management, Inc. for consistent high-achievement in building skills and team (Feb 2022).</li>
-            <li><strong>Adecco US CEO for One Month — Top 200</strong> of 27,000 applicants (May 2023).</li>
-          </ul>
-        </div>
-
-        <div style="margin-bottom:1.5rem;">
-          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Organizations</h3>
-          <ul style="padding-left:1.25rem; line-height:1.9;">
-            <li><strong>Zeta Beta Tau fraternity</strong> — Website Designer, Recruitment Chair, Health &amp; Wellness Director (Sep 2020 – Jun 2021). Built new site and grew membership <strong>from ~40 to ~100 in 6 months.</strong></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 style="font-size:0.9rem; color:var(--fg-70); margin-bottom:0.5rem;">Notable Details</h3>
-          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <span class="tag">15+ Countries</span>
-            <span class="tag">Fluent in Spanish</span>
-            <span class="tag">90+ Poems written</span>
-            <span class="tag">Ex-Professional Gamer</span>
+          <div class="card">
+            <h3 style="font-size:0.85rem; color:var(--fg-60); margin-bottom:0.5rem;">Tools</h3>
+            <p>GSuite, HubSpot, Webflow, Typeform, Figma, N8N, ChatGPT, Gemini, Claude, WordPress, Wix, Squarespace</p>
           </div>
         </div>
       </section>
@@ -824,7 +798,32 @@
     </div>
   </main>
 
+  <div id="one-pager" aria-hidden="true"></div>
+
   <script src="/js/site.js"></script>
+  <script>
+    /* Cmd+P prints whichever one-page version was opened last, else Education.
+       Same files the PDFs are made from (scripts/build-resumes.mjs), held in a
+       shadow root so their styles and this page's never touch. */
+    (function () {
+      var host = document.getElementById('one-pager');
+      var root = host.attachShadow({ mode: 'open' });
+      function load(v) {
+        fetch('/resume/print/' + v + '.html').then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          root.replaceChildren(doc.querySelector('style'), doc.querySelector('.r'));
+          document.documentElement.classList.add('has-one-pager');
+        }).catch(function () {});
+      }
+      document.querySelectorAll('.resume-print[data-v]').forEach(function (a) {
+        a.addEventListener('click', function () { load(a.dataset.v); });
+      });
+      load('education');
+    })();
+  </script>
   <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
        Guarded on the hostname so local previews and builds stay out of the stats. -->
   <script>
