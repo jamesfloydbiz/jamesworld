@@ -9,7 +9,7 @@
  *
  * Run by hand after editing, then commit the output: it needs Chrome, so the
  * deploy does not run it. Exits 1 if any version is not exactly one page.
- * highlights.html is shared, so every version carries the same best results.
+ * highlights.html holds the three every version carries; `lead` is the fourth.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -33,11 +33,8 @@ for (const v of ['events', 'education', 'business']) {
   const V = v[0].toUpperCase() + v.slice(1);
   const src = read(`${v}.html`);
   const meta = (k) => new RegExp(`<!-- ${k}: (.*?) -->`).exec(src)[1];
-  // Same highlights everywhere; each version names the one that goes first.
-  const items = highlights.match(/ *<li>.*<\/li>\n/g);
-  const lead = items.find((l) => l.includes(meta('lead')));
-  if (!lead) throw new Error(`${v}: lead highlight not found`);
-  const ordered = highlights.replace(items.join(''), () => [lead, ...items.filter((l) => l !== lead)].join(''));
+  // Three highlights are the same everywhere; each version adds its own first one.
+  const ordered = highlights.replace('{{lead}}', () => meta('lead'));
   const body = src.replace(/<!--.*?-->\n/g, '').replace('{{highlights}}', () => ordered).trim();
   const page = (extra = '') => `<!DOCTYPE html>
 <html lang="en">

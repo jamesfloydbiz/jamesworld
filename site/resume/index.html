@@ -157,6 +157,8 @@
     .xp__role::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
     .xp__role::after { content: ""; position: absolute; left: 4px; top: 1.35rem; bottom: -0.25rem; width: 1px; background: var(--fg-30); }
     .xp__role:last-child::after { display: none; }
+    .page-content .xp__high { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .page-content .xp__high li { padding: 0.8rem 1rem; margin: 0; }
     .xp__about p { margin-bottom: 0.35rem; }
 
     /* Cmd+P prints a one-page version, not this page. The script at the
@@ -264,6 +266,7 @@
 
       <nav class="resume-jump" aria-label="Resume sections">
         <a href="#summary-heading">Summary</a>
+        <a href="#highlights-heading">Highlights</a>
         <a href="#experience-heading">Experience</a>
         <a href="#projects-heading">Projects</a>
         <a href="#volunteering-heading">Volunteering</a>
@@ -286,6 +289,19 @@
           <p>Making kids better than their parents.</p>
           <p>So now I’m learning learning, and looking for work on the frontier of education</p>
         </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section aria-labelledby="highlights-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="highlights-heading">HIGHLIGHTS</h2>
+
+        <ul class="xp__high">
+          <li class="border-section"><strong>$100M+/year into startups:</strong> Chief of Staff on a 23-person team at the most active angel investor community in the world.</li>
+          <li class="border-section"><strong>Helped raise $200M+</strong> at fundraising galas and investor events. Ran private jet hangar parties with $1T+ AUM in the room.</li>
+          <li class="border-section"><strong>Outliers Summit:</strong> 1,200 guests and a team of 60. Recognized by the host as MVP.</li>
+          <li class="border-section"><strong>Top 200 of 27,000+ applicants</strong> (top 1%) for Adecco US “CEO for One Month.” Led the nation in sales, MVP at Royal Management.</li>
+        </ul>
       </section>
 
       <div class="divider"></div>
