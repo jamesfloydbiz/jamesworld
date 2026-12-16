@@ -23,6 +23,25 @@ const OUT_DIR = resolve(ROOT, 'site', 'writing', 'rabbit-holes');
 // current section. `date` is an optional era range shown under the heading
 // in both the timeline nav and the article.
 const META = {
+  'dear-parents': {
+    title: 'Dear parents,',
+    subtitle: 'this is how I would educate my kid.',
+    reading: '~9 min',
+    substack: 'https://jamesfloyd.substack.com/p/dear-parents',
+    sections: [
+      { name: 'Philosophy' },
+      { name: 'Recommendations:' },
+      { name: 'In ages 0-3',   sub: true },
+      { name: 'In ages 3-6',   sub: true },
+      { name: 'In ages 6-12',  sub: true },
+      { name: 'In ages 12-18', sub: true },
+      { name: 'In ages 18-24', sub: true },
+      { name: 'Considerations' },
+      { name: 'What if I have absolutely no other choice than public school?' },
+      { name: 'Tools mentioned' },
+      { name: 'Sources' },
+    ],
+  },
   'the-future-of-assessments': {
     title: 'The Future of Assessments',
     subtitle: 'Every story about a genius has the same scene in it. Nobody tests for it.',

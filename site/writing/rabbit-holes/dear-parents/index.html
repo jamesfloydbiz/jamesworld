@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dear parents,</title>
+  <meta name="description" content="this is how I would educate my kid.">
+  <link rel="canonical" href="https://jamesfloyds.world/writing/rabbit-holes/dear-parents/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://jamesfloyds.world/writing/rabbit-holes/dear-parents/#article",
+    "headline": "Dear parents,",
+    "url": "https://jamesfloyds.world/writing/rabbit-holes/dear-parents/",
+    "isPartOf": { "@id": "https://jamesfloyds.world/#website" },
+    "author": { "@id": "https://jamesfloyds.world/#james" },
+    "publisher": { "@id": "https://jamesfloyds.world/#james" }
+  }
+  </script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dear parents,">
+  <meta property="og:description" content="this is how I would educate my kid.">
+  <meta property="og:url" content="https://jamesfloyds.world/writing/rabbit-holes/dear-parents/">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+
+  <style>
+    .rh-shell {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 720px);
+      gap: 56px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 24px);
+    }
+
+    /* Timeline (left column, sticky) */
+    .rh-timeline {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      max-height: calc(100vh - 120px);
+      max-height: calc(100dvh - 120px);
+      overflow-y: auto;
+      padding-right: 8px;
+      scrollbar-width: thin;
+    }
+    .rh-timeline__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      position: relative;
+    }
+    .rh-timeline__list::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: var(--fg-15);
+    }
+    .rh-timeline__item {
+      position: relative;
+      padding: 0 0 12px 22px;
+    }
+    .rh-timeline__item::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bg, #000);
+      border: 1px solid var(--fg-35);
+      box-sizing: border-box;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    /* The dot for the section you are in. Sage, like everything else on the
+       page you can act on, and the one saturated thing in the left column. */
+    .rh-timeline__item.is-active::before {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .rh-timeline__item--sub { padding-left: 34px; }
+    .rh-timeline__item--sub::before { left: 14px; top: 7px; width: 5px; height: 5px; }
+    .rh-timeline__link {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-45);
+      text-decoration: none;
+      line-height: 1.5;
+      transition: color 0.2s;
+    }
+    .rh-timeline__link:hover { color: var(--fg-80); }
+    .rh-timeline__item.is-active .rh-timeline__link { color: var(--fg); }
+    .rh-timeline__name { display: block; }
+    .rh-timeline__date {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      color: var(--brown-45);
+      text-transform: none;
+      margin-top: 2px;
+    }
+    .rh-timeline__item.is-active .rh-timeline__date { color: var(--brown); }
+
+    /* Article (right column) */
+    .rh-article { max-width: 680px; min-width: 0; }
+    .rh-article__masthead {
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--fg-15);
+    }
+    .rh-article__eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+    .rh-article__title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+      color: var(--fg);
+    }
+    .rh-article__subtitle {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--fg-70);
+      margin: 0 0 8px 0;
+    }
+    .rh-article__meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-70);
+    }
+    .rh-article__ss { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .rh-article__ss:hover { color: var(--fg); }
+    .rh-rule { border: 0; border-top: 1px solid var(--fg-15); margin: 36px 0; }
+
+    .rh-section { margin-bottom: 40px; scroll-margin-top: 96px; }
+    .rh-section h2 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-80);
+      margin: 0 0 20px 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--fg-15);
+    }
+    /* A sub-heading: same face as the h2, smaller, and without the rule, so it
+       reads as part of the section above it. */
+    .rh-section h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--fg-70);
+      margin: 0 0 16px 0;
+    }
+    .rh-a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--fg-35); }
+    .rh-a:hover, .rh-a:focus-visible { color: var(--green); border-bottom-color: var(--green); }
+    /* A heading that goes somewhere says so, quietly — the arrow is the tell,
+       since an underline on a heading this small reads as a mistake. */
+    .rh-section__to { color: inherit; text-decoration: none; border-bottom: 1px solid var(--green-30); }
+    .rh-section__to::after { content: ' →'; }
+    .rh-section__to:hover, .rh-section__to:focus-visible {
+      color: var(--green); border-bottom-color: var(--green); }
+    .rh-section__date {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--brown);
+      text-transform: none;
+      font-weight: normal;
+    }
+    .rh-section p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--fg-80);
+      margin: 0 0 1rem 0;
+    }
+    .rh-quote {
+      margin: 1.8rem 0;
+      padding: 0 0 0 20px;
+      border-left: 2px solid var(--brown-45);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      font-style: italic;
+      color: var(--fg);
+    }
+    /* Footnote markers. Small, dim, and out of the way — the prose has to read
+       without them, and a reader who wants the receipt clicks through. */
+    .rh-fn { font-size: 0.62em; line-height: 0; vertical-align: super; margin-left: 1px; }
+    .rh-fn a { color: var(--fg-40); text-decoration: none; }
+    .rh-fn a:hover { color: var(--green); }
+
+    /* Sources, collapsed. Seventy-odd citations under an essay is a wall, so it
+       stays shut until asked for. */
+    .rh-sources { border: 1px solid var(--fg-12); border-radius: 10px; margin: 2.4rem 0 0;
+      background: hsl(0 0% 3%); }
+    .rh-sources > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap;
+      align-items: baseline; gap: 12px; padding: 16px 18px; min-height: 44px;
+      box-sizing: border-box; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .rh-sources > summary::-webkit-details-marker { display: none; }
+    .rh-sources > summary:focus-visible { outline: 2px solid var(--fg-40); outline-offset: 2px; border-radius: 10px; }
+    .rh-sources__k { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--fg-70); }
+    .rh-sources__n { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--fg-40); }
+    .rh-sources[open] > summary .rh-sources__n::after { content: ''; }
+    .rh-sources__list { margin: 0; padding: 0 18px 20px 44px; }
+    .rh-sources__list li { font-family: var(--font-serif); font-size: 0.88rem; line-height: 1.65;
+      color: var(--fg-60); margin-bottom: 12px; overflow-wrap: anywhere; }
+    .rh-sources__list li:target { color: var(--fg-85); }
+    .rh-sources__list li strong { color: var(--fg-85); }
+    .rh-sources__body { padding: 0 18px 10px; }
+    .rh-src__n { font-family: var(--font-mono); font-size: 0.72em; color: var(--fg-40); margin-right: 2px; }
+    .rh-sources__body li:target { color: var(--fg-85); }
+    .rh-sources li[id] { scroll-margin-top: 96px; }
+    .rh-section .rh-sources__body p,
+    .rh-section .rh-sources__body .rh-list { font-family: var(--font-serif); font-size: 0.88rem;
+      line-height: 1.65; color: var(--fg-60); overflow-wrap: anywhere; }
+    .rh-section .rh-sources__body p { margin: 0 0 8px; }
+    .rh-section .rh-sources__body p strong { color: var(--fg-85); }
+    .rh-section .rh-sources__body .rh-list { margin: 0 0 16px; }
+    .rh-sources__body .rh-a { border-bottom-color: var(--fg-20); }
+    .rh-src__link { color: var(--fg-50); text-decoration: none; border-bottom: 1px solid var(--fg-20); }
+    .rh-src__link:hover { color: var(--fg-85); border-bottom-color: var(--fg-50); }
+
+    .rh-tablewrap { overflow-x: auto; margin: 1.4rem 0; -webkit-overflow-scrolling: touch; }
+    .rh-table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 420px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .rh-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--fg-55);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.66rem;
+      padding: 0 14px 8px 0;
+      border-bottom: 1px solid var(--fg-15);
+      white-space: nowrap;
+    }
+    .rh-table td {
+      padding: 10px 14px 10px 0;
+      border-bottom: 1px solid var(--fg-15);
+      color: var(--fg-80);
+      vertical-align: top;
+    }
+    .rh-table tr:last-child td { border-bottom: 0; }
+    .rh-table td:first-child { color: var(--fg); font-weight: 600; white-space: nowrap; }
+
+    .rh-figure {
+      margin: 1.6rem 0;
+    }
+    .rh-figure img {
+      display: block;
+      /* natural size, never upscaled — these are 1914 halftones and the
+         portrait is only 312px wide, so width:100% blew it up to 680 and
+         turned it to mush. max-width still shrinks them on a phone. */
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 3px;
+      border: 1px solid var(--fg-15);
+      /* these are 1914 halftones — a warm, slightly lifted rendering suits
+         them better than pinning them to a pure-black page */
+      filter: sepia(0.12) contrast(1.02);
+    }
+    .rh-figure figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--brown-70);
+      margin-top: 10px;
+    }
+    .rh-section .rh-list {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--fg-80);
+      padding-left: 20px;
+      margin: 0 0 1rem 0;
+    }
+    .rh-section .rh-list li { margin-bottom: 6px; }
+
+    .rh-back {
+      display: inline-block;
+      margin: 48px 0 24px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-55);
+      text-decoration: none;
+    }
+    .rh-back:hover { color: var(--fg); }
+    .rh-back--top {
+      margin: 0 0 24px 0;
+      grid-column: 1 / -1;
+    }
+
+    /* Mobile: timeline collapses to a horizontal chip row above the article */
+    @media (max-width: 900px) {
+      .rh-shell {
+        /* minmax(0, 1fr), not 1fr. A bare 1fr is minmax(AUTO, 1fr), and an
+           auto minimum refuses to shrink below its content — so the table's
+           420px min-width grew this column to 420 inside a 320px phone and
+           an ancestor quietly clipped the right-hand column off. */
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+      .rh-timeline {
+        position: static;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-right: 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--fg-15);
+        white-space: nowrap;
+      }
+      .rh-timeline__list { display: inline-flex; gap: 4px; }
+      .rh-timeline__list::before { display: none; }
+      .rh-timeline__item {
+        display: inline-block;
+        padding: 6px 10px;
+        border: 1px solid var(--fg-15);
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .rh-timeline__item::before { display: none; }
+      .rh-timeline__item.is-active {
+        background: var(--fg-10, rgba(255,255,255,0.08));
+        border-color: var(--fg-35);
+      }
+      .rh-timeline__link { font-size: 0.68rem; }
+      .rh-timeline__date { display: none; }
+      .rh-article__title { font-size: 1.75rem; }
+      .rh-section__date { display: block; margin-left: 0; margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header anim-slide-dn">
+    <a href="/" class="site-header__logo" aria-label="Return to home"><img src="/logo.svg" alt="JF"></a>
+    <button class="site-header__menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </header>
+
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <ul class="site-nav__list">
+      <li class="site-nav__item"><a href="/sonder/" class="site-nav__link">Sonder Series</a></li>
+      <li class="site-nav__item"><a href="/portfolio/" class="site-nav__link">Portfolio</a></li>
+      <li class="site-nav__item" data-has-sub>
+        <a href="/projects/" class="site-nav__link">Projects</a>
+        <div class="site-nav__sub">
+          <a href="/portfolio/" class="site-nav__sub-link">Portfolio</a>
+          <a href="/resume/" class="site-nav__sub-link">Resume</a>
+          <a href="/references/" class="site-nav__sub-link">References</a>
+        </div>
+      </li>
+      <li class="site-nav__item" data-has-sub>
+        <a href="/content/" class="site-nav__link">Content</a>
+        <div class="site-nav__sub">
+          <a href="/writing/" class="site-nav__sub-link">Writing</a>
+          <a href="/poems/" class="site-nav__sub-link">Poems</a>
+          <a href="/photography/" class="site-nav__sub-link">Photography</a>
+          <a href="/pictures/" class="site-nav__sub-link">Memories</a>
+        </div>
+      </li>
+      <li class="site-nav__item"><a href="/network/" class="site-nav__link">Network</a></li>
+      <li class="site-nav__item"><a href="/blueprints/" class="site-nav__link">Blueprints</a></li>
+      <li class="site-nav__item" style="margin-top:24px;"><a href="/" class="site-nav__back">Back to Gallery</a></li>
+    </ul>
+    <button class="site-nav__close" id="nav-close">Close</button>
+  </nav>
+
+  <main class="page">
+    <div class="rh-shell anim-fade-up" style="animation-delay:0.3s">
+
+      <a href="/writing/#rabbit-holes" class="rh-back rh-back--top">← Back to Writing</a>
+
+      <aside class="rh-timeline" aria-label="Essay timeline">
+        <ol class="rh-timeline__list">
+        <li class="rh-timeline__item is-active" data-section="philosophy">
+          <a class="rh-timeline__link" href="#philosophy">
+            <span class="rh-timeline__name">Philosophy</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item" data-section="recommendations">
+          <a class="rh-timeline__link" href="#recommendations">
+            <span class="rh-timeline__name">Recommendations:</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item rh-timeline__item--sub" data-section="in-ages-0-3">
+          <a class="rh-timeline__link" href="#in-ages-0-3">
+            <span class="rh-timeline__name">In ages 0-3</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item rh-timeline__item--sub" data-section="in-ages-3-6">
+          <a class="rh-timeline__link" href="#in-ages-3-6">
+            <span class="rh-timeline__name">In ages 3-6</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item rh-timeline__item--sub" data-section="in-ages-6-12">
+          <a class="rh-timeline__link" href="#in-ages-6-12">
+            <span class="rh-timeline__name">In ages 6-12</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item rh-timeline__item--sub" data-section="in-ages-12-18">
+          <a class="rh-timeline__link" href="#in-ages-12-18">
+            <span class="rh-timeline__name">In ages 12-18</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item rh-timeline__item--sub" data-section="in-ages-18-24">
+          <a class="rh-timeline__link" href="#in-ages-18-24">
+            <span class="rh-timeline__name">In ages 18-24</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item" data-section="considerations">
+          <a class="rh-timeline__link" href="#considerations">
+            <span class="rh-timeline__name">Considerations</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item" data-section="what-if-i-have-absolutely-no-other-choice-than-public-school">
+          <a class="rh-timeline__link" href="#what-if-i-have-absolutely-no-other-choice-than-public-school">
+            <span class="rh-timeline__name">What if I have absolutely no other choice than public school?</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item" data-section="tools-mentioned">
+          <a class="rh-timeline__link" href="#tools-mentioned">
+            <span class="rh-timeline__name">Tools mentioned</span>
+          </a>
+        </li>
+        <li class="rh-timeline__item" data-section="sources">
+          <a class="rh-timeline__link" href="#sources">
+            <span class="rh-timeline__name">Sources</span>
+          </a>
+        </li>
+        </ol>
+      </aside>
+
+      <article class="rh-article">
+        <header class="rh-article__masthead">
+          <span class="rh-article__eyebrow">Rabbit Hole · ~9 min</span>
+          <h1 class="rh-article__title">Dear parents,</h1>
+          <p class="rh-article__subtitle">this is how I would educate my kid.</p>
+          <p class="rh-article__meta">by James Floyd · <a class="rh-article__ss" href="https://jamesfloyd.substack.com/p/dear-parents" target="_blank" rel="noopener">Read on Substack ↗</a></p>
+        </header>
+
+        <div id="rh-readable">
+        <section id="intro-0" class="rh-section">
+          <p>By now as a parent you should know that American public school sucks. At the time that I’m writing this (Dec 2026), almost 33% of public high school seniors are graduating without knowing reading basics and almost 50% of high school seniors cannot do basic math.</p>
+          <p>That data I just told you? That is federally collected and reported on what is called <a class="rh-a" href="https://www.nagb.gov/powered-by-naep/the-2024-nations-report-card/top-5-takeaways-from-12-grade-naep-math-reading-results.html" target="_blank" rel="noopener">‘The Nation’s Report Card’</a>, which is biased already. The American education system is failing according to their own biased grading system.</p>
+          <p>Even many of the private schools, although performing slightly better, are struggling to educate children in alignment with the science of learning and motivation.</p>
+          <p>Honestly though, there’s a million and one things to know as a parent when we’re talking only about education for your kids. For that reason this essay will walk through my list of education recommendations by stage of development and my process of deciding these recommendations.</p>
+        </section>
+        <section id="philosophy" class="rh-section">
+          <h2>Philosophy</h2>
+          <p>When I started looking into the research around learning, motivation, and generally education I developed a one sentence goal to orient my study around. It is my measure for success of a K-12 education.</p>
+          <p><em><strong>Making kids better than their parents.</strong></em></p>
+          <p>I concluded this because whether we look at improving generations from a positive or negative motivation, it is important. On one hand, the world will be better for our children if they are more prepared than us to handle it. On the other hand, if they are not better, civilization crumbles because society cannot solve new problems.</p>
+          <p>I measure better by two units. The first is <em><strong>social mobility</strong></em>, a child ending up at a better place in society than their parents. The second is <em><strong>meaning</strong></em> as measured by un-coerced persistence. In other worlds a child choosing to continue in a difficult endeavor by their own volition.</p>
+          <p>I chose social mobility because it is a proxy for contribution to community and society. If each generation contributes more, and at a higher quality, there will be less pain, and the world will get better.</p>
+          <p>I chose meaning because ~70% of people are unengaged in their jobs (<a class="rh-a" href="https://www.gallup.com/workplace/701486/employee-engagement-declines-2020-peak.aspx" target="_blank" rel="noopener">Gallup</a>) and because, as Bronnie Ware said in her study of death bed regrets, the #1 regret is “I wish I’d had the courage to live a life true to myself.” I believe education should give people the courage to live lives true to themselves.</p>
+          <p>While I may idealize that education would achieve both mobility and meaning, to most people the purpose of education is simply the social mobility part. Parents often care most about making sure their kids get good jobs in the future. They want their kids to have money, so that they don’t suffer and can have kids.</p>
+          <p>Regardless, of whether or not meaning is included, ‘how’ becomes the question now. I will focus first on mobility.</p>
+          <p>Recent data shows the most common path for social mobility of the last generation was as follows: Be born in a wealthy zip code with two wealthy, healthy parents. Go to private school. Go to an Ivy League College. Get a high status job.</p>
+          <p>I wondered, is it the same path farther back in history?</p>
+          <p>The answer, was generally yes. <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/social-classes-and-mobility/" target="_blank" rel="noopener">As history shows</a>, the best paths to social status and wealth have been education and assets. This is also what has made inherited wealth exist. The wealthy have passed their status through the first ‘schools’ (<a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/history-of-education/" target="_blank" rel="noopener">edubbas</a>) in Mesopotamia, the traveling tutors in Greece, and now the extracurriculars and private schools afforded by today’s elites. As well as home/ land ownership and trust funds.</p>
+          <p>On meaning, there is not much clinical study data for childhoods that result in meaning, but the patterns of history show that the fulfilling paths in life come from pain transmuted into curiosity. That is why the word passion comes from the latin word <em>passio</em> meaning ‘<em>to suffe</em>r’.</p>
+          <p>With that grounding in history, I will now begin my recommendations.</p>
+        </section>
+        <section id="recommendations" class="rh-section">
+          <h2>Recommendations:</h2>
+          <p>If I were trying to make my kids better, my first step would be asking, “Where is the highest opportunity zip code where I can be happy?”</p>
+          <p>I would go be around the best society has to offer, where the funding for schools is highest and there are positive peer effects. <a class="rh-a" href="https://www.nber.org/papers/w21156" target="_blank" rel="noopener">There are studies</a> where poorer families were transplanted into high opportunity zip codes and their kids ended up much better off. Being around high social class people will help my kids learn what it takes to be in the upper social classes.</p>
+          <p>If I can move to a quality zip code before my kids are born, or soon after, I would. I would not move when they are older, it is bad for them.</p>
+          <p>For you, look at the <a class="rh-a" href="https://www.opportunityatlas.org/" target="_blank" rel="noopener">Opportunity Atlas</a> if you are unsure where the best zip-codes historically have been.</p>
+          <p>Now onto K-12 education specifically, I will write as if we were sitting together at your dinner table, and I was talking to you.</p>
+          <p>I believe there are two key considerations for you here, the first is prestige, the second is, of course, your child’s learning. The prestige consideration is because we do not live in a pure meritocracy so we must not only consider learning’s effect on your kids future, but also the prestige system.</p>
+          <p>The child’s learning, though, still has value because this intelligence allows them to attain, allocate, and grow assets in the long term. As many people know, <a class="rh-a" href="https://business.oregonstate.edu/blog/family-business/second-look-why-transitions-fail" target="_blank" rel="noopener">most wealth is lost by the second generation</a> of any family that does build up an inheritance to give.</p>
+          <p>Prestige in education can come from a few sources like certain schools, credentials, zip codes, extracurriculars. Simply put, prestige is status and perceived credibility.</p>
+          <p>Learning in education comes from proper application of <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/learning-science/" target="_blank" rel="noopener">learning science</a> and <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/coaching-and-motivation/" target="_blank" rel="noopener">motivation science</a>.</p>
+          <p>I will give you there power of information necessary to make your own allocations between learning and prestige. I will list the no-holds-barred ideal, as well as individual resources, practices, and suggestions. Because education is a bundle, you can pick and choose pieces to build the education you would like for your kid.</p>
+          <p>While your child should be supported to learn at the fastest speed they are able to, I’ll provide estimated ages for stages of development in the same way Montessori and the science suggest.</p>
+        </section>
+        <section id="in-ages-0-3" class="rh-section rh-section--sub">
+          <h3>In ages 0-3</h3>
+          <p>I recommend looking for Nido Montessori programs near you. (<a class="rh-a" href="https://reachformontessori.com/nido-montessori/" target="_blank" rel="noopener">Read up on the Nido Montessori techniques here.</a>) This stage focuses on physical exploration, early communication skills, self-care routines, and doing simple things independently.</p>
+          <p>Generally, this is optimizing for a peaceful environment, and allowing your child to explore freely while communicating what each piece of the environment is and providing tools to understand it better.</p>
+        </section>
+        <section id="in-ages-3-6" class="rh-section rh-section--sub">
+          <h3>In ages 3-6</h3>
+          <p>I recommend a Montessori Pre-K because it is most natural and <a class="rh-a" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12582262/" target="_blank" rel="noopener">yields the best results in studies</a>.</p>
+          <p>This period is focused on hands-on learning with everyday tasks, sensory tools, early reading and writing, and basic math using mostly simple wooden learning tools.</p>
+          <p>Montessori programs and Charlotte Mason’s approach allow children’s autonomy to flourish, and provide them support to accelerate in areas they deem they are ready for.</p>
+          <p>Use phonics to teach early reading. There are apps that you can use here, but phonics is simply learning letter sounds, combining them, then breaking them apart again for spelling.</p>
+          <p>You can work on this with simple wooden blocks of letters as the Montessori program does, or apps depending on your values.</p>
+          <p>To check which letter sounds and phonics patterns your child is missing, use <a class="rh-a" href="https://reallygreatreading.com/dds" target="_blank" rel="noopener">Really Great Reading’s free Diagnostic Decoding Surveys</a>.</p>
+          <p>Once a kid has developed some solid reading you can begin language through reading bigger books.</p>
+          <p>The Charlotte Mason approach to this is simply you reading to them whatever you like then asking them to repeat back to you what was read, this is known as narration.</p>
+          <p>For math, you can play boardgames and add home rules that encourage math once fundamentals are established in the Montessori approach.</p>
+        </section>
+        <section id="in-ages-6-12" class="rh-section rh-section--sub">
+          <h3>In ages 6-12</h3>
+          <p>I recommend finding an alternative school or microschool that teaches life skills using something portfolio based and has proof they are teaching academics quickly and effectively (e.g., <a class="rh-a" href="https://alpha.school/" target="_blank" rel="noopener">Alpha School’s 2 hours a day</a>). The more individual the practice time, the better. Use proof from tests like <a class="rh-a" href="https://www.nwea.org/map-growth/" target="_blank" rel="noopener">NWEA MAP</a>.</p>
+          <p>In this stage of development kids’ focus changes from hands-on play to big ideas, logic, and imagination. They care a lot about fairness, rules, and working with peers. Their focus shifts to thinking for themselves.</p>
+          <p>For academics they can learn fact fluency quickly with adaptive practice tools.</p>
+          <p><a class="rh-a" href="https://mathacademy.com/" target="_blank" rel="noopener">Math Academy</a> or <a class="rh-a" href="https://goblinsapp.com/" target="_blank" rel="noopener">Goblins</a> for 3rd grade math and onward</p>
+          <p>Be sure in this stage to explain the why behind everything.</p>
+          <p>Read great works with them and to them, have them dictate back to you what happened or what they understand from it. Debate it.</p>
+          <p>For science and curiosity, try <a class="rh-a" href="https://withmarble.com/" target="_blank" rel="noopener">Marble</a>, a free learning game for ages 6 to 12 that picks each next quest based on how your child played.</p>
+        </section>
+        <section id="in-ages-12-18" class="rh-section rh-section--sub">
+          <h3>In ages 12-18</h3>
+          <p>I recommend a prestigious but alternative private school. Prestige in K-12 matters most in high school for the college admissions game.</p>
+          <p>Your kid will begin wanting more and more meaningful work and be even more tuned in socially because of puberty. Here your kid will care much more about social status and belonging.</p>
+          <p>Challenge your children to track how they are spending their time, and to write an essay about pain they know intimately. They are what they do and the pain is what they should work on solving.</p>
+          <p>Ensure you are using adaptive practice apps and motivation science to increase a child’s academics. Encourage them to do a dual enrollment program at the local community college.</p>
+          <p>Practice portfolio based life skills and interest based projects. <a class="rh-a" href="https://alpha.school/blog/alphatest-how-alpha-grades-life-skills/" target="_blank" rel="noopener">See the way Alpha School does this</a></p>
+          <p>In general ask them questions, and give them challenges that have them walk down the following path:</p>
+          <ol class="rh-list"><li>Help them to follow their passions and interests by having them identify pain in their own life. (passion comes from the word for pain)</li><li>Have them identify what is currently known around and about the problem/pain</li><li>Have them map the gaps between what is known to be best practice and what is done</li><li>Ask them what skills do they need to build to fill this gap?</li><li>Guide them on their way to work that fills the gap</li></ol>
+          <p>Do not give your children advice to improve, give them challenges and do it in a respectful way. <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/coaching-and-motivation/" target="_blank" rel="noopener">Motivation science</a> matters most here.</p>
+        </section>
+        <section id="in-ages-18-24" class="rh-section rh-section--sub">
+          <h3>In ages 18-24</h3>
+          <p>In early adulthood, your child wants to join society and contribute to it even more meaningfully in a designated, higher status role in society and become independent.</p>
+          <p>If your child has a business or venture to take, they should do it now.</p>
+          <p>By this point in academics, they can and should have reached the autonomy, competence and relationships to identify any gaps in their own learning and fill them with deliberate practice using the apps and such suggested above.</p>
+          <p>Also by this point, they can be on their way to building expertise and changing the world in the meaningful way they’ve found.</p>
+          <p>If they do not know what they want to do, they should take a gap year and try to answer the questions listed in the 12-18 section.</p>
+          <p>Then, for the prestige, they should go to college. At college they should take a major that has high social mobility, and a minor in their passion unless they align. E.g., Economics with a minor in education.</p>
+          <p>NOTE: Keep in mind that the return on investment of learning every year is inversely correlated with prestige in the education system. In other words, investing in a great Pre-K will hugely accelerate the child’s learning, but gain your child almost no prestige, whereas investing in a child’s high school may continue their learning some, but gain the child HUGE prestige.</p>
+        </section>
+        <section id="considerations" class="rh-section">
+          <h2>Considerations</h2>
+          <p>If the goal truly is to help our kids end up better than their parents, we must consider the following questions.</p>
+          <ul class="rh-list"><li>Will what we older people learned in school still serve the younger generation in the changing times?</li></ul>
+          <p>The honest answer is no one knows for sure, and it is up to each parent to make decisions about how to guide their kids. My answer here is similar to the general consensus. Teach your kids to teach themselves. That way, at best they learn what is currently being taught effectively, and at worst, what they learned doesn’t matter, but they can teach themselves again.</p>
+          <p>This is why I recommend Montessori, teaching the problem, challenges, and asking your kids questions over prescriptive schooling of the present day.</p>
+          <ul class="rh-list"><li>Do we have to choose between the prestige and learning?</li></ul>
+          <p>If you can afford some alternative private schools like <a class="rh-a" href="http://alpha.school" target="_blank" rel="noopener">alpha.school</a> you may not have to, but generally the prestigious private schools don’t crush academics that much better than public schools.</p>
+          <ul class="rh-list"><li>Are you sure about sending kids to college?</li></ul>
+          <p>I hesitate to say that there will be no wage premium afforded to those that go to college despite the lack of skill acquisition that is proven to happen there. It would make sense to me that those who have degrees would perpetuate a system that maintains their degrees’ social value.</p>
+          <p>To succeed outside of the typical prestige ladder, a child will need to garner credibility from fellowship programs, and demonstration of mastery.</p>
+        </section>
+        <section id="what-if-i-have-absolutely-no-other-choice-than-public-school" class="rh-section">
+          <h2>What if I have absolutely no other choice than public school?</h2>
+          <p><strong>(You always have a choice, but writing this to cover my bases)</strong></p>
+          <p>What if I cannot put my kid into the ideal programs? What if I can’t afford private school, pre-K? What if I don’t have the time to spend with my kids as they are growing up, if there is no stay-at-home parent in our home?</p>
+          <p>My answer here is simple. The answer to this is time or money.</p>
+          <p>Either you sacrifice some money for the time to school your kids as Mria Montessori, John Holt and Charlotte Mason would, or you sacrifice some time to earn the money to send your kid to a school that you believe will raise your child well.</p>
+          <p>If still you cannot buy a bundle product like a school, many parents consider after-school sports, and other extracurriculars as a way to teach a child life skills. Some parents learn pedagogy themselves on the internet. Some parents pay for tutors to supplement the school system because the school is not doing its job. Still more parents pick and choose the apps mentioned in my suggestions above, like Goblins or Math Academy to supplement the school’s instruction of math or other apps and curriculums etc to support other knowledge spaces (subjects). Other parents get their kids addicted to reading at the public library and at bedtime.</p>
+          <p>Most important of all these things though is, rather than giving your child advice, give them challenges.</p>
+          <p>If they want a lego set, give them a challenge to make some money. If they want more friends, give them a listening challenge of asking 75% questions for a week. Then have them record their reflections either by narration, speaking them to you and you asking questions, or by writing them down once older.</p>
+          <p>To summarize, education is the process of guiding kids to be better than their parents. The current system does not do that well, and will continue to compound its failures. Instead, use processes and products that allow the child to accelerate to their own top speed. Support them in this. Use supplemental apps, and approaches to ensure they are learning well. Give challenges not advice.</p>
+          <p>As always, I am open to questions.</p>
+        </section>
+        <section id="tools-mentioned" class="rh-section">
+          <h2>Tools mentioned</h2>
+          <ul class="rh-list"><li><a class="rh-a" href="https://reachformontessori.com/nido-montessori/" target="_blank" rel="noopener">Nido Montessori techniques</a>, ages 0-3</li><li><a class="rh-a" href="https://reallygreatreading.com/dds" target="_blank" rel="noopener">Really Great Reading Diagnostic Decoding Surveys</a>, ages 3-6 and up</li><li><a class="rh-a" href="https://withmarble.com/" target="_blank" rel="noopener">Marble</a>, ages 6-12</li><li><a class="rh-a" href="https://mathacademy.com/" target="_blank" rel="noopener">Math Academy</a>, 4th grade math and up</li><li><a class="rh-a" href="https://goblinsapp.com/" target="_blank" rel="noopener">Goblins</a>, math practice</li><li><a class="rh-a" href="https://physicsgraph.com/" target="_blank" rel="noopener">Physics Graph</a>, physics</li><li><a class="rh-a" href="https://www.opportunityatlas.org/" target="_blank" rel="noopener">Opportunity Atlas</a>, for finding high-opportunity zip codes</li></ul>
+        </section>
+        <section id="sources" class="rh-section">
+          <details class="rh-sources">
+            <summary><span class="rh-sources__k">Sources</span><span class="rh-sources__n">9 references &mdash; tap to open</span></summary>
+            <div class="rh-sources__body">
+            <ul class="rh-list"><li>National Assessment Governing Board, <a class="rh-a" href="https://www.nagb.gov/powered-by-naep/the-2024-nations-report-card/top-5-takeaways-from-12-grade-naep-math-reading-results.html" target="_blank" rel="noopener">5 Takeaways from 12th Grade NAEP Math and Reading Results</a> (2025)</li><li>Gallup, <a class="rh-a" href="https://www.gallup.com/workplace/701486/employee-engagement-declines-2020-peak.aspx" target="_blank" rel="noopener">U.S. Employee Engagement Declines From 2020 Peak</a> (2026)</li><li>Bratsberg and Rogeberg, <a class="rh-a" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6042097/" target="_blank" rel="noopener">Flynn effect and its reversal are both environmentally caused</a>, PNAS (2018)</li><li>Chetty, Friedman, Hendren, Jones and Porter, <a class="rh-a" href="https://opportunityinsights.org/paper/the-opportunity-atlas/" target="_blank" rel="noopener">The Opportunity Atlas: Mapping the Childhood Roots of Social Mobility</a></li><li>Chetty, Hendren and Katz, <a class="rh-a" href="https://www.nber.org/papers/w21156" target="_blank" rel="noopener">The Effects of Exposure to Better Neighborhoods on Children: New Evidence from the Moving to Opportunity Experiment</a> (2015)</li><li>Oregon State University, <a class="rh-a" href="https://business.oregonstate.edu/blog/family-business/second-look-why-transitions-fail" target="_blank" rel="noopener">Second look: Why transitions fail</a>, on Williams and Preisser’s <em>Preparing Heirs</em> (2003)</li><li>Lillard et al., <a class="rh-a" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12582262/" target="_blank" rel="noopener">A national randomized controlled trial of the impact of public Montessori preschool at the end of kindergarten</a>, PNAS (2025)</li><li>James Floyd, <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/learning-science/" target="_blank" rel="noopener">How Humans Learn Best</a></li><li>James Floyd, <a class="rh-a" href="https://jamesfloyds.world/writing/rabbit-holes/coaching-and-motivation/" target="_blank" rel="noopener">How to win trust and inspire young people</a></li></ul>
+            </div>
+          </details>
+        </section>
+        </div>
+
+        <a href="/writing/#rabbit-holes" class="rh-back">← Back to Writing</a>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    // ── Nav (menu open/close), copy of the pattern used across the site
+    (function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('site-nav');
+      var close = document.getElementById('nav-close');
+      if (btn && nav) {
+        btn.addEventListener('click', function() {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      if (close && nav) {
+        close.addEventListener('click', function() {
+          nav.classList.remove('is-open');
+          btn && btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+
+    // ── Timeline highlight: mark the section whose heading has most recently
+    //    crossed a "read line" 30% down from the top of the viewport. Simple
+    //    scroll listener beats IntersectionObserver here because a long
+    //    section keeps intersecting even after the reader has moved past.
+    (function() {
+      var sections = Array.from(document.querySelectorAll('.rh-section'));
+      var itemMap = new Map();
+      document.querySelectorAll('.rh-timeline__item').forEach(function(it) {
+        itemMap.set(it.dataset.section, it);
+      });
+      if (!sections.length || !itemMap.size) return;
+
+      var lastActive = null;
+      function update() {
+        var readLine = window.innerHeight * 0.3;
+        var active = sections[0];
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= readLine) active = sections[i];
+          else break;
+        }
+        if (active === lastActive) return;
+        lastActive = active;
+        itemMap.forEach(function(it) { it.classList.remove('is-active'); });
+        var el = itemMap.get(active.id);
+        if (el) {
+          el.classList.add('is-active');
+          // On mobile the timeline is a horizontal chip strip at the top of the
+          // page. Keep the active chip centered by scrolling ONLY the strip
+          // horizontally — never el.scrollIntoView(), which also scrolls the
+          // window vertically and yanks the reader back up to the top.
+          if (window.innerWidth <= 900) {
+            var strip = el.closest('.rh-timeline');
+            if (strip && strip.scrollWidth > strip.clientWidth) {
+              strip.scrollTo({
+                left: el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2,
+                behavior: 'smooth'
+              });
+            }
+          }
+        }
+      }
+      var ticking = false;
+      window.addEventListener('scroll', function() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function() { update(); ticking = false; });
+      }, { passive: true });
+      update();
+    })();
+
+    // ── A footnote number opens the Sources box before jumping to its source
+    (function() {
+      function reveal(hash) {
+        if (!/^#src-d+$/.test(hash)) return;
+        var li = document.getElementById(hash.slice(1));
+        var box = li && li.closest('details');
+        if (!box) return;
+        box.open = true;
+        li.scrollIntoView({ block: 'center' });
+      }
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest && e.target.closest('.rh-fn a');
+        if (a) reveal(a.getAttribute('href'));
+      });
+      reveal(location.hash);
+    })();
+  </script>
+  <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
+       Guarded on the hostname so local previews and builds stay out of the stats.
+       This template regenerates its pages, so the tag has to live here too. -->
+  <script>
+    if (location.hostname === 'jamesfloyds.world') {
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.src = 'https://gc.zgo.at/count.js';
+      gc.setAttribute('data-goatcounter', 'https://jamesfloyd.goatcounter.com/count');
+      document.head.appendChild(gc);
+    }
+  </script>
+</body>
+</html>
