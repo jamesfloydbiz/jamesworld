@@ -157,6 +157,10 @@
     .xp__role::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
     .xp__role::after { content: ""; position: absolute; left: 4px; top: 1.35rem; bottom: -0.25rem; width: 1px; background: var(--fg-30); }
     .xp__role:last-child::after { display: none; }
+    .xp__high { display: flex; flex-direction: column; gap: 0.6rem; }
+    .xp__high > div { padding: 0.7rem 1rem; }
+    .xp__high h3 { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-60); margin-bottom: 0.2rem; }
+    .xp__high p + p { margin-top: 0.25rem; }
     .xp__about p { margin-bottom: 0.35rem; }
 
     /* Cmd+P prints a one-page version, not this page. The script at the
@@ -264,6 +268,7 @@
 
       <nav class="resume-jump" aria-label="Resume sections">
         <a href="#summary-heading">Summary</a>
+        <a href="#highlights-heading">Highlights</a>
         <a href="#experience-heading">Experience</a>
         <a href="#projects-heading">Projects</a>
         <a href="#volunteering-heading">Volunteering</a>
@@ -285,6 +290,20 @@
           <p>But then I found the problem I care about most.</p>
           <p>Making kids better than their parents.</p>
           <p>So now I’m learning learning, and looking for work on the frontier of education</p>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section aria-labelledby="highlights-heading" style="margin-bottom:2rem;">
+        <h2 class="section-heading" id="highlights-heading">HIGHLIGHTS</h2>
+
+        <div class="xp__high">
+          <div class="border-section"><h3>Venture</h3><p>Chief of Staff at the world’s largest and most active angel group: a 23-person team facilitating <strong>$100M+/year</strong> into startups.</p></div>
+          <div class="border-section"><h3>Operations</h3><p><strong>Chief of Staff</strong> at Keiretsu Forum and BetterWealth. Ran operations for events of up to <strong>1,200 guests</strong> with a <strong>team of 60</strong>.</p></div>
+          <div class="border-section"><h3>Events</h3><p>Helped raise <strong>$200M+</strong> at fundraising galas and investor events. Ran private jet hangar parties with <strong>$1T+ AUM</strong> in the room.</p></div>
+          <div class="border-section"><h3>Growth</h3><p>BetterWealth site: bottom 30% globally to <strong>top 1%</strong> technically, <strong>tripled</strong> customer visits, Google rank <strong>57 to 21</strong> in 2 months.</p><p>Automated content production with AI agents: <strong>100k+</strong> views and <strong>30 hrs/week</strong> saved.</p></div>
+          <div class="border-section"><h3>Sales</h3><p>Led the nation in sales, broke sales records, and earned <strong>MVP</strong> at Royal Management.</p></div>
         </div>
       </section>
 
@@ -491,6 +510,20 @@
             <li><a href="/alpha/" class="text-link">Public Pitch to Alpha School</a>: a children’s book, a CCAT trainer, and a life-skills workshop. Built before anyone asked.</li>
             <li><a href="/foundersschool/" class="text-link">Public Pitch to Founders School</a>: a student life handbook, a sample week, and a working sign-out app.</li>
             <li>Pathfinder Partner Pilot: ESA families pay partners with the Pathfinder card at the front desk. Partners start with a 13-minute course.</li>
+            <li><a href="/writing/#rabbit-holes" class="text-link">Rabbit Holes</a>:
+              <ul>
+                <li><a href="/writing/rabbit-holes/dear-parents/" class="text-link">Dear parents</a></li>
+                <li><a href="/writing/rabbit-holes/designing-academic-learning/" class="text-link">How to Design Academic Learning for Kids (Based on Science)</a></li>
+                <li><a href="/writing/rabbit-holes/the-future-of-assessments/" class="text-link">The Future of Assessments</a></li>
+                <li><a href="/writing/rabbit-holes/state-of-american-schooling/" class="text-link">The State of American Schooling</a></li>
+                <li><a href="/writing/rabbit-holes/montessori-findings/" class="text-link">The Findings of Maria Montessori</a></li>
+                <li><a href="/writing/rabbit-holes/maria-montessori/" class="text-link">The Story of Maria Montessori</a></li>
+                <li><a href="/writing/rabbit-holes/coaching-and-motivation/" class="text-link">How to win trust and inspire young people</a></li>
+                <li><a href="/writing/rabbit-holes/learning-science/" class="text-link">How Humans Learn Best</a></li>
+                <li><a href="/writing/rabbit-holes/history-of-education/" class="text-link">A History of Education</a></li>
+                <li><a href="/writing/rabbit-holes/social-classes-and-mobility/" class="text-link">Social Classes and Mobility</a></li>
+              </ul>
+            </li>
           </ul>
         </article>
 

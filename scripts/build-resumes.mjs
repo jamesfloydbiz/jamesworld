@@ -9,7 +9,7 @@
  *
  * Run by hand after editing, then commit the output: it needs Chrome, so the
  * deploy does not run it. Exits 1 if any version is not exactly one page.
- * highlights.html is shared, so every version carries the same best results.
+ * highlights.html is shared; each version lists which rows it shows, and in what order.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -33,11 +33,13 @@ for (const v of ['events', 'education', 'business']) {
   const V = v[0].toUpperCase() + v.slice(1);
   const src = read(`${v}.html`);
   const meta = (k) => new RegExp(`<!-- ${k}: (.*?) -->`).exec(src)[1];
-  // Same highlights everywhere; each version names the one that goes first.
-  const items = highlights.match(/ *<li>.*<\/li>\n/g);
-  const lead = items.find((l) => l.includes(meta('lead')));
-  if (!lead) throw new Error(`${v}: lead highlight not found`);
-  const ordered = highlights.replace(items.join(''), () => [lead, ...items.filter((l) => l !== lead)].join(''));
+  // Highlights are shared rows; each version picks its own, in its own order.
+  const rows = meta('highlights').split(', ').map((k) => {
+    const row = highlights.split('\n').find((l) => l.startsWith(`<div class="hl"><b>${k}</b>`));
+    if (!row) throw new Error(`${v}: no highlight row "${k}"`);
+    return '  ' + row;
+  });
+  const ordered = `<section>\n  <h2>Highlights</h2>\n${rows.join('\n')}\n</section>`;
   const body = src.replace(/<!--.*?-->\n/g, '').replace('{{highlights}}', () => ordered).trim();
   const page = (extra = '') => `<!DOCTYPE html>
 <html lang="en">
