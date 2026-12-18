@@ -53,10 +53,30 @@
     .bk-covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; }
     .bk-cover { position: relative; aspect-ratio: 2 / 3; display: flex; flex-direction: column; padding: 0.9rem 0.85rem 0.85rem 1.35rem; border: 1px solid var(--fg-30); border-radius: 2px 6px 6px 2px; background: linear-gradient(90deg, var(--fg-12) 0 6px, var(--card-bg) 6px); transition: border-color .25s, transform .25s; }
     .bk-cover::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: var(--fg-15); }
-    .bk-cover:hover { border-color: var(--green-70); transform: translateY(-3px); }
+    .bk-feat:hover .bk-cover { border-color: var(--green-70); transform: translateY(-3px); }
     .bk-cover__n { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--green); }
     .bk-cover__t { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; margin-top: auto; color: var(--fg-90); overflow-wrap: anywhere; }
     .bk-cover__a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-50); margin-top: 0.6rem; min-height: 1em; }
+
+    .bk-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 2.75rem 3rem; }
+    .bk-feat { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+    .bk-feat .bk-cover { padding: 0.6rem 0.55rem 0.6rem 1.05rem; }
+    .bk-feat .bk-cover__n { font-size: 1.25rem; }
+    .bk-feat .bk-cover__t { font-size: 0.78rem; }
+    .bk-feat .bk-cover__a { font-size: 0.5rem; margin-top: 0.4rem; }
+    .bk-feat__body { display: flex; flex-direction: column; min-width: 0; }
+    .bk-feat__t { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; margin: 0; color: var(--fg-90); }
+    .bk-feat__n { display: none; }
+    .bk-feat__sub { font-family: var(--font-garamond); font-style: italic; font-size: 1.02rem; line-height: 1.3; color: var(--fg-60); margin-top: 0.3rem; }
+    .bk-feat__a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-50); margin-top: 0.55rem; min-height: 1em; }
+    .bk-feat__q { margin: 0.95rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--green-70); font-family: var(--font-garamond); font-size: 1.08rem; line-height: 1.45; color: var(--fg-80); }
+    .bk-feat__src { align-self: flex-start; margin-top: 0.7rem; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-45); text-decoration: none; border-bottom: 1px solid var(--fg-20); padding-bottom: 1px; }
+    .bk-feat__src:hover, .bk-feat__src:focus-visible { color: var(--green); border-color: var(--green-70); }
+    @media (max-width: 520px) {
+      .bk-feat { grid-template-columns: 1fr; }
+      .bk-feat .bk-cover { display: none; }
+      .bk-feat__n { display: inline; font-style: italic; color: var(--green); margin-right: 0.5rem; }
+    }
 
     .bk-list { list-style: none; margin: 0; padding: 0; columns: 2 22rem; column-gap: 3rem; }
     .bk-list li { break-inside: avoid; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--fg-12); }
@@ -73,7 +93,7 @@
     .bk-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
     .bk-spine:hover { border-color: var(--fg-70); }
     .bk-spine:hover span { color: var(--fg-90); }
-    @media (prefers-reduced-motion: reduce) { .bk-cover { transition: none; } .bk-cover:hover { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .bk-cover { transition: none; } .bk-feat:hover .bk-cover { transform: none; } }
   </style>
 </head>
 <body>
@@ -122,86 +142,225 @@
 
       <section class="bk-tier bk-tier--s">
         <h2 class="bk-h"><b>S</b><span>16 books</span></h2>
-        <ol class="bk-covers">
-          <li class="bk-cover">
-            <span class="bk-cover__n">1</span>
-            <span class="bk-cover__t">The Lessons of History</span>
-            <span class="bk-cover__a">Will &amp; Ariel Durant</span>
+        <ol class="bk-feats">
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">1</span>
+              <span class="bk-cover__t">The Lessons of History</span>
+              <span class="bk-cover__a">Will &amp; Ariel Durant</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">1</span>The Lessons of History</h3>
+              <span class="bk-feat__a">Will &amp; Ariel Durant</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959">&ldquo;With their accessible compendium of philosophy and social progress, the Durants take us on a journey through history, exploring the possibilities and limitations of humanity over time.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">2</span>
-            <span class="bk-cover__t">Four Thousand Weeks</span>
-            <span class="bk-cover__a">Oliver Burkeman</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">2</span>
+              <span class="bk-cover__t">Four Thousand Weeks</span>
+              <span class="bk-cover__a">Oliver Burkeman</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">2</span>Four Thousand Weeks</h3>
+              <span class="bk-feat__sub">Time Management for Mortals</span>
+              <span class="bk-feat__a">Oliver Burkeman</span>
+              <blockquote class="bk-feat__q" cite="https://us.macmillan.com/books/9780374159122/fourthousandweeks/">&ldquo;Assuming you live to be eighty, you have just over four thousand weeks.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://us.macmillan.com/books/9780374159122/fourthousandweeks/" target="_blank" rel="noopener">Macmillan &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">3</span>
-            <span class="bk-cover__t">Winners Take All</span>
-            <span class="bk-cover__a">Anand Giridharadas</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">3</span>
+              <span class="bk-cover__t">Winners Take All</span>
+              <span class="bk-cover__a">Anand Giridharadas</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">3</span>Winners Take All</h3>
+              <span class="bk-feat__sub">The Elite Charade of Changing the World</span>
+              <span class="bk-feat__a">Anand Giridharadas</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/539747/winners-take-all-by-anand-giridharadas/">&ldquo;The groundbreaking investigation of how the global elite’s efforts to “change the world” preserve the status quo and obscure their role in causing the problems they later seek to solve.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/539747/winners-take-all-by-anand-giridharadas/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">4</span>
-            <span class="bk-cover__t">Iron John</span>
-            <span class="bk-cover__a">Robert Bly</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">4</span>
+              <span class="bk-cover__t">Iron John</span>
+              <span class="bk-cover__a">Robert Bly</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">4</span>Iron John</h3>
+              <span class="bk-feat__sub">A Book about Men</span>
+              <span class="bk-feat__a">Robert Bly</span>
+              <blockquote class="bk-feat__q" cite="https://www.hachettebookgroup.com/titles/robert-bly/iron-john/9780306824272/">&ldquo;This bestseller is a new vision of what a man is or could be, drawing on psychology, anthropology, mythology, folklore and legend.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.hachettebookgroup.com/titles/robert-bly/iron-john/9780306824272/" target="_blank" rel="noopener">Hachette Book Group &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">5</span>
-            <span class="bk-cover__t">10 to 25</span>
-            <span class="bk-cover__a">David Yeager</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">5</span>
+              <span class="bk-cover__t">10 to 25</span>
+              <span class="bk-cover__a">David Yeager</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">5</span>10 to 25</h3>
+              <span class="bk-feat__sub">The Science of Motivating Young People: A Groundbreaking Approach to Leading the Next Generation—And Making Your Own Life Easier</span>
+              <span class="bk-feat__a">David Yeager</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/10-to-25/David-Yeager/9781668023884">&ldquo;In this book based on cutting edge research, psychologist David Yeager explains how to stop fearing young people’s brains and hormones and start harnessing them.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/10-to-25/David-Yeager/9781668023884" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">6</span>
-            <span class="bk-cover__t">Let My People Go Surfing</span>
-            <span class="bk-cover__a">Yvon Chouinard</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">6</span>
+              <span class="bk-cover__t">Let My People Go Surfing</span>
+              <span class="bk-cover__a">Yvon Chouinard</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">6</span>Let My People Go Surfing</h3>
+              <span class="bk-feat__sub">The Education of a Reluctant Businessman–Including 10 More Years of Business Unusual</span>
+              <span class="bk-feat__a">Yvon Chouinard</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/536777/let-my-people-go-surfing-by-yvon-chouinard-foreword-by-naomi-klein/">&ldquo;In this 10th anniversary edition, Yvon Chouinard—legendary climber, businessman, environmentalist, and founder of Patagonia, Inc.—shares the persistence and courage that have gone into being head of one of the most respected and environmentally responsible companies on earth.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/536777/let-my-people-go-surfing-by-yvon-chouinard-foreword-by-naomi-klein/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">7</span>
-            <span class="bk-cover__t">Man&#x27;s Search for Meaning</span>
-            <span class="bk-cover__a">Viktor Frankl</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">7</span>
+              <span class="bk-cover__t">Man&#x27;s Search for Meaning</span>
+              <span class="bk-cover__a">Viktor Frankl</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">7</span>Man&#x27;s Search for Meaning</h3>
+              <span class="bk-feat__a">Viktor Frankl</span>
+              <blockquote class="bk-feat__q" cite="https://www.beacon.org/Mans-Search-for-Meaning-P602.aspx">&ldquo;A book for finding purpose and strength in times of great despair, the international best-seller is still just as relevant today as when it was first published.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.beacon.org/Mans-Search-for-Meaning-P602.aspx" target="_blank" rel="noopener">Beacon Press &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">8</span>
-            <span class="bk-cover__t">Paper Belt on Fire</span>
-            <span class="bk-cover__a">Michael Gibson</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">8</span>
+              <span class="bk-cover__t">Paper Belt on Fire</span>
+              <span class="bk-cover__a">Michael Gibson</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">8</span>Paper Belt on Fire</h3>
+              <span class="bk-feat__sub">How Renegade Investors Sparked a Revolt Against the University</span>
+              <span class="bk-feat__a">Michael Gibson</span>
+              <blockquote class="bk-feat__q" cite="https://www.encounterbooks.com/books/paper-belt-fire/">&ldquo;This story is the behind-the-scenes romp of one team that threw educational authorities into a panic.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.encounterbooks.com/books/paper-belt-fire/" target="_blank" rel="noopener">Encounter Books &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">9</span>
-            <span class="bk-cover__t">The Beautiful Tree</span>
-            <span class="bk-cover__a">James Tooley</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">9</span>
+              <span class="bk-cover__t">The Beautiful Tree</span>
+              <span class="bk-cover__a">James Tooley</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">9</span>The Beautiful Tree</h3>
+              <span class="bk-feat__sub">A Personal Journey Into How the World’s Poorest People Are Educating Themselves</span>
+              <span class="bk-feat__a">James Tooley</span>
+              <blockquote class="bk-feat__q" cite="https://www.cato.org/books/beautiful-tree">&ldquo;Everyone from Bono to UNESCO is looking for a silver bullet to bring schooling within reach of the poorest children on Earth. James Tooley may have found one.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.cato.org/books/beautiful-tree" target="_blank" rel="noopener">Cato Institute &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">10</span>
-            <span class="bk-cover__t">Rogue Warrior</span>
-            <span class="bk-cover__a">Richard Marcinko</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">10</span>
+              <span class="bk-cover__t">Rogue Warrior</span>
+              <span class="bk-cover__a">Richard Marcinko</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">10</span>Rogue Warrior</h3>
+              <span class="bk-feat__a">Richard Marcinko</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/Rogue-Warrior/Richard-Marcinko/Rogue-Warrior/9781439187838">&ldquo;Now this thirty-year veteran recounts the secret missions and Special Warfare madness of his worldwide military career—and the riveting truth about the top-secret Navy SEALs.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/Rogue-Warrior/Richard-Marcinko/Rogue-Warrior/9781439187838" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">11</span>
-            <span class="bk-cover__t">Thirst</span>
-            <span class="bk-cover__a">Scott Harrison</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">11</span>
+              <span class="bk-cover__t">Thirst</span>
+              <span class="bk-cover__a">Scott Harrison</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">11</span>Thirst</h3>
+              <span class="bk-feat__sub">A Story of Redemption, Compassion, and a Mission to Bring Clean Water to the World</span>
+              <span class="bk-feat__a">Scott Harrison</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/562193/thirst-by-scott-harrison-contribution-by-lisa-sweetingham/">&ldquo;In 2006, with no money and less than no experience, Harrison founded charity: water.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/562193/thirst-by-scott-harrison-contribution-by-lisa-sweetingham/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">12</span>
-            <span class="bk-cover__t">Unreasonable Hospitality</span>
-            <span class="bk-cover__a">Will Guidara</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">12</span>
+              <span class="bk-cover__t">Unreasonable Hospitality</span>
+              <span class="bk-cover__a">Will Guidara</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">12</span>Unreasonable Hospitality</h3>
+              <span class="bk-feat__sub">The Remarkable Power of Giving People More Than They Expect</span>
+              <span class="bk-feat__a">Will Guidara</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/674289/unreasonable-hospitality-by-will-guidara/">&ldquo;By offering hospitality so memorable, so over the top, it can only be described as unreasonable.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/674289/unreasonable-hospitality-by-will-guidara/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">13</span>
-            <span class="bk-cover__t">The Constitution</span>
-            <span class="bk-cover__a"></span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">13</span>
+              <span class="bk-cover__t">The Constitution</span>
+              <span class="bk-cover__a"></span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">13</span>The Constitution</h3>
+              <span class="bk-feat__a"></span>
+              <blockquote class="bk-feat__q" cite="https://www.archives.gov/founding-docs/constitution">&ldquo;The Constitution acted like a colossal merger, uniting a group of states with different interests, laws, and cultures.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.archives.gov/founding-docs/constitution" target="_blank" rel="noopener">National Archives &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">14</span>
-            <span class="bk-cover__t">$100M Offers</span>
-            <span class="bk-cover__a">Alex Hormozi</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">14</span>
+              <span class="bk-cover__t">$100M Offers</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">14</span>$100M Offers</h3>
+              <span class="bk-feat__sub">How To Make Offers So Good People Feel Stupid Saying No</span>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://shop.acquisition.com/products/100m-offers-hardcover">&ldquo;This book shows you how to make offers so good people feel stupid saying no.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://shop.acquisition.com/products/100m-offers-hardcover" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">15</span>
-            <span class="bk-cover__t">$100M Money Models</span>
-            <span class="bk-cover__a">Alex Hormozi</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">15</span>
+              <span class="bk-cover__t">$100M Money Models</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">15</span>$100M Money Models</h3>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://www.acquisition.com/books">&ldquo;How to make more money from every customer with attraction, upsell, downsell and continuity offers.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.acquisition.com/books" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
           </li>
-          <li class="bk-cover">
-            <span class="bk-cover__n">16</span>
-            <span class="bk-cover__t">$100M Leads</span>
-            <span class="bk-cover__a">Alex Hormozi</span>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">16</span>
+              <span class="bk-cover__t">$100M Leads</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">16</span>$100M Leads</h3>
+              <span class="bk-feat__sub">How To Get Strangers To Want To Buy Your Stuff</span>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://shop.acquisition.com/products/single-hardback">&ldquo;I wrote this book to solve your LEADS problem.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://shop.acquisition.com/products/single-hardback" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
           </li>
         </ol>
       </section>
