@@ -41,19 +41,39 @@
   }
   </script>
   <style>
-    .bk-tier { margin-bottom: 2.5rem; }
-    .bk-h { font-family: var(--font-mono); font-size: 1.5rem; letter-spacing: 0.15em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--fg-20); }
-    .bk-h span { font-size: 0.75rem; color: var(--fg-45); letter-spacing: 0.1em; margin-left: 0.5rem; }
-    .bk-tier--shelf .bk-h { font-size: 1rem; }
-    .bk-list { margin: 0; padding-left: 0; columns: 2 18rem; column-gap: 3rem; }
-    ul.bk-list { list-style: none; padding-left: 0; }
-    .bk-list li { break-inside: avoid; padding: 0.3rem 0; line-height: 1.4; color: var(--fg-85); }
-    .bk-list { list-style: none; }
-    .bk-list li { position: relative; }
-    ol.bk-list li { padding-left: 2.75rem; }
-    .bk-n { position: absolute; left: 0; width: 2rem; text-align: right; font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-45); top: 0.4rem; }
-    .bk-tier--s .bk-n { color: var(--green); }
-    .bk-a { display: block; font-size: 0.8rem; color: var(--fg-50); }
+    .bk { max-width: 1040px; }
+    .bk-count { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--fg-50); margin: -0.25rem 0 3.5rem; }
+    .bk-tier { margin-bottom: 4rem; }
+    .bk-h { display: flex; align-items: baseline; gap: 0.9rem; margin: 0 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--fg-20); }
+    .bk-h b { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 0.9; }
+    .bk-h span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--fg-45); text-transform: uppercase; }
+    .bk-tier--s .bk-h b { color: var(--green); }
+    .bk-tier--shelf .bk-h b { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 700; }
+
+    .bk-covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; }
+    .bk-cover { position: relative; aspect-ratio: 2 / 3; display: flex; flex-direction: column; padding: 0.9rem 0.85rem 0.85rem 1.35rem; border: 1px solid var(--fg-30); border-radius: 2px 6px 6px 2px; background: linear-gradient(90deg, var(--fg-12) 0 6px, var(--card-bg) 6px); transition: border-color .25s, transform .25s; }
+    .bk-cover::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: var(--fg-15); }
+    .bk-cover:hover { border-color: var(--green-70); transform: translateY(-3px); }
+    .bk-cover__n { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--green); }
+    .bk-cover__t { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; margin-top: auto; color: var(--fg-90); overflow-wrap: anywhere; }
+    .bk-cover__a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-50); margin-top: 0.6rem; min-height: 1em; }
+
+    .bk-list { list-style: none; margin: 0; padding: 0; columns: 2 22rem; column-gap: 3rem; }
+    .bk-list li { break-inside: avoid; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--fg-12); }
+    .bk-n { grid-row: span 2; font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-45); text-align: right; padding-top: 0.2rem; }
+    .bk-t { font-family: var(--font-garamond); font-size: 1.15rem; line-height: 1.25; color: var(--fg-90); }
+    .bk-a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-45); margin-top: 0.2rem; }
+    .bk-a:empty { display: none; }
+
+    .bk-shelf { list-style: none; margin: 0; padding: 0 0 0.75rem; display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; border-bottom: 2px solid var(--fg-30); }
+    .bk-spine { flex: none; width: 38px; border: 1px solid var(--fg-30); border-radius: 2px; display: flex; align-items: center; justify-content: center; padding: 0.6rem 0; }
+    .bk-spine:nth-child(3n+1) { height: 200px; width: 42px; }
+    .bk-spine:nth-child(3n+2) { height: 172px; width: 34px; }
+    .bk-spine:nth-child(3n)   { height: 186px; }
+    .bk-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
+    .bk-spine:hover { border-color: var(--fg-70); }
+    .bk-spine:hover span { color: var(--fg-90); }
+    @media (prefers-reduced-motion: reduce) { .bk-cover { transition: none; } .bk-cover:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -95,138 +115,203 @@
   </nav>
 
   <main class="page">
-    <div class="page-content anim-fade-up" style="animation-delay:0.4s">
+    <div class="page-content bk anim-fade-up" style="animation-delay:0.4s">
 
       <h1 class="page-title">Books</h1>
+      <p class="bk-count">86 read &middot; 15 on the shelf</p>
 
       <section class="bk-tier bk-tier--s">
-        <h2 class="bk-h">S <span>16</span></h2>
-        <ol class="bk-list" start="1">
-          <li><span class="bk-n">1</span><span class="bk-t">The Lessons of History</span> <span class="bk-a">Will &amp; Ariel Durant</span></li>
-          <li><span class="bk-n">2</span><span class="bk-t">Four Thousand Weeks</span> <span class="bk-a">Oliver Burkeman</span></li>
-          <li><span class="bk-n">3</span><span class="bk-t">Winners Take All</span> <span class="bk-a">Anand Giridharadas</span></li>
-          <li><span class="bk-n">4</span><span class="bk-t">Iron John</span> <span class="bk-a">Robert Bly</span></li>
-          <li><span class="bk-n">5</span><span class="bk-t">10 to 25</span> <span class="bk-a">David Yeager</span></li>
-          <li><span class="bk-n">6</span><span class="bk-t">Let My People Go Surfing</span> <span class="bk-a">Yvon Chouinard</span></li>
-          <li><span class="bk-n">7</span><span class="bk-t">Man&rsquo;s Search for Meaning</span> <span class="bk-a">Viktor Frankl</span></li>
-          <li><span class="bk-n">8</span><span class="bk-t">Paper Belt on Fire</span> <span class="bk-a">Michael Gibson</span></li>
-          <li><span class="bk-n">9</span><span class="bk-t">The Beautiful Tree</span> <span class="bk-a">James Tooley</span></li>
-          <li><span class="bk-n">10</span><span class="bk-t">Rogue Warrior</span> <span class="bk-a">Richard Marcinko</span></li>
-          <li><span class="bk-n">11</span><span class="bk-t">Thirst</span> <span class="bk-a">Scott Harrison</span></li>
-          <li><span class="bk-n">12</span><span class="bk-t">Unreasonable Hospitality</span> <span class="bk-a">Will Guidara</span></li>
-          <li><span class="bk-n">13</span><span class="bk-t">The Constitution</span></li>
-          <li><span class="bk-n">14</span><span class="bk-t">$100M Offers</span> <span class="bk-a">Alex Hormozi</span></li>
-          <li><span class="bk-n">15</span><span class="bk-t">$100M Money Models</span> <span class="bk-a">Alex Hormozi</span></li>
-          <li><span class="bk-n">16</span><span class="bk-t">$100M Leads</span> <span class="bk-a">Alex Hormozi</span></li>
+        <h2 class="bk-h"><b>S</b><span>16 books</span></h2>
+        <ol class="bk-covers">
+          <li class="bk-cover">
+            <span class="bk-cover__n">1</span>
+            <span class="bk-cover__t">The Lessons of History</span>
+            <span class="bk-cover__a">Will &amp; Ariel Durant</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">2</span>
+            <span class="bk-cover__t">Four Thousand Weeks</span>
+            <span class="bk-cover__a">Oliver Burkeman</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">3</span>
+            <span class="bk-cover__t">Winners Take All</span>
+            <span class="bk-cover__a">Anand Giridharadas</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">4</span>
+            <span class="bk-cover__t">Iron John</span>
+            <span class="bk-cover__a">Robert Bly</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">5</span>
+            <span class="bk-cover__t">10 to 25</span>
+            <span class="bk-cover__a">David Yeager</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">6</span>
+            <span class="bk-cover__t">Let My People Go Surfing</span>
+            <span class="bk-cover__a">Yvon Chouinard</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">7</span>
+            <span class="bk-cover__t">Man&#x27;s Search for Meaning</span>
+            <span class="bk-cover__a">Viktor Frankl</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">8</span>
+            <span class="bk-cover__t">Paper Belt on Fire</span>
+            <span class="bk-cover__a">Michael Gibson</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">9</span>
+            <span class="bk-cover__t">The Beautiful Tree</span>
+            <span class="bk-cover__a">James Tooley</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">10</span>
+            <span class="bk-cover__t">Rogue Warrior</span>
+            <span class="bk-cover__a">Richard Marcinko</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">11</span>
+            <span class="bk-cover__t">Thirst</span>
+            <span class="bk-cover__a">Scott Harrison</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">12</span>
+            <span class="bk-cover__t">Unreasonable Hospitality</span>
+            <span class="bk-cover__a">Will Guidara</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">13</span>
+            <span class="bk-cover__t">The Constitution</span>
+            <span class="bk-cover__a"></span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">14</span>
+            <span class="bk-cover__t">$100M Offers</span>
+            <span class="bk-cover__a">Alex Hormozi</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">15</span>
+            <span class="bk-cover__t">$100M Money Models</span>
+            <span class="bk-cover__a">Alex Hormozi</span>
+          </li>
+          <li class="bk-cover">
+            <span class="bk-cover__n">16</span>
+            <span class="bk-cover__t">$100M Leads</span>
+            <span class="bk-cover__a">Alex Hormozi</span>
+          </li>
         </ol>
       </section>
 
       <section class="bk-tier bk-tier--a">
-        <h2 class="bk-h">A <span>50</span></h2>
-        <ol class="bk-list" start="17">
-          <li><span class="bk-n">17</span><span class="bk-t">Elon Musk</span> <span class="bk-a">Walter Isaacson</span></li>
-          <li><span class="bk-n">18</span><span class="bk-t">The Third Door</span> <span class="bk-a">Alex Banayan</span></li>
-          <li><span class="bk-n">19</span><span class="bk-t">Leonardo da Vinci</span> <span class="bk-a">Walter Isaacson</span></li>
-          <li><span class="bk-n">20</span><span class="bk-t">Benjamin Franklin</span> <span class="bk-a">Walter Isaacson</span></li>
-          <li><span class="bk-n">21</span><span class="bk-t">I Love Capitalism!</span> <span class="bk-a">Ken Langone</span></li>
-          <li><span class="bk-n">22</span><span class="bk-t">I Am the Grand Canyon</span> <span class="bk-a">Stephen Hirst</span></li>
-          <li><span class="bk-n">23</span><span class="bk-t">Going Infinite</span> <span class="bk-a">Michael Lewis</span></li>
-          <li><span class="bk-n">24</span><span class="bk-t">Shoe Dog</span> <span class="bk-a">Phil Knight</span></li>
-          <li><span class="bk-n">25</span><span class="bk-t">Sam Walton: Made in America</span> <span class="bk-a">Sam Walton</span></li>
-          <li><span class="bk-n">26</span><span class="bk-t">The Almanack of Naval Ravikant</span> <span class="bk-a">Eric Jorgenson</span></li>
-          <li><span class="bk-n">27</span><span class="bk-t">Never Enough</span> <span class="bk-a">Andrew Wilkinson</span></li>
-          <li><span class="bk-n">28</span><span class="bk-t">Make No Small Plans</span> <span class="bk-a">Bisnow, Leve, Rosenthal &amp; Schwartz</span></li>
-          <li><span class="bk-n">29</span><span class="bk-t">How to Win Friends &amp; Influence People</span> <span class="bk-a">Dale Carnegie</span></li>
-          <li><span class="bk-n">30</span><span class="bk-t">Poor Charlie&rsquo;s Almanack</span> <span class="bk-a">Charlie Munger</span></li>
-          <li><span class="bk-n">31</span><span class="bk-t">Invent &amp; Wander</span> <span class="bk-a">Jeff Bezos</span></li>
-          <li><span class="bk-n">32</span><span class="bk-t">The Promise of a Pencil</span> <span class="bk-a">Adam Braun</span></li>
-          <li><span class="bk-n">33</span><span class="bk-t">The E-Myth Revisited</span> <span class="bk-a">Michael E. Gerber</span></li>
-          <li><span class="bk-n">34</span><span class="bk-t">The Mom Test</span> <span class="bk-a">Rob Fitzpatrick</span></li>
-          <li><span class="bk-n">35</span><span class="bk-t">Forbes Greatest Business Stories</span> <span class="bk-a">Daniel Gross</span></li>
-          <li><span class="bk-n">36</span><span class="bk-t">Million Dollar Weekend</span> <span class="bk-a">Noah Kagan</span></li>
-          <li><span class="bk-n">37</span><span class="bk-t">Breakfast with Pops</span> <span class="bk-a">Adam Draper</span></li>
-          <li><span class="bk-n">38</span><span class="bk-t">The 4-Hour Workweek</span> <span class="bk-a">Tim Ferriss</span></li>
-          <li><span class="bk-n">39</span><span class="bk-t">Buy Back Your Time</span> <span class="bk-a">Dan Martell</span></li>
-          <li><span class="bk-n">40</span><span class="bk-t">Lean Customer Development</span> <span class="bk-a">Cindy Alvarez</span></li>
-          <li><span class="bk-n">41</span><span class="bk-t">What Every Body Is Saying</span> <span class="bk-a">Joe Navarro</span></li>
-          <li><span class="bk-n">42</span><span class="bk-t">Give and Take</span> <span class="bk-a">Adam Grant</span></li>
-          <li><span class="bk-n">43</span><span class="bk-t">Never Split the Difference</span> <span class="bk-a">Chris Voss</span></li>
-          <li><span class="bk-n">44</span><span class="bk-t">Scientific Advertising</span> <span class="bk-a">Claude C. Hopkins</span></li>
-          <li><span class="bk-n">45</span><span class="bk-t">Bluefishing</span> <span class="bk-a">Steve Sims</span></li>
-          <li><span class="bk-n">46</span><span class="bk-t">Giftology</span> <span class="bk-a">John Ruhlin</span></li>
-          <li><span class="bk-n">47</span><span class="bk-t">Nearbound</span> <span class="bk-a">Jared Fuller</span></li>
-          <li><span class="bk-n">48</span><span class="bk-t">Speak Like Churchill, Stand Like Lincoln</span> <span class="bk-a">James C. Humes</span></li>
-          <li><span class="bk-n">49</span><span class="bk-t">Non-Convincing Language</span> <span class="bk-a">David L. Anderson</span></li>
-          <li><span class="bk-n">50</span><span class="bk-t">How to Live</span> <span class="bk-a">Derek Sivers</span></li>
-          <li><span class="bk-n">51</span><span class="bk-t">The Art of War</span> <span class="bk-a">Sun Tzu</span></li>
-          <li><span class="bk-n">52</span><span class="bk-t">Games People Play</span> <span class="bk-a">Eric Berne</span></li>
-          <li><span class="bk-n">53</span><span class="bk-t">A Charlotte Mason Education</span> <span class="bk-a">Catherine Levison</span></li>
-          <li><span class="bk-n">54</span><span class="bk-t">The Case of Sensational Stims</span> <span class="bk-a">Erin Garcia</span></li>
-          <li><span class="bk-n">55</span><span class="bk-t">Can&rsquo;t Hurt Me</span> <span class="bk-a">David Goggins</span></li>
-          <li><span class="bk-n">56</span><span class="bk-t">Make Your Bed</span> <span class="bk-a">William H. McRaven</span></li>
-          <li><span class="bk-n">57</span><span class="bk-t">Red Rising</span> <span class="bk-a">Pierce Brown</span></li>
-          <li><span class="bk-n">58</span><span class="bk-t">Golden Son</span> <span class="bk-a">Pierce Brown</span></li>
-          <li><span class="bk-n">59</span><span class="bk-t">Living with a SEAL</span> <span class="bk-a">Jesse Itzler</span></li>
-          <li><span class="bk-n">60</span><span class="bk-t">Morning Star</span> <span class="bk-a">Pierce Brown</span></li>
-          <li><span class="bk-n">61</span><span class="bk-t">Iron Gold</span> <span class="bk-a">Pierce Brown</span></li>
-          <li><span class="bk-n">62</span><span class="bk-t">Dark Age</span> <span class="bk-a">Pierce Brown</span></li>
-          <li><span class="bk-n">63</span><span class="bk-t">The Richest Man in Babylon</span> <span class="bk-a">George S. Clason</span></li>
-          <li><span class="bk-n">64</span><span class="bk-t">Rich Dad Poor Dad</span> <span class="bk-a">Robert Kiyosaki</span></li>
-          <li><span class="bk-n">65</span><span class="bk-t">The Pristine View</span></li>
-          <li><span class="bk-n">66</span><span class="bk-t">Burn Rate</span> <span class="bk-a">Andy Dunn</span></li>
+        <h2 class="bk-h"><b>A</b><span>50 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">17</span><span class="bk-t">Elon Musk</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">18</span><span class="bk-t">The Third Door</span><span class="bk-a">Alex Banayan</span></li>
+          <li><span class="bk-n">19</span><span class="bk-t">Leonardo da Vinci</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">20</span><span class="bk-t">Benjamin Franklin</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">21</span><span class="bk-t">I Love Capitalism!</span><span class="bk-a">Ken Langone</span></li>
+          <li><span class="bk-n">22</span><span class="bk-t">I Am the Grand Canyon</span><span class="bk-a">Stephen Hirst</span></li>
+          <li><span class="bk-n">23</span><span class="bk-t">Going Infinite</span><span class="bk-a">Michael Lewis</span></li>
+          <li><span class="bk-n">24</span><span class="bk-t">Shoe Dog</span><span class="bk-a">Phil Knight</span></li>
+          <li><span class="bk-n">25</span><span class="bk-t">Sam Walton: Made in America</span><span class="bk-a">Sam Walton</span></li>
+          <li><span class="bk-n">26</span><span class="bk-t">The Almanack of Naval Ravikant</span><span class="bk-a">Eric Jorgenson</span></li>
+          <li><span class="bk-n">27</span><span class="bk-t">Never Enough</span><span class="bk-a">Andrew Wilkinson</span></li>
+          <li><span class="bk-n">28</span><span class="bk-t">Make No Small Plans</span><span class="bk-a">Bisnow, Leve, Rosenthal &amp; Schwartz</span></li>
+          <li><span class="bk-n">29</span><span class="bk-t">How to Win Friends &amp; Influence People</span><span class="bk-a">Dale Carnegie</span></li>
+          <li><span class="bk-n">30</span><span class="bk-t">Poor Charlie&#x27;s Almanack</span><span class="bk-a">Charlie Munger</span></li>
+          <li><span class="bk-n">31</span><span class="bk-t">Invent &amp; Wander</span><span class="bk-a">Jeff Bezos</span></li>
+          <li><span class="bk-n">32</span><span class="bk-t">The Promise of a Pencil</span><span class="bk-a">Adam Braun</span></li>
+          <li><span class="bk-n">33</span><span class="bk-t">The E-Myth Revisited</span><span class="bk-a">Michael E. Gerber</span></li>
+          <li><span class="bk-n">34</span><span class="bk-t">The Mom Test</span><span class="bk-a">Rob Fitzpatrick</span></li>
+          <li><span class="bk-n">35</span><span class="bk-t">Forbes Greatest Business Stories</span><span class="bk-a">Daniel Gross</span></li>
+          <li><span class="bk-n">36</span><span class="bk-t">Million Dollar Weekend</span><span class="bk-a">Noah Kagan</span></li>
+          <li><span class="bk-n">37</span><span class="bk-t">Breakfast with Pops</span><span class="bk-a">Adam Draper</span></li>
+          <li><span class="bk-n">38</span><span class="bk-t">The 4-Hour Workweek</span><span class="bk-a">Tim Ferriss</span></li>
+          <li><span class="bk-n">39</span><span class="bk-t">Buy Back Your Time</span><span class="bk-a">Dan Martell</span></li>
+          <li><span class="bk-n">40</span><span class="bk-t">Lean Customer Development</span><span class="bk-a">Cindy Alvarez</span></li>
+          <li><span class="bk-n">41</span><span class="bk-t">What Every Body Is Saying</span><span class="bk-a">Joe Navarro</span></li>
+          <li><span class="bk-n">42</span><span class="bk-t">Give and Take</span><span class="bk-a">Adam Grant</span></li>
+          <li><span class="bk-n">43</span><span class="bk-t">Never Split the Difference</span><span class="bk-a">Chris Voss</span></li>
+          <li><span class="bk-n">44</span><span class="bk-t">Scientific Advertising</span><span class="bk-a">Claude C. Hopkins</span></li>
+          <li><span class="bk-n">45</span><span class="bk-t">Bluefishing</span><span class="bk-a">Steve Sims</span></li>
+          <li><span class="bk-n">46</span><span class="bk-t">Giftology</span><span class="bk-a">John Ruhlin</span></li>
+          <li><span class="bk-n">47</span><span class="bk-t">Nearbound</span><span class="bk-a">Jared Fuller</span></li>
+          <li><span class="bk-n">48</span><span class="bk-t">Speak Like Churchill, Stand Like Lincoln</span><span class="bk-a">James C. Humes</span></li>
+          <li><span class="bk-n">49</span><span class="bk-t">Non-Convincing Language</span><span class="bk-a">David L. Anderson</span></li>
+          <li><span class="bk-n">50</span><span class="bk-t">How to Live</span><span class="bk-a">Derek Sivers</span></li>
+          <li><span class="bk-n">51</span><span class="bk-t">The Art of War</span><span class="bk-a">Sun Tzu</span></li>
+          <li><span class="bk-n">52</span><span class="bk-t">Games People Play</span><span class="bk-a">Eric Berne</span></li>
+          <li><span class="bk-n">53</span><span class="bk-t">A Charlotte Mason Education</span><span class="bk-a">Catherine Levison</span></li>
+          <li><span class="bk-n">54</span><span class="bk-t">The Case of Sensational Stims</span><span class="bk-a">Erin Garcia</span></li>
+          <li><span class="bk-n">55</span><span class="bk-t">Can&#x27;t Hurt Me</span><span class="bk-a">David Goggins</span></li>
+          <li><span class="bk-n">56</span><span class="bk-t">Make Your Bed</span><span class="bk-a">William H. McRaven</span></li>
+          <li><span class="bk-n">57</span><span class="bk-t">Red Rising</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">58</span><span class="bk-t">Golden Son</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">59</span><span class="bk-t">Living with a SEAL</span><span class="bk-a">Jesse Itzler</span></li>
+          <li><span class="bk-n">60</span><span class="bk-t">Morning Star</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">61</span><span class="bk-t">Iron Gold</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">62</span><span class="bk-t">Dark Age</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">63</span><span class="bk-t">The Richest Man in Babylon</span><span class="bk-a">George S. Clason</span></li>
+          <li><span class="bk-n">64</span><span class="bk-t">Rich Dad Poor Dad</span><span class="bk-a">Robert Kiyosaki</span></li>
+          <li><span class="bk-n">65</span><span class="bk-t">The Pristine View</span><span class="bk-a"></span></li>
+          <li><span class="bk-n">66</span><span class="bk-t">Burn Rate</span><span class="bk-a">Andy Dunn</span></li>
         </ol>
       </section>
 
       <section class="bk-tier bk-tier--b">
-        <h2 class="bk-h">B <span>17</span></h2>
-        <ol class="bk-list" start="67">
-          <li><span class="bk-n">67</span><span class="bk-t">Lone Survivor</span> <span class="bk-a">Marcus Luttrell</span></li>
-          <li><span class="bk-n">68</span><span class="bk-t">The Brand Flip</span> <span class="bk-a">Marty Neumeier</span></li>
-          <li><span class="bk-n">69</span><span class="bk-t">The Ultimate Sales Machine</span> <span class="bk-a">Chet Holmes</span></li>
-          <li><span class="bk-n">70</span><span class="bk-t">Secrets of Question Based Selling</span> <span class="bk-a">Thomas A. Freese</span></li>
-          <li><span class="bk-n">71</span><span class="bk-t">The Body Keeps the Score</span> <span class="bk-a">Bessel van der Kolk</span></li>
-          <li><span class="bk-n">72</span><span class="bk-t">Never Eat Alone</span> <span class="bk-a">Keith Ferrazzi</span></li>
-          <li><span class="bk-n">73</span><span class="bk-t">Up from Slavery</span> <span class="bk-a">Booker T. Washington</span></li>
-          <li><span class="bk-n">74</span><span class="bk-t">The Mask</span> <span class="bk-a">Michael R. Burcham</span></li>
-          <li><span class="bk-n">75</span><span class="bk-t">Other Men&rsquo;s Flowers</span> <span class="bk-a">Lord Wavell</span></li>
-          <li><span class="bk-n">76</span><span class="bk-t">The Marriage of Heaven and Hell</span> <span class="bk-a">William Blake</span></li>
-          <li><span class="bk-n">77</span><span class="bk-t">The Philosophy Book</span> <span class="bk-a">DK</span></li>
-          <li><span class="bk-n">78</span><span class="bk-t">Meditations</span> <span class="bk-a">Marcus Aurelius</span></li>
-          <li><span class="bk-n">79</span><span class="bk-t">Antifragile</span> <span class="bk-a">Nassim Nicholas Taleb</span></li>
-          <li><span class="bk-n">80</span><span class="bk-t">Range</span> <span class="bk-a">David Epstein</span></li>
-          <li><span class="bk-n">81</span><span class="bk-t">The War of Art</span> <span class="bk-a">Steven Pressfield</span></li>
-          <li><span class="bk-n">82</span><span class="bk-t">The Self-Driven Child</span> <span class="bk-a">William Stixrud &amp; Ned Johnson</span></li>
-          <li><span class="bk-n">83</span><span class="bk-t">Economics through Everyday Stories</span> <span class="bk-a">Elena Fernández Prados</span></li>
+        <h2 class="bk-h"><b>B</b><span>17 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">67</span><span class="bk-t">Lone Survivor</span><span class="bk-a">Marcus Luttrell</span></li>
+          <li><span class="bk-n">68</span><span class="bk-t">The Brand Flip</span><span class="bk-a">Marty Neumeier</span></li>
+          <li><span class="bk-n">69</span><span class="bk-t">The Ultimate Sales Machine</span><span class="bk-a">Chet Holmes</span></li>
+          <li><span class="bk-n">70</span><span class="bk-t">Secrets of Question Based Selling</span><span class="bk-a">Thomas A. Freese</span></li>
+          <li><span class="bk-n">71</span><span class="bk-t">The Body Keeps the Score</span><span class="bk-a">Bessel van der Kolk</span></li>
+          <li><span class="bk-n">72</span><span class="bk-t">Never Eat Alone</span><span class="bk-a">Keith Ferrazzi</span></li>
+          <li><span class="bk-n">73</span><span class="bk-t">Up from Slavery</span><span class="bk-a">Booker T. Washington</span></li>
+          <li><span class="bk-n">74</span><span class="bk-t">The Mask</span><span class="bk-a">Michael R. Burcham</span></li>
+          <li><span class="bk-n">75</span><span class="bk-t">Other Men&#x27;s Flowers</span><span class="bk-a">Lord Wavell</span></li>
+          <li><span class="bk-n">76</span><span class="bk-t">The Marriage of Heaven and Hell</span><span class="bk-a">William Blake</span></li>
+          <li><span class="bk-n">77</span><span class="bk-t">The Philosophy Book</span><span class="bk-a">DK</span></li>
+          <li><span class="bk-n">78</span><span class="bk-t">Meditations</span><span class="bk-a">Marcus Aurelius</span></li>
+          <li><span class="bk-n">79</span><span class="bk-t">Antifragile</span><span class="bk-a">Nassim Nicholas Taleb</span></li>
+          <li><span class="bk-n">80</span><span class="bk-t">Range</span><span class="bk-a">David Epstein</span></li>
+          <li><span class="bk-n">81</span><span class="bk-t">The War of Art</span><span class="bk-a">Steven Pressfield</span></li>
+          <li><span class="bk-n">82</span><span class="bk-t">The Self-Driven Child</span><span class="bk-a">William Stixrud &amp; Ned Johnson</span></li>
+          <li><span class="bk-n">83</span><span class="bk-t">Economics through Everyday Stories</span><span class="bk-a">Elena Fernández Prados</span></li>
         </ol>
       </section>
 
       <section class="bk-tier bk-tier--c">
-        <h2 class="bk-h">C <span>3</span></h2>
-        <ol class="bk-list" start="84">
-          <li><span class="bk-n">84</span><span class="bk-t">Ikigai</span> <span class="bk-a">Héctor García &amp; Francesc Miralles</span></li>
-          <li><span class="bk-n">85</span><span class="bk-t">The 48 Laws of Power</span> <span class="bk-a">Robert Greene</span></li>
-          <li><span class="bk-n">86</span><span class="bk-t">AI, EI, O, and You</span> <span class="bk-a">Jeffrey Piontek</span></li>
+        <h2 class="bk-h"><b>C</b><span>3 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">84</span><span class="bk-t">Ikigai</span><span class="bk-a">Héctor García &amp; Francesc Miralles</span></li>
+          <li><span class="bk-n">85</span><span class="bk-t">The 48 Laws of Power</span><span class="bk-a">Robert Greene</span></li>
+          <li><span class="bk-n">86</span><span class="bk-t">AI, EI, O, and You</span><span class="bk-a">Jeffrey Piontek</span></li>
         </ol>
       </section>
 
       <section class="bk-tier bk-tier--shelf">
-        <h2 class="bk-h">On the shelf <span>15</span></h2>
-        <ul class="bk-list">
-          <li><span class="bk-t">Runnin&rsquo; Down a Dream</span> <span class="bk-a">Bill Gurley</span></li>
-          <li><span class="bk-t">Good to Great</span> <span class="bk-a">Jim Collins</span></li>
-          <li><span class="bk-t">Trajectory: Startup</span> <span class="bk-a">Dave Parker</span></li>
-          <li><span class="bk-t">Setting the Table</span> <span class="bk-a">Danny Meyer</span></li>
-          <li><span class="bk-t">The Lean Startup</span> <span class="bk-a">Eric Ries</span></li>
-          <li><span class="bk-t">Scaling Lean</span> <span class="bk-a">Ash Maurya</span></li>
-          <li><span class="bk-t">Death Be Not Proud</span> <span class="bk-a">John Gunther</span></li>
-          <li><span class="bk-t">Understanding Power: The Indispensable Chomsky</span> <span class="bk-a">Noam Chomsky</span></li>
-          <li><span class="bk-t">Dare to Lead</span> <span class="bk-a">Brené Brown</span></li>
-          <li><span class="bk-t">How Spies Think</span> <span class="bk-a">David Omand</span></li>
-          <li><span class="bk-t">Never Finished</span> <span class="bk-a">David Goggins</span></li>
-          <li><span class="bk-t">Cashflow Quadrant</span> <span class="bk-a">Robert Kiyosaki</span></li>
-          <li><span class="bk-t">Money Unmasked</span> <span class="bk-a">Garrett Gunderson</span></li>
-          <li><span class="bk-t">How to Cook Everything: The Basics</span> <span class="bk-a">Mark Bittman</span></li>
-          <li><span class="bk-t">Clean Paleo One-Pot Meals</span> <span class="bk-a">Christina Shoemaker</span></li>
+        <h2 class="bk-h"><b>On the shelf</b><span>15 books</span></h2>
+        <ul class="bk-shelf">
+          <li class="bk-spine" title="Runnin&#x27; Down a Dream — Bill Gurley"><span>Runnin&#x27; Down a Dream</span></li>
+          <li class="bk-spine" title="Good to Great — Jim Collins"><span>Good to Great</span></li>
+          <li class="bk-spine" title="Trajectory: Startup — Dave Parker"><span>Trajectory: Startup</span></li>
+          <li class="bk-spine" title="Setting the Table — Danny Meyer"><span>Setting the Table</span></li>
+          <li class="bk-spine" title="The Lean Startup — Eric Ries"><span>The Lean Startup</span></li>
+          <li class="bk-spine" title="Scaling Lean — Ash Maurya"><span>Scaling Lean</span></li>
+          <li class="bk-spine" title="Death Be Not Proud — John Gunther"><span>Death Be Not Proud</span></li>
+          <li class="bk-spine" title="Understanding Power: The Indispensable Chomsky — Noam Chomsky"><span>Understanding Power: The Indispensable Chomsky</span></li>
+          <li class="bk-spine" title="Dare to Lead — Brené Brown"><span>Dare to Lead</span></li>
+          <li class="bk-spine" title="How Spies Think — David Omand"><span>How Spies Think</span></li>
+          <li class="bk-spine" title="Never Finished — David Goggins"><span>Never Finished</span></li>
+          <li class="bk-spine" title="Cashflow Quadrant — Robert Kiyosaki"><span>Cashflow Quadrant</span></li>
+          <li class="bk-spine" title="Money Unmasked — Garrett Gunderson"><span>Money Unmasked</span></li>
+          <li class="bk-spine" title="How to Cook Everything: The Basics — Mark Bittman"><span>How to Cook Everything: The Basics</span></li>
+          <li class="bk-spine" title="Clean Paleo One-Pot Meals — Christina Shoemaker"><span>Clean Paleo One-Pot Meals</span></li>
         </ul>
       </section>
 
