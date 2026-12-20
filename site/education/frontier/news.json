@@ -1,6 +1,96 @@
 [
  {
   "kind": "fact",
+  "name": "Moody's Ratings",
+  "text": "Outlook: Negative 2027 outlook for U.S. school districts, projecting a third straight year of costs outpacing revenues; Moody's and S&P Global also gave charter schools negative outlooks (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/K-12-school-districts-negative-outlook-2027/886233/",
+  "source": "https://www.k12dive.com/news/K-12-school-districts-negative-outlook-2027/886233/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Sorensen, Lyon, Byeon & Holt (2026), EdWorkingPaper 25-1302",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai25-1302",
+  "source": "https://edworkingpapers.com/ai25-1302"
+ },
+ {
+  "kind": "fact",
+  "name": "Federal Scholarship Tax Credit",
+  "text": "Lawsuit: National School Boards Association, districts, students and families sued Treasury on Dec 17, arguing its temporary rule for the Education Freedom Tax Credit was issued unlawfully without notice and comment (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/school-choice-temporary-rule-is-unlawful-lawsuit-charges/886234/",
+  "source": "https://www.k12dive.com/news/school-choice-temporary-rule-is-unlawful-lawsuit-charges/886234/"
+ },
+ {
+  "kind": "fact",
+  "name": "Kira",
+  "text": "Funding: $35M Series B led by NEA and Solari Capital, with Pearson Ventures, ECMC, AI Fund, Alumni Ventures and Deborah Quazzo; $57.5M raised to date, per the company (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "/education/frontier/#kira-learning",
+  "source": "https://fortune.com/2026/12/17/andrew-ng-kira-35-million-series-b-ai-schools-chatbot-pasinetti/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Asher, Jacob & Tanigawa (2026), EdWorkingPaper 26-1680",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1680",
+  "source": "https://edworkingpapers.com/ai26-1680"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Fallon & Meredith (2026), EdWorkingPaper 26-1679",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1679",
+  "source": "https://edworkingpapers.com/ai26-1679"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Vargas Castaño & Miller (2026), EdWorkingPaper 26-1678",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://edworkingpapers.com/ai26-1678",
+  "source": "https://edworkingpapers.com/ai26-1678"
+ },
+ {
+  "kind": "fact",
+  "name": "Google for Education",
+  "text": "Settlement: $1B FTC settlement over adding Gemini to Search for child accounts without parental consent; schools and parents will be able to choose Search without AI Overviews, AI Mode or Lens (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/schools-and-parents-can-turn-off-ai-in-google-search-under-1b-settlement/886084/",
+  "source": "https://www.k12dive.com/news/schools-and-parents-can-turn-off-ai-in-google-search-under-1b-settlement/886084/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Government Accountability Office",
+  "text": "Report: Private schools in Arizona, Florida and Indiana universal choice programs face fewer accountability rules than public schools; Florida's program awarded $2.4B in 2025-26 with 304,410 participants, 68% above forecast (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/public-schools-held-to-higher-standards-than-those-in-3-universal-choice-pr/876883/",
+  "source": "https://www.k12dive.com/news/public-schools-held-to-higher-standards-than-those-in-3-universal-choice-pr/876883/"
+ },
+ {
+  "kind": "fact",
+  "name": "Afterschool Alliance",
+  "text": "Report: 22.6M students have parents who want them in an after-school program but are not enrolled, per a survey of 30,515 U.S. parents (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/after-school-programs-out-of-reach-for-226m-students-report-says/876838/",
+  "source": "https://www.k12dive.com/news/after-school-programs-out-of-reach-for-226m-students-report-says/876838/"
+ },
+ {
+  "kind": "fact",
   "name": "Tucson Unified School District",
   "text": "Closures: Governing Board approved closing one elementary and two middle schools in 2028-29, saving nearly $1.9M a year; enrollment is about 35,000, down more than 20,000 since 2006-07 (Dec 2026)",
   "date": "2026-12",
