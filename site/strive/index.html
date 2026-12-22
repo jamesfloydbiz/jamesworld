@@ -99,6 +99,10 @@
   .secthead h2{font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
     font-weight:600; color:var(--grey); margin:0; white-space:nowrap;}
   .secthead .line{flex:1; height:1px; background:var(--rule);}
+  .maplink{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:18px; padding:14px 18px; background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:10px; text-decoration:none; color:inherit;}
+  .maplink:hover,.maplink:focus-visible{border-color:var(--blue);}
+  .maplink__t{font-weight:600; color:var(--blue);}
+  .maplink__p{font-size:12.5px; color:rgba(0,0,0,.55);}
   .secthead .more{font-size:12.5px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap;}
   .secthead .more:hover{text-decoration:underline;}
   /* On a phone the heading and the link do not both fit beside the rule. */
@@ -226,6 +230,7 @@
       </div>
       <p class="yt" id="yt" hidden>Watch it on <a id="ytlink" href="#" target="_blank" rel="noopener">YouTube</a>.</p>
     </div>
+    <a class="maplink" href="/strive/map/" target="_blank" rel="noopener"><span class="maplink__t">Strive enrollment map &rarr;</span><span class="maplink__p">Password required</span></a>
   </header>
 
   <!-- Applied for Head of AI and School Operations, Dec 2026.
