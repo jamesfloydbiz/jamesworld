@@ -76,6 +76,12 @@
       text-transform: uppercase;
       color: var(--fg-70);
     }
+    .biz-link { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 1.5rem; row-gap: 0.35rem; margin-top: 1.75rem; padding: 18px 24px; border: 1px solid var(--fg-30); border-radius: 6px; text-decoration: none; transition: border-color .2s; }
+    .biz-link:hover, .biz-link:focus-visible { border-color: var(--fg-60); }
+    .biz-link__label { grid-column: 1; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); }
+    .biz-link__desc { grid-column: 1; font-size: 0.95rem; line-height: 1.5; color: var(--fg-80); }
+    .biz-link__cta { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-70); white-space: nowrap; }
+    @media (max-width: 560px) { .biz-link { grid-template-columns: 1fr; } .biz-link__cta { grid-column: 1; grid-row: auto; margin-top: 0.4rem; } }
     .events-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
     @media (min-width: 640px) { .events-grid { grid-template-columns: 1fr 1fr; } }
   </style>
@@ -145,6 +151,12 @@
       <p class="page-subtitle" style="max-width:42rem;">
         Gatherings, hullabaloos, and some serendipitous shenanigans.
       </p>
+
+      <a href="/portfolio/events/" class="biz-link">
+        <span class="biz-link__label">Business events</span>
+        <span class="biz-link__desc">Helped raise $200M+ at fundraising galas and investor events.</span>
+        <span class="biz-link__cta">See the portfolio &rarr;</span>
+      </a>
 
       <div class="events-grid" style="margin-top:2rem;">
 
