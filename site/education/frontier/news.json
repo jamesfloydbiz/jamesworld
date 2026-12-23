@@ -1,6 +1,78 @@
 [
  {
   "kind": "fact",
+  "name": "Portland Public Schools",
+  "text": "Closures: Board approved on Dec. 16 closing and consolidating nine elementary schools in 2027-28 and 2028-29, half of the 18 proposed; enrollment fell by 6,086 since 2018-19 to almost 43,500, with a $65M deficit (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/",
+  "source": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/"
+ },
+ {
+  "kind": "fact",
+  "name": "Broward County Public Schools",
+  "text": "Closures: Board approved on Dec. 15 consolidating nine schools for 2027-28, after six approved for 2026-27; enrollment fell by more than 48,000 over a decade, leaving more than 61,000 empty seats; projected savings nearly $16.3M (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/",
+  "source": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/"
+ },
+ {
+  "kind": "fact",
+  "name": "Head Start",
+  "text": "Lawsuit: ACLU filed an amended suit for parent groups and Head Start associations against HHS over the Dec. 11 final rule removing federal class-size and staff qualification requirements (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/trumps-changes-to-head-start-standards-draw-legal-challenge/886649/",
+  "source": "https://www.k12dive.com/news/trumps-changes-to-head-start-standards-draw-legal-challenge/886649/"
+ },
+ {
+  "kind": "fact",
+  "name": "MagicSchool",
+  "text": "Security: Confirmed a security incident in which an unauthorized actor accessed certain systems; parts of the service were taken offline and district partners notified; scope and affected data still under investigation (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "/education/frontier/#magicschool",
+  "source": "https://www.k12dive.com/news/magicschool-ais-security-incident-and-what-it-means-for-ed-tech-ahead/886631/"
+ },
+ {
+  "kind": "fact",
+  "name": "Special School District of St. Louis County",
+  "text": "Settlement: Agreed with the Justice Department to ban seclusion and reform restraint; DOJ found its schools secluded more than 300 students almost 4,000 times and restrained almost 150 students 777 times (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/seclusion-banned-in-missouri-district-after-doj-investigation/886458/",
+  "source": "https://www.k12dive.com/news/seclusion-banned-in-missouri-district-after-doj-investigation/886458/"
+ },
+ {
+  "kind": "fact",
+  "name": "U.S. Congress",
+  "text": "Law: Senate passed the Protect College Sports Act 71-27 on Dec. 20, after House passage Dec. 16, sending national rules on athlete pay and transfers to the president (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://abc7.com/story/congress-approves-sweeping-overhaul-college-sports-sending-trump/20181828/",
+  "source": "https://abc7.com/story/congress-approves-sweeping-overhaul-college-sports-sending-trump/20181828/"
+ },
+ {
+  "kind": "fact",
+  "name": "Church World Service",
+  "text": "Report: Tracker counts at least 182 reported ICE enforcement incidents at sensitive locations since January 2025, 104 of them near schools, across 26 states, D.C. and Puerto Rico (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/over-100-incidents-of-ice-enforcement-documented-near-schools/886379/",
+  "source": "https://www.k12dive.com/news/over-100-incidents-of-ice-enforcement-documented-near-schools/886379/"
+ },
+ {
+  "kind": "fact",
+  "name": "Alpha School",
+  "text": "Expansion: Chalkbeat traced scholarship nonprofits registered in 49 states and D.C. to leaders linked to Alpha, ahead of the federal education tax credit opening Jan. 1 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "/education/frontier/#alpha-school",
+  "source": "https://www.the74million.org/article/leaders-linked-to-ai-powered-alpha-school-plan-expansion-using-education-tax-credits/"
+ },
+ {
+  "kind": "fact",
   "name": "Moody's Ratings",
   "text": "Outlook: Negative 2027 outlook for U.S. school districts, projecting a third straight year of costs outpacing revenues; Moody's and S&P Global also gave charter schools negative outlooks (Dec 2026)",
   "date": "2026-12",
