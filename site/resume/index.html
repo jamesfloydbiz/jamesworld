@@ -161,6 +161,11 @@
     .xp__high > div { padding: 0.7rem 1rem; }
     .xp__high h3 { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-60); margin-bottom: 0.2rem; }
     .xp__high p + p { margin-top: 0.25rem; }
+    .star__t { font-weight: 500; }
+    .star { display: grid; grid-template-columns: 5.6rem 1fr; gap: 0.15rem 0.9rem; margin: 0.2rem 0 0.6rem; }
+    .star dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-60); padding-top: 0.28rem; }
+    .star dd { margin: 0; }
+    @media (max-width: 520px) { .star { grid-template-columns: 1fr; } .star dd { margin-bottom: 0.35rem; } }
     .xp__about p { margin-bottom: 0.35rem; }
 
     /* Cmd+P prints a one-page version, not this page. The script at the
@@ -302,7 +307,7 @@
           <div class="border-section"><h3>Venture</h3><p>Chief of Staff at the world’s largest and most active angel group: a 23-person team facilitating <strong>$100M+/year</strong> into startups.</p></div>
           <div class="border-section"><h3>Operations</h3><p><strong>Chief of Staff</strong> at Keiretsu Forum and BetterWealth. Ran operations for events of up to <strong>1,200 guests</strong> with a <strong>team of 60</strong>.</p></div>
           <div class="border-section"><h3>Events</h3><p>Helped raise <strong>$200M+</strong> at fundraising galas and investor events. Ran private jet hangar parties with <strong>$1T+ AUM</strong> in the room.</p></div>
-          <div class="border-section"><h3>Growth</h3><p>BetterWealth site: bottom 30% globally to <strong>top 1%</strong> technically, <strong>tripled</strong> customer visits, Google rank <strong>57 to 21</strong> in 2 months.</p><p>Automated content production with AI agents: <strong>100k+</strong> views and <strong>30 hrs/week</strong> saved.</p></div>
+          <div class="border-section"><h3>Growth</h3><p class="star__t">BetterWealth site</p><dl class="star"><dt>Situation</dt><dd>The BetterWealth site did not match our brand, was at the 27th percentile of technical health, was missing tracking of CTA buttons, and had little CRO.</dd><dt>Task</dt><dd>Build a completely new site, and build out SEO/AEO.</dd><dt>Action</dt><dd>Learned Webflow and technical SEO. Hired experts to work alongside and learn from fractionally.</dd><dt>Result</dt><dd>Bottom 30% globally to <strong>top 1%</strong> technically, <strong>tripled</strong> customer visits, Google rank <strong>57 to 21</strong> in 2 months.</dd></dl><p>Automated content production with AI agents: <strong>100k+</strong> views and <strong>30 hrs/week</strong> saved.</p></div>
           <div class="border-section"><h3>Sales</h3><p>Led the nation in sales, broke sales records, and earned <strong>MVP</strong> at Royal Management.</p></div>
         </div>
       </section>
