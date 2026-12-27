@@ -165,3 +165,11 @@ dialog { background: #0b0b0b; color: var(--fg); border-color: rgba(245,244,240,.
   .v2glass, .v2hub li b, .v2social a { transition: none; }
 }
 @media print { .v2bar, .v2foot, .v2ask { display: none !important; } }
+
+/* Liquid glass call-to-action, matching the Ask AI pill. */
+.v2glassbtn { display: inline-flex; align-items: center; height: 42px; padding: 0 1.3rem; border-radius: 999px; font: 13px var(--type); letter-spacing: .04em;
+  color: var(--paper) !important; text-decoration: none !important; background: rgba(20,20,19,.62); border: 1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 22px rgba(0,0,0,.4); transition: background .25s ease, transform .25s ease, border-color .25s ease; }
+.v2glassbtn:hover { background: rgba(48,48,45,.78); border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+.v2glassbtn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
