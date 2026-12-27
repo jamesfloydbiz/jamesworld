@@ -117,7 +117,8 @@ dialog { background: #0b0b0b; color: var(--fg); border-color: rgba(245,244,240,.
 .v2ask.is-open .v2ask__bar { pointer-events: auto; }
 .v2ask.is-open .v2ask__field { clip-path: inset(0 0 round 999px); opacity: 1; }
 .v2ask__field input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: var(--paper); font: 14px var(--type) !important; }
-.v2ask__field input::placeholder { color: var(--p40); }
+.v2ask__field input::placeholder { color: var(--paper); opacity: .32; }
+.v2ask__field input { caret-color: var(--paper); }
 .v2ask__field button { all: unset; cursor: pointer; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink); background: var(--paper); transition: transform .2s ease; }
 .v2ask__field button:hover { transform: scale(1.06); }
 .v2ask__field button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
