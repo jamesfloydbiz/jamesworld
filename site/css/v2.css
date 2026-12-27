@@ -177,3 +177,7 @@ dialog { background: #0b0b0b; color: var(--fg); border-color: rgba(245,244,240,.
 /* References: the context line under each quote, brighter and a touch bigger, labeled. */
 .ref-card__context { color: var(--p60) !important; font-size: .8rem !important; }
 .ref-card__context::before { content: "Context: "; font-style: normal; }
+
+/* Hub pages (Work, World): the list fills exactly one screen, so the footer sits just below the fold. */
+main.v2hub, .v2work main.page { min-height: calc(100vh - var(--v2bar-h, 67px) + 12px); min-height: calc(100svh - var(--v2bar-h, 67px) + 12px); box-sizing: border-box; }
+main.v2hub ~ .v2foot, .v2work main.page ~ .v2foot { margin-top: 0; }
