@@ -107,6 +107,14 @@
     }
   }
 
+  // Hub pages size themselves to one screen; tell the CSS how tall the header bar really is.
+  function barHeight() {
+    var main = document.querySelector('main.v2hub, .v2work main.page'); if (!main) return;
+    document.documentElement.style.setProperty('--v2bar-h', main.offsetTop + 'px');
+  }
+  window.addEventListener('resize', barHeight);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barHeight); else barHeight();
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 }());
