@@ -139,16 +139,16 @@ dialog { background: #0b0b0b; color: var(--fg); border-color: rgba(245,244,240,.
 .v2tabs button:focus-visible { outline: 1px solid var(--paper); outline-offset: 4px; }
 
 /* ── Hub pages (Work, World) ─────────────────────────────────────────────── */
-.v2hub { padding: 10vh 5vw 0; max-width: 1100px; }
-.v2hub h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .95; font-weight: 700; }
-.v2hub ul { list-style: none; margin: 7vh 0 0; padding: 0; border-top: 1px solid var(--p15); }
-.v2hub li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--p15); color: var(--paper); text-decoration: none; }
-.v2hub li b { font-family: var(--hand) !important; font-weight: 400; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.1; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.v2hub { padding: 88px 5vw 0; max-width: 1100px; }
+.v2hub h1 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: .95; font-weight: 700; margin: 0; }
+.v2hub ul { list-style: none; margin: 4vh 0 0; padding: 0; border-top: 1px solid var(--p15); }
+.v2hub li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: clamp(.7rem, 1.6vh, 1.1rem) 0; border-bottom: 1px solid var(--p15); color: var(--paper); text-decoration: none; }
+.v2hub li b { font-family: var(--hand) !important; font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.1; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .v2hub li span { color: var(--p40); font-size: .85rem; white-space: nowrap; }
 .v2hub li a:hover b, .v2hub li a:focus-visible b { transform: translateX(10px); }
 .v2hub li a:focus-visible { outline: none; }
-.v2hub--inline { padding: 0; max-width: none; margin: 0 0 4rem; }
-.v2hub--inline ul { margin-top: 2.2rem; }
+.v2hub--inline { padding: 0; max-width: none; margin: 0 0 2.2rem; }
+.v2hub--inline ul { margin-top: 3vh; }
 
 /* ── Phones ──────────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {
