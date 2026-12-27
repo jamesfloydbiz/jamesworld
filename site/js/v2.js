@@ -70,7 +70,12 @@
         perplexity: { url: 'https://www.perplexity.ai/search/new?q=', make: function (q) {
           return (q ? q + ' (about James Floyd, jamesfloyds.world)\n\n' : '') +
             'James Floyd (jamesfloyds.world): ' + FACTS + ' Using his own site first \u2014 ' + PAGES + ' \u2014 ' +
-            (q ? 'answer the question above, then ' : '') + 'summarize who he is, his track record, the organizations he has worked with, and what his references say. Cite every source.'; } }
+            (q ? 'answer the question above, then ' : '') + 'summarize who he is, his track record, the organizations he has worked with, and what his references say. Cite every source.'; } },
+        grok: { url: 'https://grok.com/?q=', make: function (q) {
+          return (q ? 'My question about James Floyd: ' + q + '\n\n' : '') +
+            'Read ' + S + '/ \u2014 especially ' + PAGES + ' \u2014 and search X for his posts (@jamesfloydswrld). Context: ' + FACTS + '\n\n' +
+            (q ? 'Answer my question first, from his site. Then give' : 'Give') +
+            ' me a straight, no-fluff rundown: who he is, what he has actually built and run, who he has worked with, and what his references say. Cite where each point comes from and say when something isn\'t on his site.'; } }
       };
       var btn = ask.querySelector('.v2ask__btn'), bar = ask.querySelector('.v2ask__bar'), input = bar.querySelector('input');
       var radios = [].slice.call(bar.querySelectorAll('[role=radio]'));
