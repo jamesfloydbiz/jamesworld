@@ -32,19 +32,65 @@
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://jamesfloyds.world/#james",
-    "name": "James Floyd",
-    "url": "https://jamesfloyds.world/",
-    "sameAs": [
-      "https://www.linkedin.com/in/jamesfloydl/",
-      "https://jamesfloyd.substack.com"
-    ],
-    "jobTitle": "Making kids better than their parents",
-    "description": "Born in Yolo County, now in New York. I'm spending my life helping kids create more than they consume — re-learning learning, and building the tools to do it."
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jamesfloyds.world/#james",
+      "name": "James Floyd",
+      "url": "https://jamesfloyds.world/",
+      "sameAs": [
+        "https://www.linkedin.com/in/jamesfloydl/",
+        "https://jamesfloyd.substack.com",
+        "https://x.com/jamesfloydswrld",
+        "https://www.instagram.com/jamesfloydsworld/",
+        "https://www.youtube.com/@jamesfloydsworld"
+      ],
+      "jobTitle": "Making kids better than their parents",
+      "description": "Born in Yolo County, now in New York. I'm spending my life helping kids create more than they consume — re-learning learning, and building the tools to do it.",
+      "image": "https://jamesfloyds.world/images/og-image.png",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "New York, NY"
+      },
+      "birthPlace": {
+        "@type": "Place",
+        "name": "Yolo County, California"
+      },
+      "knowsAbout": [
+        "Education",
+        "Event operations",
+        "Chief of Staff",
+        "Angel investing",
+        "AI automation",
+        "Sales leadership",
+        "Photography",
+        "Poetry"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jamesfloyds.world/#website",
+      "url": "https://jamesfloyds.world/",
+      "name": "James Floyd's World",
+      "author": {
+        "@id": "https://jamesfloyds.world/#james"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "url": "https://jamesfloyds.world/",
+      "mainEntity": {
+        "@id": "https://jamesfloyds.world/#james"
+      },
+      "isPartOf": {
+        "@id": "https://jamesfloyds.world/#website"
+      }
+    }
+  ]
+}
   </script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyAlt } from './image-alt.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const JSON_PATH = resolve(__dirname, '..', 'public', 'data', 'linkedin-posts.json');
@@ -156,7 +157,7 @@ function bake() {
         .replace(/data-curated-count="\d+"/, `data-curated-count="${curated}"`)
     );
 
-  writeFileSync(HTML_PATH, updated);
+  writeFileSync(HTML_PATH, applyAlt(updated));
   console.log(`✓ baked ${posts.length} LinkedIn posts (${curated} curated) → site/writing/index.html`);
 }
 
