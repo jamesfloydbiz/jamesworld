@@ -110,6 +110,8 @@
 .v2hub li span { color: var(--p40); font-size: .85rem; white-space: nowrap; }
 .v2hub li a:hover b, .v2hub li a:focus-visible b { transform: translateX(10px); }
 .v2hub li a:focus-visible { outline: none; }
+.v2hub--inline { padding: 0; max-width: none; margin: 0 0 4rem; }
+.v2hub--inline ul { margin-top: 2.2rem; }
 
 /* ── Phones ──────────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {

@@ -16,7 +16,7 @@ index.html work/index.html world/index.html
 writing/index.html
 writing/rabbit-holes/*/index.html writing/updates/*/index.html
 resume/index.html portfolio/index.html portfolio/events/index.html
-projects/index.html projects/tech-builds/index.html references/index.html
+projects/tech-builds/index.html references/index.html
 education/index.html network/index.html content/index.html
 pictures/index.html photography/index.html sidequests/index.html events/index.html
 blueprints/index.html blueprints/books/index.html blueprints/mental-models/index.html

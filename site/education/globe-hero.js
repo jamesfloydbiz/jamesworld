@@ -18,7 +18,7 @@
   }
   var pins = G.pins.map(function (p) { var la = p[0] * D, lo = p[1] * D; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo), p[2], Math.random() * 6.28]; });
   // kind: 0 school, 1 tool, 2 study, 3 voice
-  var PIN = ['hsl(118 30% 62%)', 'hsl(28 60% 54%)', 'hsl(40 45% 72%)', 'hsl(12 40% 62%)'];   // schools, tools, studies, voices
+  var PIN = ['hsl(0 0% 62%)', 'hsl(0 0% 54%)', 'hsl(0 0% 72%)', 'hsl(0 0% 62%)'];   // schools, tools, studies, voices
 
   function size() {
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -36,12 +36,12 @@
 
     // atmosphere and body
     var g = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
-    g.addColorStop(0, 'hsl(28 45% 34% / 0.5)'); g.addColorStop(0.35, 'hsl(140 35% 18% / 0.22)'); g.addColorStop(1, 'hsl(140 35% 12% / 0)');
+    g.addColorStop(0, 'hsl(0 0% 34% / 0.5)'); g.addColorStop(0.35, 'hsl(0 0% 18% / 0.22)'); g.addColorStop(1, 'hsl(0 0% 12% / 0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 7); ctx.fill();
     var b = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.45, R * 0.1, cx, cy, R);
-    b.addColorStop(0, 'hsl(140 30% 10%)'); b.addColorStop(1, 'hsl(26 35% 3%)');
+    b.addColorStop(0, 'hsl(0 0% 10%)'); b.addColorStop(1, 'hsl(0 0% 3%)');
     ctx.fillStyle = b; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'hsl(30 45% 46% / 0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = 'hsl(0 0% 46% / 0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
 
     // land dots: rotate about the poles (lon), then tilt toward the viewer
     var ds = Math.max(1.2, R / 260);
