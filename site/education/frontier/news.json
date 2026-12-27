@@ -1,6 +1,87 @@
 [
  {
   "kind": "fact",
+  "name": "Full-Service Community Schools",
+  "text": "Court: Federal judge in D.C. vacated the Education Department's decisions ending 13 multi-year Full-Service Community Schools grants, worth $134M per plaintiffs, finding them arbitrary and capricious and its new funding priorities adopted without notice and comment (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://democracyforward.org/wp-content/uploads/2026/12/2026.12.23-DE-58-MEMORANDUM-OPINION-re-the-44-Part-1.pdf",
+  "source": "https://democracyforward.org/wp-content/uploads/2026/12/2026.12.23-DE-58-MEMORANDUM-OPINION-re-the-44-Part-1.pdf"
+ },
+ {
+  "kind": "fact",
+  "name": "Institute of Education Sciences",
+  "text": "Court: Federal judge in D.C. ruled for AEFP and IHEP, setting aside the Education Department's termination of IES longitudinal studies, its halt to restricted-use data applications and the end of IES peer review; an update is due in two months (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": true,
+  "href": "https://www.ihep.org/press/federal-court-rules-in-favor-of-ihep-in-lawsuit-over-cuts-to-education-research/",
+  "source": "https://www.ihep.org/press/federal-court-rules-in-favor-of-ihep-in-lawsuit-over-cuts-to-education-research/"
+ },
+ {
+  "kind": "fact",
+  "name": "Janison",
+  "text": "Acquisition: Agreed to an all-cash takeover by Volaris Education Australia, part of Constellation Software's Volaris Group, at 16 cents a share, about A$43.1M; implementation expected April 2027 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://smallcaps.com.au/article/janison-agrees-to-43-1m-all-cash-takeover-scheme-with-volaris",
+  "source": "https://smallcaps.com.au/article/janison-agrees-to-43-1m-all-cash-takeover-scheme-with-volaris"
+ },
+ {
+  "kind": "fact",
+  "name": "North Carolina Supreme Court",
+  "text": "Court: Ruled 4-2 in Richmond County Board of Education v. Briner that courts cannot order payments from the state treasury without a legislative appropriation, expressly disavowing the reasoning of the 2022 Leandro decision (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.ednc.org/the-new-year-will-begin-with-many-questions-about-this-leandro-related-n-c-supreme-court-opinion/",
+  "source": "https://www.ednc.org/the-new-year-will-begin-with-many-questions-about-this-leandro-related-n-c-supreme-court-opinion/"
+ },
+ {
+  "kind": "fact",
+  "name": "New York City Public Schools",
+  "text": "Budget: Mid-year cuts at more than 900 schools that enrolled fewer students than projected, with $108M moved to more than 600 schools that enrolled more; each clawback capped at $188,000 or 5% of a school's budget (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/newyork/2026/12/18/mamdani-cuts-nyc-school-budgets-as-enrollment-declines/",
+  "source": "https://www.chalkbeat.org/newyork/2026/12/18/mamdani-cuts-nyc-school-budgets-as-enrollment-declines/"
+ },
+ {
+  "kind": "fact",
+  "name": "Scholastic",
+  "text": "Acquisition: Completed its purchase of Cottage Door Press, an early childhood book publisher, for about $69.9M (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.sec.gov/Archives/edgar/data/0000866729/000119312526503438/d207526d8k.htm",
+  "source": "https://www.sec.gov/Archives/edgar/data/0000866729/000119312526503438/d207526d8k.htm"
+ },
+ {
+  "kind": "fact",
+  "name": "Malaysia",
+  "text": "Policy: Parliament passed the Education (Amendment) Bill 2026 letting children start Year One at six, voluntary in 2027 and 2028 with a mandatory start proposed for 2029; 73,000 children registered for 2027 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.malaymail.com/news/malaysia/2026/12/26/year-one-at-six-bullying-fears-and-spm-leaks-shape-malaysias-education-story-in-2026/248460",
+  "source": "https://www.malaymail.com/news/malaysia/2026/12/26/year-one-at-six-bullying-fears-and-spm-leaks-shape-malaysias-education-story-in-2026/248460"
+ },
+ {
+  "kind": "fact",
+  "name": "Evanston/Skokie School District 65",
+  "text": "Closures: Board approved on Dec. 14 closing two elementary schools in 2027-28 as part of a $20M cost-cutting plan; enrollment projected to fall from 5,630 to 5,105 by 2030-31 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/",
+  "source": "https://www.k12dive.com/news/school-closures-roundup-4-more-districts-plan-to-shutter-buildings/886644/"
+ },
+ {
+  "kind": "study",
+  "name": "Study",
+  "text": "Campos, Chyn, Lee & Singleton (2026), NBER Working Paper 36146",
+  "date": "2026",
+  "self_reported": false,
+  "href": "https://www.nber.org/papers/w36146",
+  "source": "https://www.nber.org/papers/w36146"
+ },
+ {
+  "kind": "fact",
   "name": "Portland Public Schools",
   "text": "Closures: Board approved on Dec. 16 closing and consolidating nine elementary schools in 2027-28 and 2028-29, half of the 18 proposed; enrollment fell by 6,086 since 2018-19 to almost 43,500, with a $65M deficit (Dec 2026)",
   "date": "2026-12",
