@@ -20,6 +20,13 @@
 
 /* ── Theme over the old pages (screen only, so print stays as each page set it) ── */
 @media screen {
+/* Résumé PDF buttons had a hardcoded white fill. */
+.resume-print { background: transparent !important; }
+/* Browser-default white: pop-ups (Work's data windows, the photo viewer) and the events portfolio's media toggles. */
+dialog { background: #0b0b0b; color: var(--fg); border-color: rgba(245,244,240,.14); }
+.ep-media > summary { background: rgba(245,244,240,.05) !important; }
+.ep-media > summary:hover { background: rgba(245,244,240,.1) !important; }
+
   :root {
     --bg: #0b0b0b; --fg: #f5f4f0;
     /* Some pages (the resume) redefine the text-opacity scale for a light page; put it back to light-on-black. */
