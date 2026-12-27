@@ -13,6 +13,7 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyAlt } from './image-alt.mjs';
 import { UPDATE_PAGES, updatePath } from './updates.config.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -306,7 +307,7 @@ function bakeWritingPage(posts) {
     `<ul class="post-list" id="post-list" data-post-count="${posts.length}">`
   );
 
-  writeFileSync(WRITING_HTML, updated);
+  writeFileSync(WRITING_HTML, applyAlt(updated));
   console.log(`✓ baked ${posts.length} posts → site/writing/index.html`);
 }
 
