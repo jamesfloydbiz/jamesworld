@@ -51,7 +51,7 @@
         'galas with the Seattle Seahawks, Sounders and Climate Pledge Arena, top sales at Royal Management, The Sonder Series (125 interviews).';
       var PAGES = S + '/resume/ and ' + S + '/references/';
       // Every prompt asks for a short answer: a few lines a person will actually read.
-      var SHORT = 'Keep it under 100 words: two sentences, then up to three short bullets. No headers, no preamble.';
+      var SHORT = 'Keep it to two short paragraphs at most. No headers, no bullets, no preamble.';
       var AIS = {
         chatgpt: { url: 'https://chatgpt.com/?q=', make: function (q) {
           return (q ? 'About James Floyd: ' + q + '\n\n' : 'Who is James Floyd?\n\n') +
@@ -61,7 +61,7 @@
         google: { url: 'https://www.google.com/search?udm=50&q=', make: function (q) {
           return (q ? q + ' (James Floyd, jamesfloyds.world)' : 'Who is James Floyd of jamesfloyds.world?') +
             ' New York operator in education; ex-Chief of Staff at Keiretsu Forum and BetterWealth; ran Jets and Capital hangar events and the Outliers Summit. ' +
-            'Use jamesfloyds.world/resume/ and /references/. Answer in 3 short bullets.'; } },
+            'Use jamesfloyds.world/resume/ and /references/. Answer in two short paragraphs at most.'; } },
         claude: { url: 'https://claude.ai/new?q=', make: function (q) {
           return 'Use web search to read ' + S + '/, especially ' + PAGES + '.\n\n<context>' + FACTS + '</context>\n\n' +
             (q ? '<question>' + q + '</question>\n\nAnswer only the question. ' : 'Tell me who James is: what he has done, for whom, and what his references say. ') +
