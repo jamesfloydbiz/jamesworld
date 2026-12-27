@@ -25,13 +25,13 @@
 
   <style>
     /* /education only: broadcast look — black, chrome, a globe rising from the bottom, darker green + brown */
-    :root { --eg: hsl(140 40% 15%); --eg-glow: hsl(138 34% 26%); --eg-hi: hsl(125 22% 60%);
-            --eb: hsl(24 48% 18%); --eb-mid: hsl(26 45% 30%); --eb-hi: hsl(30 38% 56%); }
+    :root { --eg: hsl(0 0% 15%); --eg-glow: hsl(0 0% 26%); --eg-hi: hsl(0 0% 60%);
+            --eb: hsl(0 0% 18%); --eb-mid: hsl(0 0% 30%); --eb-hi: hsl(0 0% 56%); }
     html { scroll-behavior: smooth; } body { background: #000; }
     #dashboards { scroll-margin-top: 64px; }
     .ed-hero { position: relative; overflow: hidden; margin: calc(-1 * var(--nav-h, 48px)) 0 0; padding: calc(var(--nav-h, 48px) + 40px) 0 0;
       min-height: min(92vh, 860px); display: flex; flex-direction: column; isolation: isolate;
-      background: radial-gradient(120% 70% at 50% 108%, hsl(24 45% 13% / .95) 0%, hsl(140 38% 7% / .92) 36%, #000 72%); }
+      background: radial-gradient(120% 70% at 50% 108%, hsl(0 0% 13% / .95) 0%, hsl(0 0% 7% / .92) 36%, #000 72%); }
     .ed-hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: repeating-linear-gradient(to bottom, hsl(0 0% 0% / .0) 0 3px, hsl(0 0% 0% / .35) 3px 4px); mix-blend-mode: multiply; }
     #globe { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 1; cursor: grab; touch-action: pan-y; }
@@ -44,12 +44,12 @@
     .ed-title { font-family: 'Michroma', 'Playfair Display', sans-serif; font-weight: 400; font-size: clamp(1.9rem, 7.6vw, 6.4rem); line-height: .95;
       letter-spacing: -.02em; margin: 0; text-transform: uppercase;
       background: linear-gradient(180deg, #fff 0%, #e9eef2 38%, #8e9aa6 52%, #dfe6ec 66%, #6f7c88 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 2px 0 hsl(0 0% 0% / .6)) drop-shadow(0 0 24px hsl(28 45% 35% / .3)); }
+      filter: drop-shadow(0 2px 0 hsl(0 0% 0% / .6)) drop-shadow(0 0 24px hsl(0 0% 35% / .3)); }
     .ed-sub { font-family: 'Michroma', sans-serif; font-size: clamp(.8rem, 2.2vw, 1.15rem); letter-spacing: .08em; text-transform: uppercase; color: #fff; margin: 14px 0 0; }
     .ed-lede { font-family: 'Lora', Georgia, serif; font-size: 1.02rem; line-height: 1.7; color: hsl(0 0% 100% / .72); margin: 18px 0 0; max-width: 56ch; }
     .ed-hero__cta { display: inline-block; margin-top: 24px; font-family: 'Michroma', sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-      color: #f3ece2; text-decoration: none; padding: 14px 22px; border-radius: 6px; border: 1px solid hsl(28 40% 42% / .8);
-      background: linear-gradient(180deg, var(--eg-glow) 0%, var(--eg) 100%); box-shadow: 0 0 24px hsl(140 40% 14% / .5), inset 0 1px 0 hsl(40 40% 90% / .18); }
+      color: #f2f1ee; text-decoration: none; padding: 14px 22px; border-radius: 6px; border: 1px solid hsl(0 0% 42% / .8);
+      background: linear-gradient(180deg, var(--eg-glow) 0%, var(--eg) 100%); box-shadow: 0 0 24px hsl(0 0% 14% / .5), inset 0 1px 0 hsl(0 0% 90% / .18); }
     .ed-hero__cta:hover { filter: brightness(1.15); }
     .ed-hero__spacer { flex: 1; min-height: 34vh; }
 
@@ -63,10 +63,10 @@
     @media (max-width: 640px) { .ed-note, .ed-credit { font-size: .52rem; right: 16px; } .ed-credit { bottom: 92px; right: auto; left: 16px; } }
 
     /* ticker */
-    .ed-ticker { position: relative; z-index: 4; display: flex; align-items: stretch; border-top: 1px solid hsl(138 30% 28% / .6);
-      border-bottom: 1px solid hsl(26 45% 30% / .7); background: linear-gradient(180deg, hsl(26 30% 7% / .94), hsl(140 25% 3% / .97)); }
+    .ed-ticker { position: relative; z-index: 4; display: flex; align-items: stretch; border-top: 1px solid hsl(0 0% 28% / .6);
+      border-bottom: 1px solid hsl(0 0% 30% / .7); background: linear-gradient(180deg, hsl(0 0% 7% / .94), hsl(0 0% 3% / .97)); }
     .ed-ticker__tag { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-family: 'Michroma', sans-serif; font-size: .66rem;
-      letter-spacing: .12em; color: #f3ece2; background: linear-gradient(180deg, var(--eb-mid), var(--eb)); }
+      letter-spacing: .12em; color: #f2f1ee; background: linear-gradient(180deg, var(--eb-mid), var(--eb)); }
     .ed-ticker__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--eb-hi); animation: pulse 1.4s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: .25; } }
     .ed-ticker__vp { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
@@ -85,9 +85,9 @@
     .ed-shell { max-width: 1100px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 32px) 0; }
     .ed-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .ed-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 10px; text-decoration: none; color: inherit;
-      background: linear-gradient(180deg, hsl(28 14% 9%), hsl(30 12% 4%)); border: 1px solid hsl(30 30% 60% / .14);
+      background: linear-gradient(180deg, hsl(0 0% 9%), hsl(0 0% 4%)); border: 1px solid hsl(0 0% 60% / .14);
       box-shadow: inset 0 1px 0 hsl(0 0% 100% / .08); transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .ed-card:hover, .ed-card:focus-visible { border-color: hsl(28 40% 40% / .7); box-shadow: 0 0 0 1px hsl(28 40% 40% / .25), 0 0 30px hsl(140 40% 14% / .45), inset 0 1px 0 hsl(0 0% 100% / .1); transform: translateY(-2px); }
+    .ed-card:hover, .ed-card:focus-visible { border-color: hsl(0 0% 40% / .7); box-shadow: 0 0 0 1px hsl(0 0% 40% / .25), 0 0 30px hsl(0 0% 14% / .45), inset 0 1px 0 hsl(0 0% 100% / .1); transform: translateY(-2px); }
     .ed-card:focus-visible { outline: 1px solid var(--eg-hi); outline-offset: 3px; }
     .ed-card__kicker { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--eb-hi); }
     .ed-card__title { font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 1.12rem; line-height: 1.3; margin: 0; color: #fff; text-transform: uppercase; letter-spacing: .02em; }
@@ -96,7 +96,7 @@
       color: hsl(0 0% 100% / .46); font-variant-numeric: tabular-nums; }
     .ed-card__facts b { color: var(--eg-hi); font-weight: 400; }
     .ed-card__cta { margin-top: auto; padding-top: 8px; font-family: 'Michroma', sans-serif; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--eg-hi); }
-    .ed-foot { margin: 48px 0 64px; padding-top: 22px; border-top: 1px solid hsl(26 40% 30% / .5); font-family: var(--font-mono); font-size: .74rem; line-height: 1.7; color: hsl(0 0% 100% / .46); }
+    .ed-foot { margin: 48px 0 64px; padding-top: 22px; border-top: 1px solid hsl(0 0% 30% / .5); font-family: var(--font-mono); font-size: .74rem; line-height: 1.7; color: hsl(0 0% 100% / .46); }
     .ed-foot a { color: var(--eg-hi); text-decoration: none; } .ed-foot a:hover { color: #fff; }
     @media (max-width: 640px) { .ed-hero { min-height: 88vh; } .ed-hero__spacer { min-height: 40vh; } }
   </style>
@@ -119,8 +119,29 @@
     "description": "Interactive dashboards on how education actually performs \u2014 built from official data, sourced line by line."
   }
   </script>
+<!-- v2:head --><link rel="stylesheet" href="/css/v2.css"><!-- /v2:head -->
 </head>
 <body>
+<!-- v2:bar -->
+<header class="v2bar">
+  <a class="v2bar__logo" href="/" aria-label="James Floyd, home"><img src="/brand/monogram-paper.svg" alt="JF" width="32" height="32"></a>
+  <nav class="v2bar__menu" aria-label="Main">
+    <span class="v2glass" aria-hidden="true"></span>
+    <a href="/#letter">Why</a>
+    <a href="/writing/">Writing</a>
+    <a href="/work/">Work</a>
+    <a href="/world/">World</a>
+  </nav>
+  <div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div>
+</header>
+<!-- /v2:bar -->
 
   <header class="site-header anim-slide-dn">
     <a href="/" class="site-header__logo" aria-label="Return to home"><img src="/logo.svg" alt="JF"></a>
@@ -132,7 +153,7 @@
       <li class="site-nav__item"><a href="/sonder/" class="site-nav__link">Sonder Series</a></li>
       <li class="site-nav__item"><a href="/portfolio/" class="site-nav__link">Portfolio</a></li>
       <li class="site-nav__item" data-has-sub>
-        <a href="/projects/" class="site-nav__link">Projects</a>
+        <a href="/work/" class="site-nav__link">Projects</a>
         <div class="site-nav__sub">
           <a href="/portfolio/" class="site-nav__sub-link">Portfolio</a>
           <a href="/resume/" class="site-nav__sub-link">Resume</a>
@@ -146,7 +167,7 @@
         <div class="site-nav__sub">
           <a href="/writing/" class="site-nav__sub-link">Writing</a>
           <a href="/poems/" class="site-nav__sub-link">Poems</a>
-          <a href="/photography/" class="site-nav__sub-link">Photography</a>
+          <a href="/pictures/" class="site-nav__sub-link">Photography</a>
           <a href="/pictures/" class="site-nav__sub-link">Memories</a>
         </div>
       </li>
@@ -161,7 +182,7 @@
     <section class="ed-hero" aria-label="Education dashboards">
       <canvas id="globe" aria-hidden="true"></canvas>
       <div class="ed-hero__in anim-fade-up" style="animation-delay:0.2s">
-        <a href="/projects/" class="ed-back">← Back to Projects</a>
+        <a href="/work/" class="ed-back">← Back to Projects</a>
         <span class="ed-eyebrow">Dashboards</span>
         <h1 class="ed-title">Education</h1>
         <p class="ed-sub">James' Education Dashboards</p>
@@ -285,5 +306,40 @@ Updated twice a week · Last update Dec 23, 2026
       document.head.appendChild(gc);
     }
   </script>
+<!-- v2:foot -->
+<footer class="v2foot">
+  <form class="v2sub" action="https://jamesfloyd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    <label for="v2email">Stay updated with James things</label>
+    <div class="v2sub__row">
+      <input id="v2email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+  <div class="v2foot__row"><span>jamesfloyds.world</span><span>&copy; 2026</span><div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div></div>
+</footer>
+<div class="v2ask">
+  <form class="v2ask__bar" id="v2ask-bar" autocomplete="off">
+    <div class="v2ask__ais" role="radiogroup" aria-label="Ask with">
+      <button type="button" role="radio" style="--i:0" data-ai="chatgpt" aria-checked="true">ChatGPT</button>
+      <button type="button" role="radio" style="--i:1" data-ai="google" aria-checked="false">Google AI</button>
+      <button type="button" role="radio" style="--i:2" data-ai="claude" aria-checked="false">Claude</button>
+      <button type="button" role="radio" style="--i:3" data-ai="perplexity" aria-checked="false">Perplexity</button>
+    </div>
+    <div class="v2ask__field">
+      <input type="text" name="q" aria-label="Your question about James" placeholder="Ask anything about James" maxlength="300">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
+</div>
+<script src="/js/v2.js" defer></script>
+<!-- /v2:foot -->
 </body>
 </html>

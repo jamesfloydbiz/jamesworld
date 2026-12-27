@@ -374,8 +374,29 @@
       .rh-section__date { display: block; margin-left: 0; margin-top: 4px; }
     }
   </style>
+<!-- v2:head --><link rel="stylesheet" href="/css/v2.css"><!-- /v2:head -->
 </head>
 <body>
+<!-- v2:bar -->
+<header class="v2bar">
+  <a class="v2bar__logo" href="/" aria-label="James Floyd, home"><img src="/brand/monogram-paper.svg" alt="JF" width="32" height="32"></a>
+  <nav class="v2bar__menu" aria-label="Main">
+    <span class="v2glass" aria-hidden="true"></span>
+    <a href="/#letter">Why</a>
+    <a href="/writing/">Writing</a>
+    <a href="/work/">Work</a>
+    <a href="/world/">World</a>
+  </nav>
+  <div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div>
+</header>
+<!-- /v2:bar -->
 
   <header class="site-header anim-slide-dn">
     <a href="/" class="site-header__logo" aria-label="Return to home"><img src="/logo.svg" alt="JF"></a>
@@ -387,7 +408,7 @@
       <li class="site-nav__item"><a href="/sonder/" class="site-nav__link">Sonder Series</a></li>
       <li class="site-nav__item"><a href="/portfolio/" class="site-nav__link">Portfolio</a></li>
       <li class="site-nav__item" data-has-sub>
-        <a href="/projects/" class="site-nav__link">Projects</a>
+        <a href="/work/" class="site-nav__link">Projects</a>
         <div class="site-nav__sub">
           <a href="/portfolio/" class="site-nav__sub-link">Portfolio</a>
           <a href="/resume/" class="site-nav__sub-link">Resume</a>
@@ -399,7 +420,7 @@
         <div class="site-nav__sub">
           <a href="/writing/" class="site-nav__sub-link">Writing</a>
           <a href="/poems/" class="site-nav__sub-link">Poems</a>
-          <a href="/photography/" class="site-nav__sub-link">Photography</a>
+          <a href="/pictures/" class="site-nav__sub-link">Photography</a>
           <a href="/pictures/" class="site-nav__sub-link">Memories</a>
         </div>
       </li>
@@ -699,5 +720,40 @@
       document.head.appendChild(gc);
     }
   </script>
+<!-- v2:foot -->
+<footer class="v2foot">
+  <form class="v2sub" action="https://jamesfloyd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    <label for="v2email">Stay updated with James things</label>
+    <div class="v2sub__row">
+      <input id="v2email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+  <div class="v2foot__row"><span>jamesfloyds.world</span><span>&copy; 2026</span><div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div></div>
+</footer>
+<div class="v2ask">
+  <form class="v2ask__bar" id="v2ask-bar" autocomplete="off">
+    <div class="v2ask__ais" role="radiogroup" aria-label="Ask with">
+      <button type="button" role="radio" style="--i:0" data-ai="chatgpt" aria-checked="true">ChatGPT</button>
+      <button type="button" role="radio" style="--i:1" data-ai="google" aria-checked="false">Google AI</button>
+      <button type="button" role="radio" style="--i:2" data-ai="claude" aria-checked="false">Claude</button>
+      <button type="button" role="radio" style="--i:3" data-ai="perplexity" aria-checked="false">Perplexity</button>
+    </div>
+    <div class="v2ask__field">
+      <input type="text" name="q" aria-label="Your question about James" placeholder="Ask anything about James" maxlength="300">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
+</div>
+<script src="/js/v2.js" defer></script>
+<!-- /v2:foot -->
 </body>
 </html>

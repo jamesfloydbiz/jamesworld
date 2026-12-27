@@ -22,7 +22,6 @@ export const ROUTES = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/sonder', priority: 0.9, changefreq: 'weekly' },
   { path: '/sonder/report', priority: 0.7, changefreq: 'monthly' },
-  { path: '/projects', priority: 0.9, changefreq: 'weekly' },
   { path: '/sidequests', priority: 0.5, changefreq: 'monthly' },
   { path: '/portfolio', priority: 0.8, changefreq: 'monthly' },
   { path: '/portfolio/events', priority: 0.8, changefreq: 'monthly' },
@@ -68,7 +67,8 @@ export const ROUTES = [
   { path: '/blueprints/mental-models', priority: 0.6, changefreq: 'monthly' },
   { path: '/blueprints/books', priority: 0.6, changefreq: 'monthly' },
   { path: '/pictures', priority: 0.6, changefreq: 'monthly' },
-  { path: '/photography', priority: 0.7, changefreq: 'monthly' },
+  { path: '/work', priority: 0.8, changefreq: 'monthly' },
+  { path: '/world', priority: 0.8, changefreq: 'monthly' },
   { path: '/resume', priority: 0.7, changefreq: 'monthly' },
   { path: '/references', priority: 0.6, changefreq: 'monthly' },
 ];
