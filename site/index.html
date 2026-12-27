@@ -102,13 +102,14 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Screen one ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .hero__photo {
-  position: absolute; top: 0; right: 7vw; height: 100%; width: auto;
+  /* Centered, and 25% taller than the screen with the extra cut off the top (just windows), so the photo reads bigger. */
+  position: absolute; bottom: 0; left: 58%; height: 125%; width: auto;
   -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 12%, #000 34%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
   mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 12%, #000 34%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%);
-  opacity: 0; transform: scale(1.04); animation: photoIn 1.6s cubic-bezier(.2,.7,.2,1) .1s forwards;
+  opacity: 0; transform: translateX(-50%) scale(1.04); animation: photoIn 1.6s cubic-bezier(.2,.7,.2,1) .1s forwards;
 }
-@keyframes photoIn { to { opacity: 1; transform: scale(1); } }
+@keyframes photoIn { to { opacity: 1; transform: translateX(-50%) scale(1); } }
 
 .hero__name { position: absolute; left: 7vw; bottom: 14vh; max-width: 44vw; opacity: 0; transform: translateY(10px); animation: rise 1s ease .9s forwards; }
 .hero__name h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(3rem, 7.2vw, 7.5rem); line-height: .95; letter-spacing: .005em; }
@@ -163,7 +164,7 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
 
 /* ---------- Phones and tall windows: the photo fills the screen ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .hero__photo { right: auto; left: 50%; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
+  .hero__photo { right: auto; left: 50%; bottom: auto; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
     transform: translateX(-50%) scale(1.04); animation-name: photoInM;
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); }
   @keyframes photoInM { to { opacity: 1; transform: translateX(-50%) scale(1); } }
@@ -219,7 +220,7 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
       <p>Thank you for your curiosity.</p>
       <p>My name is James Floyd.</p>
       <p>I was born in Yolo County, California, but now I live in New York City.</p>
-      <p>When I left my hometown, I wandered for a while. In San Diego I broke sales records, in Asia and South America I taught English, in jet hangars around the country I threw parties, in Nashville I ran a wealth management firm, I even wrote some poetry and listened to every Founders podcast, but then I found my life&rsquo;s work.</p>
+      <p>When I left my hometown, I wandered for a while. I broke sales records, ran parties, and built companies, but then I found my life&rsquo;s work.</p>
       <p>Making kids better than their parents.</p>
       <p>Now, my obsession pours forth.</p>
       <p>But I still find time for living.</p>
