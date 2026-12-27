@@ -41,23 +41,20 @@
       }
     }
 
-    // Ask AI: opens a small menu of AI tools, each pre-asked about this site.
+    // Ask AI: hover (or tap) fans out four AI tools, each opening with the same prompt already typed.
     var ask = document.querySelector('.v2ask');
     if (ask) {
-      var btn = ask.querySelector('.v2ask__btn'), pop = ask.querySelector('.v2ask__pop');
-      var q = encodeURIComponent('Using jamesfloyds.world, tell me about James Floyd.');
-      pop.querySelectorAll('a[data-ai]').forEach(function (a) {
-        a.href = a.getAttribute('data-ai') + q;
-      });
-      var close = function () { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        pop.hidden = !pop.hidden;
-        btn.setAttribute('aria-expanded', String(!pop.hidden));
-        if (!pop.hidden) { var first = pop.querySelector('a'); if (first) first.focus(); }
-      });
-      document.addEventListener('click', function (e) { if (!ask.contains(e.target)) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
+      var btn = ask.querySelector('.v2ask__btn'), pop = ask.querySelector('.v2ask__pop'), t;
+      var q = encodeURIComponent(ask.getAttribute('data-prompt') || 'Tell me everything about James Floyd: https://jamesfloyds.world/');
+      pop.querySelectorAll('a[data-ai]').forEach(function (a) { a.href = a.getAttribute('data-ai') + q; });
+      var set = function (on) { clearTimeout(t); ask.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
+      ask.addEventListener('mouseenter', function () { set(true); });
+      ask.addEventListener('mouseleave', function () { t = setTimeout(function () { set(false); }, 220); });
+      ask.addEventListener('focusin', function () { set(true); });
+      ask.addEventListener('focusout', function (e) { if (!ask.contains(e.relatedTarget)) set(false); });
+      btn.addEventListener('click', function (e) { e.stopPropagation(); set(!ask.classList.contains('is-open')); });
+      document.addEventListener('click', function (e) { if (!ask.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ask.classList.contains('is-open')) { set(false); btn.focus(); } });
     }
   }
 

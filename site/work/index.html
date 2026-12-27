@@ -40,9 +40,32 @@
     "description": "Active and archived projects from James Floyd \u2014 Jets and Capital, AI builds, The Sonder Series, and more."
   }
   </script>
+<style id="work-v2">
+/* Work matches the World hub: one wide left column, big handwritten rows, no boxes. */
+@media screen {
+  .v2work .page { padding-top: 0; }
+  .v2work .page-content { max-width: 1100px !important; margin: 0 !important; padding: 10vh 5vw 0 !important; animation: none; opacity: 1; }
+  .v2work .page-title { font-size: clamp(3rem, 8vw, 6.5rem) !important; line-height: .95; font-weight: 700; text-transform: none; letter-spacing: 0; margin-bottom: 1.2rem; }
+  .v2work .page-subtitle { color: var(--p60); font-size: .9rem; max-width: 40rem; margin: 0; }
+  .v2work .v2hub--inline { margin-bottom: 0; }
+  .v2work .v2hub--inline ul { margin-top: 6vh; }
+  .v2work .grid-2 { display: block; margin: 0 0 5rem !important; border-top: 0; }
+  .v2work .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; row-gap: .55rem; align-items: baseline;
+    background: none !important; border: 0 !important; border-bottom: 1px solid var(--p15) !important; border-radius: 0 !important; box-shadow: none !important; padding: 1.5rem 0 !important; transform: none !important; }
+  .v2work .card > div:first-child { display: contents !important; }
+  .v2work .card h2 { grid-column: 1; font-family: var(--hand) !important; font-weight: 400; font-size: clamp(1.7rem, 3.6vw, 2.6rem) !important; letter-spacing: 0 !important; line-height: 1.1; margin: 0; }
+  .v2work .card .tag { grid-column: 2; grid-row: 1; justify-self: end; background: none; border: 0; padding: 0; color: var(--p40); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+  .v2work .card > :not(:first-child) { grid-column: 1 / -1; }
+  .v2work .card-body { color: var(--p60); max-width: 46rem; margin: 0 !important; font-size: .92rem; line-height: 1.7; }
+  .v2work .card .text-link, .v2work .card .btn-row { margin-top: .35rem; }
+  .v2work .section-heading { font-family: var(--type) !important; font-size: .78rem !important; letter-spacing: .14em; text-transform: uppercase; color: var(--p60); font-weight: 400; margin: 0 0 .4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--p15); }
+  .v2work .border-section { border: 0 !important; border-bottom: 1px solid var(--p15) !important; padding: 1.2rem 0 !important; background: none !important; }
+  .v2work .border-section h3 { font-family: var(--hand) !important; font-weight: 400; font-size: 1.6rem !important; }
+}
+</style>
 <!-- v2:head --><link rel="stylesheet" href="/css/v2.css"><!-- /v2:head -->
 </head>
-<body>
+<body class="v2work">
 <!-- v2:bar -->
 <header class="v2bar">
   <a class="v2bar__logo" href="/" aria-label="James Floyd, home"><img src="/brand/monogram-paper.svg" alt="JF" width="32" height="32"></a>
@@ -58,6 +81,7 @@
     <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
     <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
     <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
   </div>
 </header>
@@ -87,7 +111,7 @@
         <div class="site-nav__sub">
           <a href="/writing/" class="site-nav__sub-link">Writing</a>
           <a href="/writing/#poems" class="site-nav__sub-link">Poems</a>
-          <a href="/photography/" class="site-nav__sub-link">Photography</a>
+          <a href="/pictures/" class="site-nav__sub-link">Photography</a>
           <a href="/pictures/" class="site-nav__sub-link">Memories</a>
         </div>
       </li>
@@ -122,7 +146,7 @@
             <span class="tag">Active</span>
           </div>
           <p class="card-body" style="margin-bottom:1rem;">Gatherings, hullabaloos, and some serendipitous shenanigans. Helped raise $200M+ at fundraising galas and investor events.</p>
-          <a href="/events/" class="text-link" style="font-size:0.875rem;">See them all →</a>
+          <a href="/portfolio/events/" class="text-link" style="font-size:0.875rem;">See them all →</a>
         </article>
 
         <article class="card">
@@ -340,15 +364,16 @@
     <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
     <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
     <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
   </div></div>
 </footer>
 <div class="v2ask">
-  <div class="v2ask__pop" id="v2ask-pop" hidden>
-    <p>Ask an AI about James</p>
-    <a data-ai="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&#8599;</span></a>
-    <a data-ai="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&#8599;</span></a>
-    <a data-ai="https://www.perplexity.ai/search?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity <span aria-hidden="true">&#8599;</span></a>
+  <div class="v2ask__pop" id="v2ask-pop">
+    <a style="--i:3" data-ai="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&#8599;</span></a>
+    <a style="--i:2" data-ai="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/" target="_blank" rel="noopener">Google AI <span aria-hidden="true">&#8599;</span></a>
+    <a style="--i:1" data-ai="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&#8599;</span></a>
+    <a style="--i:0" data-ai="https://www.perplexity.ai/search/new?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity <span aria-hidden="true">&#8599;</span></a>
   </div>
   <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-pop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
 </div>
