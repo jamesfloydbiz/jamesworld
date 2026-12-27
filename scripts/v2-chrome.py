@@ -12,7 +12,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 PAGES = """
-index.html work/index.html projects/index.html world/index.html
+404.html index.html work/index.html projects/index.html world/index.html
 writing/index.html
 writing/rabbit-holes/*/index.html writing/updates/*/index.html
 resume/index.html portfolio/index.html portfolio/events/index.html
