@@ -305,6 +305,19 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
   </form>
   <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
 </div>
+  <script>
+  /* Header photo drifts a few pixels with the mouse (mouse only; off for reduced motion). */
+  (function () {
+    var img = document.querySelector('.hero__photo'), hero = document.querySelector('.hero');
+    if (!img || !hero || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    img.style.transition = 'translate 1.2s cubic-bezier(.2,.7,.2,1)';
+    hero.addEventListener('mousemove', function (e) {
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      img.style.translate = (-x * 14).toFixed(1) + 'px ' + (-y * 10).toFixed(1) + 'px';
+    });
+    hero.addEventListener('mouseleave', function () { img.style.translate = '0 0'; });
+  })();
+  </script>
 <script src="/js/v2.js" defer></script>
 <!-- /v2:foot -->
 </body>
