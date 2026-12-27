@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books — James Floyd</title>
+  <meta name="description" content="James Floyd's books, ranked S to C.">
+  <link rel="canonical" href="https://jamesfloyds.world/reading/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jamesfloyds.world/reading/">
+  <meta property="og:title" content="Books — James Floyd">
+  <meta property="og:description" content="James Floyd's books, ranked S to C.">
+  <meta property="og:image" content="https://jamesfloyds.world/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Books — James Floyd">
+  <meta name="twitter:description" content="James Floyd's books, ranked S to C.">
+  <meta name="twitter:image" content="https://jamesfloyds.world/images/og-image.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://jamesfloyds.world/reading/#webpage",
+    "url": "https://jamesfloyds.world/reading/",
+    "name": "Books \u2014 James Floyd",
+    "isPartOf": {
+      "@id": "https://jamesfloyds.world/#website"
+    },
+    "author": {
+      "@id": "https://jamesfloyds.world/#james"
+    },
+    "creator": {
+      "@id": "https://jamesfloyds.world/#james"
+    },
+    "description": "James Floyd's books, ranked S to C."
+  }
+  </script>
+  <style>
+    .bk { max-width: 1040px; }
+    .bk-count { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--fg-50); margin: -0.25rem 0 3.5rem; }
+    .bk-tier { margin-bottom: 4rem; }
+    .bk-h { display: flex; align-items: baseline; gap: 0.9rem; margin: 0 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--fg-20); }
+    .bk-h b { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 0.9; }
+    .bk-h span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--fg-45); text-transform: uppercase; }
+    .bk-tier--s .bk-h b { color: var(--green); }
+    .bk-tier--shelf .bk-h b { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 700; }
+
+    .bk-covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; }
+    .bk-cover { position: relative; aspect-ratio: 2 / 3; display: flex; flex-direction: column; padding: 0.9rem 0.85rem 0.85rem 1.35rem; border: 1px solid var(--fg-30); border-radius: 2px 6px 6px 2px; background: linear-gradient(90deg, var(--fg-12) 0 6px, var(--card-bg) 6px); transition: border-color .25s, transform .25s; }
+    .bk-cover::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: var(--fg-15); }
+    .bk-feat:hover .bk-cover { border-color: var(--green-70); transform: translateY(-3px); }
+    .bk-cover__n { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--green); }
+    .bk-cover__t { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; margin-top: auto; color: var(--fg-90); overflow-wrap: anywhere; }
+    .bk-cover__a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-50); margin-top: 0.6rem; min-height: 1em; }
+
+    .bk-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 2.75rem 3rem; }
+    .bk-feat { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+    .bk-feat .bk-cover { padding: 0.6rem 0.55rem 0.6rem 1.05rem; }
+    .bk-feat .bk-cover__n { font-size: 1.25rem; }
+    .bk-feat .bk-cover__t { font-size: 0.78rem; }
+    .bk-feat .bk-cover__a { font-size: 0.5rem; margin-top: 0.4rem; }
+    .bk-feat__body { display: flex; flex-direction: column; min-width: 0; }
+    .bk-feat__t { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; margin: 0; color: var(--fg-90); }
+    .bk-feat__n { display: none; }
+    .bk-feat__sub { font-family: var(--font-garamond); font-style: italic; font-size: 1.02rem; line-height: 1.3; color: var(--fg-60); margin-top: 0.3rem; }
+    .bk-feat__a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-50); margin-top: 0.55rem; min-height: 1em; }
+    .bk-feat__q { margin: 0.95rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--green-70); font-family: var(--font-garamond); font-size: 1.08rem; line-height: 1.45; color: var(--fg-80); }
+    .bk-feat__src { align-self: flex-start; margin-top: 0.7rem; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-45); text-decoration: none; border-bottom: 1px solid var(--fg-20); padding-bottom: 1px; }
+    .bk-feat__src:hover, .bk-feat__src:focus-visible { color: var(--green); border-color: var(--green-70); }
+    @media (max-width: 520px) {
+      .bk-feat { grid-template-columns: 1fr; }
+      .bk-feat .bk-cover { display: none; }
+      .bk-feat__n { display: inline; font-style: italic; color: var(--green); margin-right: 0.5rem; }
+    }
+
+    .bk-list { list-style: none; margin: 0; padding: 0; columns: 2 22rem; column-gap: 3rem; }
+    .bk-list li { break-inside: avoid; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--fg-12); }
+    .bk-n { grid-row: span 2; font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-45); text-align: right; padding-top: 0.2rem; }
+    .bk-t { font-family: var(--font-garamond); font-size: 1.15rem; line-height: 1.25; color: var(--fg-90); }
+    .bk-a { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-45); margin-top: 0.2rem; }
+    .bk-a:empty { display: none; }
+
+    .bk-shelf { list-style: none; margin: 0; padding: 0 0 0.75rem; display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; border-bottom: 2px solid var(--fg-30); }
+    .bk-spine { flex: none; width: 38px; border: 1px solid var(--fg-30); border-radius: 2px; display: flex; align-items: center; justify-content: center; padding: 0.6rem 0; }
+    .bk-spine:nth-child(3n+1) { height: 200px; width: 42px; }
+    .bk-spine:nth-child(3n+2) { height: 172px; width: 34px; }
+    .bk-spine:nth-child(3n)   { height: 186px; }
+    .bk-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
+    .bk-spine:hover { border-color: var(--fg-70); }
+    .bk-spine:hover span { color: var(--fg-90); }
+    @media (prefers-reduced-motion: reduce) { .bk-cover { transition: none; } .bk-feat:hover .bk-cover { transform: none; } }
+  </style>
+<!-- v2:head --><link rel="stylesheet" href="/css/v2.css"><!-- /v2:head -->
+</head>
+<body>
+<!-- v2:bar -->
+<header class="v2bar">
+  <a class="v2bar__logo" href="/" aria-label="James Floyd, home"><img src="/brand/monogram-paper.svg" alt="JF" width="32" height="32"></a>
+  <nav class="v2bar__menu" aria-label="Main">
+    <span class="v2glass" aria-hidden="true"></span>
+    <a href="/#letter">Why</a>
+    <a href="/writing/">Writing</a>
+    <a href="/work/">Work</a>
+    <a href="/world/">World</a>
+  </nav>
+  <div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div>
+</header>
+<!-- /v2:bar -->
+
+
+  <header class="site-header anim-slide-dn">
+    <a href="/" class="site-header__logo" aria-label="Return to home"><img src="/logo.svg" alt="JF"></a>
+    <button class="site-header__menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </header>
+
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <ul class="site-nav__list">
+      <li class="site-nav__item"><a href="/sonder/" class="site-nav__link">Sonder Series</a></li>
+      <li class="site-nav__item"><a href="/portfolio/" class="site-nav__link">Portfolio</a></li>
+      <li class="site-nav__item" data-has-sub>
+        <a href="/work/" class="site-nav__link">Projects</a>
+        <div class="site-nav__sub">
+          <a href="/portfolio/" class="site-nav__sub-link">Portfolio</a>
+          <a href="/resume/" class="site-nav__sub-link">Resume</a>
+          <a href="/references/" class="site-nav__sub-link">References</a>
+          <a href="/projects/tech-builds/" class="site-nav__sub-link">Tech Builds</a>
+          <a href="/education/" class="site-nav__sub-link">Education Dashboards</a>
+        </div>
+      </li>
+      <li class="site-nav__item" data-has-sub>
+        <a href="/content/" class="site-nav__link">Content</a>
+        <div class="site-nav__sub">
+          <a href="/writing/" class="site-nav__sub-link">Writing</a>
+          <a href="/writing/#poems" class="site-nav__sub-link">Poems</a>
+          <a href="/pictures/" class="site-nav__sub-link">Photography</a>
+          <a href="/pictures/" class="site-nav__sub-link">Memories</a>
+        </div>
+      </li>
+      <li class="site-nav__item"><a href="/network/" class="site-nav__link">Network</a></li>
+      <li class="site-nav__item"><a href="/blueprints/" class="site-nav__link">Blueprints</a></li>
+      <li class="site-nav__item" style="margin-top:24px;"><a href="/" class="site-nav__back">Back to Gallery</a></li>
+    </ul>
+    <button class="site-nav__close" id="nav-close">Close</button>
+  </nav>
+
+  <main class="page">
+    <div class="page-content bk anim-fade-up" style="animation-delay:0.4s">
+
+      <h1 class="page-title">Books</h1>
+      <p class="bk-count">86 read &middot; 15 on the shelf</p>
+
+      <section class="bk-tier bk-tier--s">
+        <h2 class="bk-h"><b>S</b><span>16 books</span></h2>
+        <ol class="bk-feats">
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">1</span>
+              <span class="bk-cover__t">The Lessons of History</span>
+              <span class="bk-cover__a">Will &amp; Ariel Durant</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">1</span>The Lessons of History</h3>
+              <span class="bk-feat__a">Will &amp; Ariel Durant</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959">&ldquo;With their accessible compendium of philosophy and social progress, the Durants take us on a journey through history, exploring the possibilities and limitations of humanity over time.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">2</span>
+              <span class="bk-cover__t">Four Thousand Weeks</span>
+              <span class="bk-cover__a">Oliver Burkeman</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">2</span>Four Thousand Weeks</h3>
+              <span class="bk-feat__sub">Time Management for Mortals</span>
+              <span class="bk-feat__a">Oliver Burkeman</span>
+              <blockquote class="bk-feat__q" cite="https://us.macmillan.com/books/9780374159122/fourthousandweeks/">&ldquo;Assuming you live to be eighty, you have just over four thousand weeks.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://us.macmillan.com/books/9780374159122/fourthousandweeks/" target="_blank" rel="noopener">Macmillan &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">3</span>
+              <span class="bk-cover__t">Winners Take All</span>
+              <span class="bk-cover__a">Anand Giridharadas</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">3</span>Winners Take All</h3>
+              <span class="bk-feat__sub">The Elite Charade of Changing the World</span>
+              <span class="bk-feat__a">Anand Giridharadas</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/539747/winners-take-all-by-anand-giridharadas/">&ldquo;The groundbreaking investigation of how the global elite’s efforts to “change the world” preserve the status quo and obscure their role in causing the problems they later seek to solve.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/539747/winners-take-all-by-anand-giridharadas/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">4</span>
+              <span class="bk-cover__t">Iron John</span>
+              <span class="bk-cover__a">Robert Bly</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">4</span>Iron John</h3>
+              <span class="bk-feat__sub">A Book about Men</span>
+              <span class="bk-feat__a">Robert Bly</span>
+              <blockquote class="bk-feat__q" cite="https://www.hachettebookgroup.com/titles/robert-bly/iron-john/9780306824272/">&ldquo;This bestseller is a new vision of what a man is or could be, drawing on psychology, anthropology, mythology, folklore and legend.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.hachettebookgroup.com/titles/robert-bly/iron-john/9780306824272/" target="_blank" rel="noopener">Hachette Book Group &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">5</span>
+              <span class="bk-cover__t">10 to 25</span>
+              <span class="bk-cover__a">David Yeager</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">5</span>10 to 25</h3>
+              <span class="bk-feat__sub">The Science of Motivating Young People: A Groundbreaking Approach to Leading the Next Generation—And Making Your Own Life Easier</span>
+              <span class="bk-feat__a">David Yeager</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/10-to-25/David-Yeager/9781668023884">&ldquo;In this book based on cutting edge research, psychologist David Yeager explains how to stop fearing young people’s brains and hormones and start harnessing them.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/10-to-25/David-Yeager/9781668023884" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">6</span>
+              <span class="bk-cover__t">Let My People Go Surfing</span>
+              <span class="bk-cover__a">Yvon Chouinard</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">6</span>Let My People Go Surfing</h3>
+              <span class="bk-feat__sub">The Education of a Reluctant Businessman–Including 10 More Years of Business Unusual</span>
+              <span class="bk-feat__a">Yvon Chouinard</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/536777/let-my-people-go-surfing-by-yvon-chouinard-foreword-by-naomi-klein/">&ldquo;In this 10th anniversary edition, Yvon Chouinard—legendary climber, businessman, environmentalist, and founder of Patagonia, Inc.—shares the persistence and courage that have gone into being head of one of the most respected and environmentally responsible companies on earth.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/536777/let-my-people-go-surfing-by-yvon-chouinard-foreword-by-naomi-klein/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">7</span>
+              <span class="bk-cover__t">Man&#x27;s Search for Meaning</span>
+              <span class="bk-cover__a">Viktor Frankl</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">7</span>Man&#x27;s Search for Meaning</h3>
+              <span class="bk-feat__a">Viktor Frankl</span>
+              <blockquote class="bk-feat__q" cite="https://www.beacon.org/Mans-Search-for-Meaning-P602.aspx">&ldquo;A book for finding purpose and strength in times of great despair, the international best-seller is still just as relevant today as when it was first published.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.beacon.org/Mans-Search-for-Meaning-P602.aspx" target="_blank" rel="noopener">Beacon Press &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">8</span>
+              <span class="bk-cover__t">Paper Belt on Fire</span>
+              <span class="bk-cover__a">Michael Gibson</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">8</span>Paper Belt on Fire</h3>
+              <span class="bk-feat__sub">How Renegade Investors Sparked a Revolt Against the University</span>
+              <span class="bk-feat__a">Michael Gibson</span>
+              <blockquote class="bk-feat__q" cite="https://www.encounterbooks.com/books/paper-belt-fire/">&ldquo;This story is the behind-the-scenes romp of one team that threw educational authorities into a panic.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.encounterbooks.com/books/paper-belt-fire/" target="_blank" rel="noopener">Encounter Books &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">9</span>
+              <span class="bk-cover__t">The Beautiful Tree</span>
+              <span class="bk-cover__a">James Tooley</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">9</span>The Beautiful Tree</h3>
+              <span class="bk-feat__sub">A Personal Journey Into How the World’s Poorest People Are Educating Themselves</span>
+              <span class="bk-feat__a">James Tooley</span>
+              <blockquote class="bk-feat__q" cite="https://www.cato.org/books/beautiful-tree">&ldquo;Everyone from Bono to UNESCO is looking for a silver bullet to bring schooling within reach of the poorest children on Earth. James Tooley may have found one.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.cato.org/books/beautiful-tree" target="_blank" rel="noopener">Cato Institute &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">10</span>
+              <span class="bk-cover__t">Rogue Warrior</span>
+              <span class="bk-cover__a">Richard Marcinko</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">10</span>Rogue Warrior</h3>
+              <span class="bk-feat__a">Richard Marcinko</span>
+              <blockquote class="bk-feat__q" cite="https://www.simonandschuster.com/books/Rogue-Warrior/Richard-Marcinko/Rogue-Warrior/9781439187838">&ldquo;Now this thirty-year veteran recounts the secret missions and Special Warfare madness of his worldwide military career—and the riveting truth about the top-secret Navy SEALs.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.simonandschuster.com/books/Rogue-Warrior/Richard-Marcinko/Rogue-Warrior/9781439187838" target="_blank" rel="noopener">Simon &amp; Schuster &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">11</span>
+              <span class="bk-cover__t">Thirst</span>
+              <span class="bk-cover__a">Scott Harrison</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">11</span>Thirst</h3>
+              <span class="bk-feat__sub">A Story of Redemption, Compassion, and a Mission to Bring Clean Water to the World</span>
+              <span class="bk-feat__a">Scott Harrison</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/562193/thirst-by-scott-harrison-contribution-by-lisa-sweetingham/">&ldquo;In 2006, with no money and less than no experience, Harrison founded charity: water.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/562193/thirst-by-scott-harrison-contribution-by-lisa-sweetingham/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">12</span>
+              <span class="bk-cover__t">Unreasonable Hospitality</span>
+              <span class="bk-cover__a">Will Guidara</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">12</span>Unreasonable Hospitality</h3>
+              <span class="bk-feat__sub">The Remarkable Power of Giving People More Than They Expect</span>
+              <span class="bk-feat__a">Will Guidara</span>
+              <blockquote class="bk-feat__q" cite="https://www.penguinrandomhouse.com/books/674289/unreasonable-hospitality-by-will-guidara/">&ldquo;By offering hospitality so memorable, so over the top, it can only be described as unreasonable.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.penguinrandomhouse.com/books/674289/unreasonable-hospitality-by-will-guidara/" target="_blank" rel="noopener">Penguin Random House &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">13</span>
+              <span class="bk-cover__t">The Constitution</span>
+              <span class="bk-cover__a"></span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">13</span>The Constitution</h3>
+              <span class="bk-feat__a"></span>
+              <blockquote class="bk-feat__q" cite="https://www.archives.gov/founding-docs/constitution">&ldquo;The Constitution acted like a colossal merger, uniting a group of states with different interests, laws, and cultures.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.archives.gov/founding-docs/constitution" target="_blank" rel="noopener">National Archives &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">14</span>
+              <span class="bk-cover__t">$100M Offers</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">14</span>$100M Offers</h3>
+              <span class="bk-feat__sub">How To Make Offers So Good People Feel Stupid Saying No</span>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://shop.acquisition.com/products/100m-offers-hardcover">&ldquo;This book shows you how to make offers so good people feel stupid saying no.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://shop.acquisition.com/products/100m-offers-hardcover" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">15</span>
+              <span class="bk-cover__t">$100M Money Models</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">15</span>$100M Money Models</h3>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://www.acquisition.com/books">&ldquo;How to make more money from every customer with attraction, upsell, downsell and continuity offers.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://www.acquisition.com/books" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
+          </li>
+          <li class="bk-feat">
+            <div class="bk-cover" aria-hidden="true">
+              <span class="bk-cover__n">16</span>
+              <span class="bk-cover__t">$100M Leads</span>
+              <span class="bk-cover__a">Alex Hormozi</span>
+            </div>
+            <div class="bk-feat__body">
+              <h3 class="bk-feat__t"><span class="bk-feat__n">16</span>$100M Leads</h3>
+              <span class="bk-feat__sub">How To Get Strangers To Want To Buy Your Stuff</span>
+              <span class="bk-feat__a">Alex Hormozi</span>
+              <blockquote class="bk-feat__q" cite="https://shop.acquisition.com/products/single-hardback">&ldquo;I wrote this book to solve your LEADS problem.&rdquo;</blockquote>
+              <a class="bk-feat__src" href="https://shop.acquisition.com/products/single-hardback" target="_blank" rel="noopener">Acquisition.com &rarr;</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="bk-tier bk-tier--a">
+        <h2 class="bk-h"><b>A</b><span>50 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">17</span><span class="bk-t">Elon Musk</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">18</span><span class="bk-t">The Third Door</span><span class="bk-a">Alex Banayan</span></li>
+          <li><span class="bk-n">19</span><span class="bk-t">Leonardo da Vinci</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">20</span><span class="bk-t">Benjamin Franklin</span><span class="bk-a">Walter Isaacson</span></li>
+          <li><span class="bk-n">21</span><span class="bk-t">I Love Capitalism!</span><span class="bk-a">Ken Langone</span></li>
+          <li><span class="bk-n">22</span><span class="bk-t">I Am the Grand Canyon</span><span class="bk-a">Stephen Hirst</span></li>
+          <li><span class="bk-n">23</span><span class="bk-t">Going Infinite</span><span class="bk-a">Michael Lewis</span></li>
+          <li><span class="bk-n">24</span><span class="bk-t">Shoe Dog</span><span class="bk-a">Phil Knight</span></li>
+          <li><span class="bk-n">25</span><span class="bk-t">Sam Walton: Made in America</span><span class="bk-a">Sam Walton</span></li>
+          <li><span class="bk-n">26</span><span class="bk-t">The Almanack of Naval Ravikant</span><span class="bk-a">Eric Jorgenson</span></li>
+          <li><span class="bk-n">27</span><span class="bk-t">Never Enough</span><span class="bk-a">Andrew Wilkinson</span></li>
+          <li><span class="bk-n">28</span><span class="bk-t">Make No Small Plans</span><span class="bk-a">Bisnow, Leve, Rosenthal &amp; Schwartz</span></li>
+          <li><span class="bk-n">29</span><span class="bk-t">How to Win Friends &amp; Influence People</span><span class="bk-a">Dale Carnegie</span></li>
+          <li><span class="bk-n">30</span><span class="bk-t">Poor Charlie&#x27;s Almanack</span><span class="bk-a">Charlie Munger</span></li>
+          <li><span class="bk-n">31</span><span class="bk-t">Invent &amp; Wander</span><span class="bk-a">Jeff Bezos</span></li>
+          <li><span class="bk-n">32</span><span class="bk-t">The Promise of a Pencil</span><span class="bk-a">Adam Braun</span></li>
+          <li><span class="bk-n">33</span><span class="bk-t">The E-Myth Revisited</span><span class="bk-a">Michael E. Gerber</span></li>
+          <li><span class="bk-n">34</span><span class="bk-t">The Mom Test</span><span class="bk-a">Rob Fitzpatrick</span></li>
+          <li><span class="bk-n">35</span><span class="bk-t">Forbes Greatest Business Stories</span><span class="bk-a">Daniel Gross</span></li>
+          <li><span class="bk-n">36</span><span class="bk-t">Million Dollar Weekend</span><span class="bk-a">Noah Kagan</span></li>
+          <li><span class="bk-n">37</span><span class="bk-t">Breakfast with Pops</span><span class="bk-a">Adam Draper</span></li>
+          <li><span class="bk-n">38</span><span class="bk-t">The 4-Hour Workweek</span><span class="bk-a">Tim Ferriss</span></li>
+          <li><span class="bk-n">39</span><span class="bk-t">Buy Back Your Time</span><span class="bk-a">Dan Martell</span></li>
+          <li><span class="bk-n">40</span><span class="bk-t">Lean Customer Development</span><span class="bk-a">Cindy Alvarez</span></li>
+          <li><span class="bk-n">41</span><span class="bk-t">What Every Body Is Saying</span><span class="bk-a">Joe Navarro</span></li>
+          <li><span class="bk-n">42</span><span class="bk-t">Give and Take</span><span class="bk-a">Adam Grant</span></li>
+          <li><span class="bk-n">43</span><span class="bk-t">Never Split the Difference</span><span class="bk-a">Chris Voss</span></li>
+          <li><span class="bk-n">44</span><span class="bk-t">Scientific Advertising</span><span class="bk-a">Claude C. Hopkins</span></li>
+          <li><span class="bk-n">45</span><span class="bk-t">Bluefishing</span><span class="bk-a">Steve Sims</span></li>
+          <li><span class="bk-n">46</span><span class="bk-t">Giftology</span><span class="bk-a">John Ruhlin</span></li>
+          <li><span class="bk-n">47</span><span class="bk-t">Nearbound</span><span class="bk-a">Jared Fuller</span></li>
+          <li><span class="bk-n">48</span><span class="bk-t">Speak Like Churchill, Stand Like Lincoln</span><span class="bk-a">James C. Humes</span></li>
+          <li><span class="bk-n">49</span><span class="bk-t">Non-Convincing Language</span><span class="bk-a">David L. Anderson</span></li>
+          <li><span class="bk-n">50</span><span class="bk-t">How to Live</span><span class="bk-a">Derek Sivers</span></li>
+          <li><span class="bk-n">51</span><span class="bk-t">The Art of War</span><span class="bk-a">Sun Tzu</span></li>
+          <li><span class="bk-n">52</span><span class="bk-t">Games People Play</span><span class="bk-a">Eric Berne</span></li>
+          <li><span class="bk-n">53</span><span class="bk-t">A Charlotte Mason Education</span><span class="bk-a">Catherine Levison</span></li>
+          <li><span class="bk-n">54</span><span class="bk-t">The Case of Sensational Stims</span><span class="bk-a">Erin Garcia</span></li>
+          <li><span class="bk-n">55</span><span class="bk-t">Can&#x27;t Hurt Me</span><span class="bk-a">David Goggins</span></li>
+          <li><span class="bk-n">56</span><span class="bk-t">Make Your Bed</span><span class="bk-a">William H. McRaven</span></li>
+          <li><span class="bk-n">57</span><span class="bk-t">Red Rising</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">58</span><span class="bk-t">Golden Son</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">59</span><span class="bk-t">Living with a SEAL</span><span class="bk-a">Jesse Itzler</span></li>
+          <li><span class="bk-n">60</span><span class="bk-t">Morning Star</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">61</span><span class="bk-t">Iron Gold</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">62</span><span class="bk-t">Dark Age</span><span class="bk-a">Pierce Brown</span></li>
+          <li><span class="bk-n">63</span><span class="bk-t">The Richest Man in Babylon</span><span class="bk-a">George S. Clason</span></li>
+          <li><span class="bk-n">64</span><span class="bk-t">Rich Dad Poor Dad</span><span class="bk-a">Robert Kiyosaki</span></li>
+          <li><span class="bk-n">65</span><span class="bk-t">The Pristine View</span><span class="bk-a"></span></li>
+          <li><span class="bk-n">66</span><span class="bk-t">Burn Rate</span><span class="bk-a">Andy Dunn</span></li>
+        </ol>
+      </section>
+
+      <section class="bk-tier bk-tier--b">
+        <h2 class="bk-h"><b>B</b><span>17 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">67</span><span class="bk-t">Lone Survivor</span><span class="bk-a">Marcus Luttrell</span></li>
+          <li><span class="bk-n">68</span><span class="bk-t">The Brand Flip</span><span class="bk-a">Marty Neumeier</span></li>
+          <li><span class="bk-n">69</span><span class="bk-t">The Ultimate Sales Machine</span><span class="bk-a">Chet Holmes</span></li>
+          <li><span class="bk-n">70</span><span class="bk-t">Secrets of Question Based Selling</span><span class="bk-a">Thomas A. Freese</span></li>
+          <li><span class="bk-n">71</span><span class="bk-t">The Body Keeps the Score</span><span class="bk-a">Bessel van der Kolk</span></li>
+          <li><span class="bk-n">72</span><span class="bk-t">Never Eat Alone</span><span class="bk-a">Keith Ferrazzi</span></li>
+          <li><span class="bk-n">73</span><span class="bk-t">Up from Slavery</span><span class="bk-a">Booker T. Washington</span></li>
+          <li><span class="bk-n">74</span><span class="bk-t">The Mask</span><span class="bk-a">Michael R. Burcham</span></li>
+          <li><span class="bk-n">75</span><span class="bk-t">Other Men&#x27;s Flowers</span><span class="bk-a">Lord Wavell</span></li>
+          <li><span class="bk-n">76</span><span class="bk-t">The Marriage of Heaven and Hell</span><span class="bk-a">William Blake</span></li>
+          <li><span class="bk-n">77</span><span class="bk-t">The Philosophy Book</span><span class="bk-a">DK</span></li>
+          <li><span class="bk-n">78</span><span class="bk-t">Meditations</span><span class="bk-a">Marcus Aurelius</span></li>
+          <li><span class="bk-n">79</span><span class="bk-t">Antifragile</span><span class="bk-a">Nassim Nicholas Taleb</span></li>
+          <li><span class="bk-n">80</span><span class="bk-t">Range</span><span class="bk-a">David Epstein</span></li>
+          <li><span class="bk-n">81</span><span class="bk-t">The War of Art</span><span class="bk-a">Steven Pressfield</span></li>
+          <li><span class="bk-n">82</span><span class="bk-t">The Self-Driven Child</span><span class="bk-a">William Stixrud &amp; Ned Johnson</span></li>
+          <li><span class="bk-n">83</span><span class="bk-t">Economics through Everyday Stories</span><span class="bk-a">Elena Fernández Prados</span></li>
+        </ol>
+      </section>
+
+      <section class="bk-tier bk-tier--c">
+        <h2 class="bk-h"><b>C</b><span>3 books</span></h2>
+        <ol class="bk-list">
+          <li><span class="bk-n">84</span><span class="bk-t">Ikigai</span><span class="bk-a">Héctor García &amp; Francesc Miralles</span></li>
+          <li><span class="bk-n">85</span><span class="bk-t">The 48 Laws of Power</span><span class="bk-a">Robert Greene</span></li>
+          <li><span class="bk-n">86</span><span class="bk-t">AI, EI, O, and You</span><span class="bk-a">Jeffrey Piontek</span></li>
+        </ol>
+      </section>
+
+      <section class="bk-tier bk-tier--shelf">
+        <h2 class="bk-h"><b>On the shelf</b><span>15 books</span></h2>
+        <ul class="bk-shelf">
+          <li class="bk-spine" title="Runnin&#x27; Down a Dream — Bill Gurley"><span>Runnin&#x27; Down a Dream</span></li>
+          <li class="bk-spine" title="Good to Great — Jim Collins"><span>Good to Great</span></li>
+          <li class="bk-spine" title="Trajectory: Startup — Dave Parker"><span>Trajectory: Startup</span></li>
+          <li class="bk-spine" title="Setting the Table — Danny Meyer"><span>Setting the Table</span></li>
+          <li class="bk-spine" title="The Lean Startup — Eric Ries"><span>The Lean Startup</span></li>
+          <li class="bk-spine" title="Scaling Lean — Ash Maurya"><span>Scaling Lean</span></li>
+          <li class="bk-spine" title="Death Be Not Proud — John Gunther"><span>Death Be Not Proud</span></li>
+          <li class="bk-spine" title="Understanding Power: The Indispensable Chomsky — Noam Chomsky"><span>Understanding Power: The Indispensable Chomsky</span></li>
+          <li class="bk-spine" title="Dare to Lead — Brené Brown"><span>Dare to Lead</span></li>
+          <li class="bk-spine" title="How Spies Think — David Omand"><span>How Spies Think</span></li>
+          <li class="bk-spine" title="Never Finished — David Goggins"><span>Never Finished</span></li>
+          <li class="bk-spine" title="Cashflow Quadrant — Robert Kiyosaki"><span>Cashflow Quadrant</span></li>
+          <li class="bk-spine" title="Money Unmasked — Garrett Gunderson"><span>Money Unmasked</span></li>
+          <li class="bk-spine" title="How to Cook Everything: The Basics — Mark Bittman"><span>How to Cook Everything: The Basics</span></li>
+          <li class="bk-spine" title="Clean Paleo One-Pot Meals — Christina Shoemaker"><span>Clean Paleo One-Pot Meals</span></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
+       Guarded on the hostname so local previews and builds stay out of the stats. -->
+  <script>
+    if (location.hostname === 'jamesfloyds.world') {
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.src = 'https://gc.zgo.at/count.js';
+      gc.setAttribute('data-goatcounter', 'https://jamesfloyd.goatcounter.com/count');
+      document.head.appendChild(gc);
+    }
+  </script>
+<!-- v2:foot -->
+<footer class="v2foot">
+  <form class="v2sub" action="https://jamesfloyd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    <label for="v2email">Stay updated with James things</label>
+    <div class="v2sub__row">
+      <input id="v2email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+  <div class="v2foot__row"><span>jamesfloyds.world</span><span>&copy; 2026</span><div class="v2social">
+    <a href="https://x.com/jamesfloydswrld" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a href="https://www.instagram.com/jamesfloydsworld/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/in/jamesfloydl/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.2c0-1.6-.3-2.7-1.9-2.7S14 13.3 14 15v6h-4z"/></svg></a>
+    <a href="https://www.youtube.com/@jamesfloydsworld" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://jamesfloyd.substack.com/" aria-label="Stay updated with James" data-tip="Stay updated with James" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.4h15v2.4h-15zM4.5 11.8h15V21L12 16.9 4.5 21z"/></svg></a>
+    <a href="mailto:jamesfloydbiz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+  </div></div>
+</footer>
+<div class="v2ask">
+  <form class="v2ask__bar" id="v2ask-bar" autocomplete="off">
+    <div class="v2ask__ais" role="radiogroup" aria-label="Ask with">
+      <button type="button" role="radio" style="--i:0" data-ai="chatgpt" aria-checked="true">ChatGPT</button>
+      <button type="button" role="radio" style="--i:1" data-ai="google" aria-checked="false">Google AI</button>
+      <button type="button" role="radio" style="--i:2" data-ai="claude" aria-checked="false">Claude</button>
+      <button type="button" role="radio" style="--i:3" data-ai="perplexity" aria-checked="false">Perplexity</button>
+      <button type="button" role="radio" style="--i:4" data-ai="grok" aria-checked="false">Grok</button>
+    </div>
+    <div class="v2ask__field">
+      <input type="text" name="q" aria-label="Your question about James" placeholder="Who is James Floyd?" maxlength="300">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
+</div>
+<script src="/js/v2.js" defer></script>
+<!-- /v2:foot -->
+</body>
+</html>
