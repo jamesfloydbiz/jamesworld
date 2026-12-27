@@ -12,7 +12,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 PAGES = """
-index.html work/index.html world/index.html
+index.html work/index.html projects/index.html world/index.html
 writing/index.html
 writing/rabbit-holes/*/index.html writing/updates/*/index.html
 resume/index.html portfolio/index.html portfolio/events/index.html
@@ -66,6 +66,7 @@ FOOT = f"""<!-- v2:foot -->
       <button type="button" role="radio" style="--i:1" data-ai="google" aria-checked="false">Google AI</button>
       <button type="button" role="radio" style="--i:2" data-ai="claude" aria-checked="false">Claude</button>
       <button type="button" role="radio" style="--i:3" data-ai="perplexity" aria-checked="false">Perplexity</button>
+      <button type="button" role="radio" style="--i:4" data-ai="grok" aria-checked="false">Grok</button>
     </div>
     <div class="v2ask__field">
       <input type="text" name="q" aria-label="Your question about James" placeholder="Ask anything about James" maxlength="300">
