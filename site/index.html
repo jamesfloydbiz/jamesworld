@@ -172,8 +172,8 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
       <p class="hi">Dear Reader,</p>
       <p>Thank you for your curiosity.</p>
       <p>My name is James Floyd.</p>
-      <p>I was born in Yolo County California, but now I live in New York City.</p>
-      <p>When I left my hometown, I wandered for a while. In San Diego I broke sales records, in Asia and South America I taught english, in jet hangers around the country I threw parties, In Nashville I ran a wealth management firm, I even wrote some poetry and listened to every Founders podcast, but then I found my life&rsquo;s work.</p>
+      <p>I was born in Yolo County, California, but now I live in New York City.</p>
+      <p>When I left my hometown, I wandered for a while. In San Diego I broke sales records, in Asia and South America I taught English, in jet hangars around the country I threw parties, in Nashville I ran a wealth management firm, I even wrote some poetry and listened to every Founders podcast, but then I found my life&rsquo;s work.</p>
       <p>Making kids better than their parents.</p>
       <p>Now, my obsession pours forth.</p>
       <p>But I still find time for living.</p>
@@ -244,13 +244,19 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
   </div></div>
 </footer>
 <div class="v2ask">
-  <div class="v2ask__pop" id="v2ask-pop">
-    <a style="--i:3" data-ai="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&#8599;</span></a>
-    <a style="--i:2" data-ai="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/" target="_blank" rel="noopener">Google AI <span aria-hidden="true">&#8599;</span></a>
-    <a style="--i:1" data-ai="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&#8599;</span></a>
-    <a style="--i:0" data-ai="https://www.perplexity.ai/search/new?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity <span aria-hidden="true">&#8599;</span></a>
-  </div>
-  <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-pop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
+  <form class="v2ask__bar" id="v2ask-bar" autocomplete="off">
+    <div class="v2ask__ais" role="radiogroup" aria-label="Ask with">
+      <button type="button" role="radio" style="--i:0" data-ai="chatgpt" aria-checked="true">ChatGPT</button>
+      <button type="button" role="radio" style="--i:1" data-ai="google" aria-checked="false">Google AI</button>
+      <button type="button" role="radio" style="--i:2" data-ai="claude" aria-checked="false">Claude</button>
+      <button type="button" role="radio" style="--i:3" data-ai="perplexity" aria-checked="false">Perplexity</button>
+    </div>
+    <div class="v2ask__field">
+      <input type="text" name="q" aria-label="Your question about James" placeholder="Ask anything about James" maxlength="300">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <button class="v2ask__btn" type="button" aria-expanded="false" aria-controls="v2ask-bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ask AI</button>
 </div>
 <script src="/js/v2.js" defer></script>
 <!-- /v2:foot -->
