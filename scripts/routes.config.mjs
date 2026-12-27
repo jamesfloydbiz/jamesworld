@@ -68,6 +68,7 @@ export const ROUTES = [
   { path: '/blueprints/books', priority: 0.6, changefreq: 'monthly' },
   { path: '/pictures', priority: 0.6, changefreq: 'monthly' },
   { path: '/work', priority: 0.8, changefreq: 'monthly' },
+  { path: '/projects', priority: 0.6, changefreq: 'monthly' },
   { path: '/world', priority: 0.8, changefreq: 'monthly' },
   { path: '/resume', priority: 0.7, changefreq: 'monthly' },
   { path: '/references', priority: 0.6, changefreq: 'monthly' },
