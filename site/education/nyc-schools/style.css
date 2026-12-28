@@ -66,3 +66,6 @@ main{padding-bottom:84px}body[data-p=home] main{padding:0}
 @media(max-width:640px){#fab{bottom:auto;top:11px;right:16px;min-height:44px;padding:4px 16px;font-size:16px;z-index:10}.brand{min-height:52px}main{padding-bottom:24px}}
 @media(max-width:640px){.hero{min-height:calc(100dvh - 100px)}}
 @media(max-width:640px){.ride{max-height:min(46dvh,calc(100dvh - 440px))}}
+
+/* Where-you-live step: keep Back/Next in view below the tall district map. */
+.row.stick{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:-6px;box-shadow:0 -10px 14px -10px rgba(0,0,0,.35)}
