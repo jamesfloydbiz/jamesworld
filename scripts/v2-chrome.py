@@ -19,7 +19,7 @@ resume/index.html portfolio/index.html portfolio/events/index.html
 projects/tech-builds/index.html references/index.html
 education/index.html network/index.html content/index.html
 pictures/index.html sidequests/index.html events/index.html
-blueprints/index.html blueprints/books/index.html blueprints/mental-models/index.html
+blueprints/index.html reading/index.html blueprints/mental-models/index.html
 mentor-mindset/index.html
 """.split()
 
