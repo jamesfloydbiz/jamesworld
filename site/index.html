@@ -313,13 +313,13 @@ body.scrolled .v2bar { background: linear-gradient(to bottom, rgba(11,11,11,.92)
     var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     img.style.willChange = 'translate';
     function step() {
-      cx += (tx - cx) * 0.045; cy += (ty - cy) * 0.045;
+      cx += (tx - cx) * 0.03; cy += (ty - cy) * 0.03;
       img.style.translate = cx.toFixed(2) + 'px ' + cy.toFixed(2) + 'px';
       raf = (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) ? requestAnimationFrame(step) : 0;
     }
     function go() { if (!raf) raf = requestAnimationFrame(step); }
     hero.addEventListener('mousemove', function (e) {
-      tx = -(e.clientX / innerWidth - .5) * 18; ty = -(e.clientY / innerHeight - .5) * 12; go();
+      tx = -(e.clientX / innerWidth - .5) * 10; ty = -(e.clientY / innerHeight - .5) * 6; go();
     });
     hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; go(); });
   })();
