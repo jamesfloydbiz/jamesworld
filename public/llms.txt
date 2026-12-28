@@ -96,6 +96,7 @@ James Floyd, jamesfloyds.world, The Sonder Series, sonder series, sonder, NYC in
 - https://jamesfloyds.world/portfolio/events/ — Events portfolio
 - https://jamesfloyds.world/projects/tech-builds/ — Tech portfolio: automations, software, dashboards
 - https://jamesfloyds.world/education/ — Education dashboards
+- https://jamesfloyds.world/education/nyc-schools/ — NYC school map: a guide for parents from birth to 12th grade, with 1,814 schools
 - https://jamesfloyds.world/projects/ — Past projects
 - https://jamesfloyds.world/references/ — References from people he has worked with
 - https://jamesfloyds.world/world/ — World hub (personal)
