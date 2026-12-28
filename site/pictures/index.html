@@ -1672,19 +1672,27 @@
     });
   })();
 
-  // The reel's two halves have to stay mirrored or the loop jumps, so this
-  // shuffles pairs rather than single frames. Without it the strip still
-  // works -- it just shows the same handful every visit.
+  // The reel shows a different random handful from the whole gallery on every
+  // visit. Its two halves stay mirrored (same photos, same order) so the loop
+  // never jumps. Without this script the strip still works with its default set.
   (function () {
     var t = document.querySelector('.ph-reel__track');
     if (!t) return;
-    var kids = [].slice.call(t.children), n = kids.length / 2, pairs = [], k, j, tmp;
-    for (k = 0; k < n; k++) pairs.push([kids[k], kids[k + n]]);
-    for (k = pairs.length - 1; k > 0; k--) {
-      j = Math.floor(Math.random() * (k + 1)); tmp = pairs[k]; pairs[k] = pairs[j]; pairs[j] = tmp;
+    var all = [].slice.call(document.querySelectorAll('.ph-btn')), kids = [].slice.call(t.children),
+        n = kids.length / 2, k, j, tmp;
+    if (all.length < n) return;
+    for (k = all.length - 1; k > 0; k--) {
+      j = Math.floor(Math.random() * (k + 1)); tmp = all[k]; all[k] = all[j]; all[j] = tmp;
     }
-    pairs.forEach(function (p) { t.appendChild(p[0]); });
-    pairs.forEach(function (p) { t.appendChild(p[1]); });
+    for (k = 0; k < n; k++) {
+      var src = all[k], si = src.querySelector('img');
+      [kids[k], kids[k + n]].forEach(function (b) {
+        var bi = b.querySelector('img');
+        b.dataset.i = src.dataset.i;
+        b.setAttribute('aria-label', src.getAttribute('aria-label') || '');
+        bi.src = si.getAttribute('src'); bi.alt = si.getAttribute('alt') || '';
+      });
+    }
   })();
   </script>
   <!-- GoatCounter: pageview counts only. No cookies, nothing stored per visitor.
