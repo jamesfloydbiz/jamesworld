@@ -10,7 +10,7 @@
  * the existing JSON file in place rather than breaking the build.
  */
 
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAlt } from './image-alt.mjs';
@@ -227,7 +227,27 @@ function decodeEntitiesPlain(s) {
 // Sort each Substack post into one of three writing-page categories.
 // The /writing/ page shows Updates / Letters / Poems as separate tabs, all
 // filtering this one baked list by the data-category attribute.
+// Substack posts that also live on this site as a Rabbit Hole essay. Found by
+// reading each /writing/rabbit-holes/<page>/ for the substack.com/p/<slug> it
+// links back to, so a new rabbit hole is picked up without editing this file.
+// These are tagged 'rabbit-hole' and no Substack tab shows them, so each piece
+// is listed once on /writing/ (in Rabbit Holes), not twice.
+const RABBIT_HOLE_SLUGS = (() => {
+  const dir = resolve(__dirname, '..', 'site', 'writing', 'rabbit-holes');
+  const out = new Set();
+  if (!existsSync(dir)) return out;
+  for (const d of readdirSync(dir, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    const f = resolve(dir, d.name, 'index.html');
+    if (!existsSync(f)) continue;
+    for (const m of readFileSync(f, 'utf8').matchAll(/substack\.com\/p\/([a-z0-9-]+)/g)) out.add(m[1]);
+  }
+  return out;
+})();
+
 function categorize(post) {
+  const ps = /\/p\/([^/?#]+)/.exec(post.link || '');
+  if (ps && RABBIT_HOLE_SLUGS.has(ps[1])) return 'rabbit-hole';
   const title = (post.title || '').trim().toLowerCase();
   const sub = (post.subtitle || '').toLowerCase();
   if (/james (floyd )?update|james update/.test(title)) return 'update';
