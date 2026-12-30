@@ -118,3 +118,36 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 }());
+  // Hub rows (Work, World): a photo that trails the cursor while a row is hovered.
+  function hubPeek() {
+    var rows = document.querySelectorAll('.v2hub li a[data-peek]');
+    if (!rows.length || !matchMedia('(hover: hover)').matches) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var box = document.createElement('div'); box.className = 'v2peek'; box.setAttribute('aria-hidden', 'true');
+    var img = document.createElement('img'); img.alt = ''; box.appendChild(img); document.body.appendChild(box);
+    rows.forEach(function (a) { var p = new Image(); p.src = a.dataset.peek; });
+    var tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 0, raf = 0;
+    function loop() {
+      var k = still ? 1 : 0.12;
+      x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * k;
+      box.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + r + 'deg)';
+      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : 0;
+    }
+    function move(e) {
+      var w = box.offsetWidth, h = box.offsetHeight;
+      var nx = e.clientX + 36; if (nx + w > innerWidth - 12) nx = e.clientX - w - 36;
+      tr = Math.max(-4, Math.min(4, (e.clientX - tx - w / 2) * 0.02));
+      tx = nx; ty = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h / 2));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    rows.forEach(function (a) {
+      a.addEventListener('mouseenter', function (e) {
+        if (!box.classList.contains('is-on')) { move(e); x = tx; y = ty; }
+        img.src = a.dataset.peek; box.classList.add('is-on');
+      });
+      a.addEventListener('mousemove', move);
+      a.addEventListener('mouseleave', function () { box.classList.remove('is-on'); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hubPeek); else hubPeek();
+
