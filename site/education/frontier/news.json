@@ -1,6 +1,60 @@
 [
  {
   "kind": "fact",
+  "name": "California",
+  "text": "Report: Underprepared teachers filled 16.6% of teaching assignments in 2024-25, versus 16.9% in 2020-21, despite $1.7B in state recruitment and retention spending over eight years, per an EdSource analysis of state data (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.the74million.org/article/ca-schools-still-rely-heavily-on-underprepared-teachers-despite-1-7b-investment/",
+  "source": "https://www.the74million.org/article/ca-schools-still-rely-heavily-on-underprepared-teachers-despite-1-7b-investment/"
+ },
+ {
+  "kind": "fact",
+  "name": "School District of Philadelphia",
+  "text": "Enrollment: About 113,900 students in district and alternative schools on Oct. 1, down about 2.5% in a year, the largest drop in five years; cyber charters fell by about 780 to 14,000 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/philadelphia/2026/12/22/enrollment-drop-in-philadelphia-district-charter-and-cyber-charter-schools/",
+  "source": "https://www.chalkbeat.org/philadelphia/2026/12/22/enrollment-drop-in-philadelphia-district-charter-and-cyber-charter-schools/"
+ },
+ {
+  "kind": "fact",
+  "name": "MasteryPrep",
+  "text": "Merger: Combined with Progress Learning, with MasteryPrep founder Craig Gehring as CEO; terms not disclosed; both brands continue for the coming year (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": true,
+  "href": "https://www.webull.com/news/16131991934714880",
+  "source": "https://www.webull.com/news/16131991934714880"
+ },
+ {
+  "kind": "fact",
+  "name": "Colorado",
+  "text": "Tax credit: Gov. Polis approved an initial list of 35 scholarship granting organizations, serving both public and private schools, for the federal education tax credit that starts Jan. 1 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/colorado/2026/12/18/colorado-governor-jared-polis-releases-tax-credit-scholarship-granting-list/",
+  "source": "https://www.chalkbeat.org/colorado/2026/12/18/colorado-governor-jared-polis-releases-tax-credit-scholarship-granting-list/"
+ },
+ {
+  "kind": "fact",
+  "name": "Mississippi",
+  "text": "Report: 1,650 unfilled teaching positions and 2,925 vacancies across teachers, administrators and support staff as of November, per the state Department of Education; unfilled teaching jobs were about twice as many a year earlier (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://mississippitoday.org/2026/12/17/mississippi-teacher-vacancies-2/",
+  "source": "https://mississippitoday.org/2026/12/17/mississippi-teacher-vacancies-2/"
+ },
+ {
+  "kind": "fact",
+  "name": "New York City Public Schools",
+  "text": "Plan: Mayor Mamdani's schools blueprint auto-enrolls students proficient on fifth-grade state math exams in a path to eighth-grade Algebra I, requires approved reading and math curriculums in all elementary and middle schools, and adds 256 arts, STEM, language and IB programs by 2029 (Dec 2026)",
+  "date": "2026-12",
+  "self_reported": false,
+  "href": "https://www.chalkbeat.org/newyork/2026/12/16/mamdani-nyc-schools-plan-expands-algebra-and-curriculum-mandates/",
+  "source": "https://www.chalkbeat.org/newyork/2026/12/16/mamdani-nyc-schools-plan-expands-algebra-and-curriculum-mandates/"
+ },
+ {
+  "kind": "fact",
   "name": "Full-Service Community Schools",
   "text": "Court: Federal judge in D.C. vacated the Education Department's decisions ending 13 multi-year Full-Service Community Schools grants, worth $134M per plaintiffs, finding them arbitrary and capricious and its new funding priorities adopted without notice and comment (Dec 2026)",
   "date": "2026-12",
