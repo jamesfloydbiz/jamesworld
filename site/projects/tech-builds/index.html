@@ -65,6 +65,39 @@
     }
     .build-date { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--fg-45, #888); margin: -0.4rem 0 0.75rem; }
+
+    .tb-jump { display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin:-.25rem 0 3.25rem; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; }
+    .tb-jump a { color:var(--fg-60); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px; transition:color .2s,border-color .2s; }
+    .tb-jump a:hover, .tb-jump a:focus-visible { color:var(--fg); border-color:currentColor; }
+    .tb-sec { margin:0 0 4.5rem; scroll-margin-top:96px; }
+    .tb-note { font-size:.85rem; line-height:1.6; color:var(--fg-60); margin:-.75rem 0 1.5rem; }
+    .tb-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; }
+    @media (min-width:640px) { .tb-grid { grid-template-columns:repeat(2,1fr); } }
+    .tb-card { border:1px solid var(--border); display:flex; flex-direction:column; transition:border-color .2s; min-width:0; }
+    .tb-card:hover { border-color:hsl(0 0% 40%); }
+    .tb-shot { display:block; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--border); background:#0b0b0b; }
+    .tb-shot img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:filter .5s ease, transform .7s ease; }
+    .tb-shot img[data-lightbox] { cursor:zoom-in; }
+    @media (hover:hover) {
+      .tb-shot img { filter:grayscale(1) brightness(.85); }
+      .tb-card:hover .tb-shot img { filter:none; transform:scale(1.015); }
+    }
+    .tb-shot--type { display:flex; align-items:center; justify-content:center; padding:1.5rem; background:radial-gradient(ellipse at 50% 40%, #1c1c1c, #0b0b0b 70%); }
+    .tb-shot--type span { font-family:'JF Hand', cursive; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.1; color:var(--fg-60); text-align:center; transition:color .4s; }
+    .tb-card:hover .tb-shot--type span { color:var(--fg); }
+    .tb-txt { padding:1.35rem 1.5rem 1.5rem; display:flex; flex-direction:column; flex:1; }
+    .tb-title { font-size:1.05rem; margin:0 0 .6rem; }
+    .tb-txt .build-date { margin:-.2rem 0 .75rem; }
+    .tb-txt > .text-link { margin-top:auto; padding-top:.9rem; }
+    .tb-txt .gallery-strip { margin:.9rem 0 0; }
+    .tb-txt .gallery-thumb { height:52px; }
+    .tb-card--lead { margin-bottom:1.5rem; }
+    .tb-card--lead .tb-title { font-size:1.5rem; }
+    @media (min-width:860px) {
+      .tb-card--lead { display:grid; grid-template-columns:3fr 2fr; }
+      .tb-card--lead .tb-shot { aspect-ratio:auto; min-height:320px; border-bottom:0; border-right:1px solid var(--border); }
+      .tb-card--lead .tb-txt { padding:1.75rem; }
+    }
 </style>
   <script type="application/ld+json">
   {
@@ -150,242 +183,218 @@
       <h1 class="page-title">Tech Portfolio</h1>
       <p class="page-subtitle">Automations, software, dashboards</p>
 
-      <h2 class="section-heading">Things I've shipped</h2>
+      <nav class="tb-jump" aria-label="Sections"><a href="#education">Education</a><a href="#web-design">Web design</a><a href="#automation">Automation</a><a href="#games">Games and play</a></nav>
 
-      <div class="grid-2">
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Education Dashboards</h3>
-            <span class="tag">Active</span>
+      <section class="tb-sec" id="education">
+        <h2 class="section-heading">Education</h2>
+                <article class="tb-card tb-card--lead">
+          <a class="tb-shot" href="/education/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/education.jpg" alt="Screenshot of Education Dashboards" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">Education Dashboards</h3>
+            <p class="build-date">October 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">My visual understandings of the education space.</p>
+            <a href="/education/" class="text-link" style="font-size:0.875rem;">Open the dashboards →</a>
           </div>
-          <p class="build-date">October 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">My visual understandings of the education space.</p>
-          <a href="/education/" class="text-link" style="font-size:0.875rem;">Open the dashboards →</a>
         </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">36 Questions</h3>
-            <span class="tag">Active</span>
-          </div>
-          <p class="build-date">July 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">A cleaner, faster take on the classic “36 questions that build closeness.” Jump straight to any question, or move through the three sets in order at your own pace — no arrow-mashing, no janky transitions. Questions from Aron et al. (1997); built for doing with your person.</p>
-          <a href="/36-questions/" class="text-link" style="font-size:0.875rem;">
-            Open 36 Questions →
-          </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Paradigm Shifts</h3>
-            <span class="tag">Active</span>
-          </div>
-          <p class="build-date">September 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">If we're building the future of schools, we should have the future of assessments. Five classic insight problems &mdash; Knoblich's matchstick arithmetic, the eight-coin problem, a race, the trolley problem, and Maier's nine dots &mdash; each with a way through that is live from the first second and named nowhere. It records which one you first stopped solving the problem you were handed and changed its shape instead.</p>
-          <a href="/builds/paradigm-shifts/" class="text-link" style="font-size:0.875rem;">
-            Open it &rarr;
-          </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Mind Game</h3>
-            <span class="tag">New</span>
-          </div>
-          <p class="build-date">October 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">A test of what I call &lsquo;para-thinking&rsquo;. In other words, thinking outside of the box, based on Ender&rsquo;s Game and PISA&rsquo;s problem solving test.</p>
-          <a href="https://jamesfloydbiz.github.io/mind-game/" class="text-link" style="font-size:0.875rem;">
-            Enter the Mind Game &rarr;
-          </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">The Mentor Mindset</h3>
-            <span class="tag">Active</span>
-          </div>
-          <p class="build-date">August 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">A situation-first cheat sheet for guides. Click what is happening in front of you &mdash; giving feedback, a kid who says they can't, a belonging problem &mdash; and get the technique, the sentence to say, and the two ways it goes wrong. Nineteen techniques from David Yeager's <em>10 to 25</em>, with the required beliefs underneath them.</p>
-          <a href="/mentor-mindset/" class="text-link" style="font-size:0.875rem;">
-            Open it &rarr;
-          </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Fact Fluency Game</h3>
-            <span class="tag">Active</span>
-          </div>
-          <p class="build-date">August 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">Times tables, squares, cubes and primes, practised as a horse race. You race a ghost of your own last run, and a fact only counts as learned once you've got it three times, fast, on three different days.</p>
-          <a href="/builds/derby/" class="text-link" style="font-size:0.875rem;">
-            Go to post &rarr;
-          </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">The Practice Machine</h3>
-            <span class="tag">New</span>
-          </div>
-          <p class="build-date">October 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">Upload a picture of what you need to learn and get practice based on the science of learning.</p>
-          <a href="https://jamesfloydbiz.github.io/course-builder/" class="text-link" style="font-size:0.875rem;">
+        <div class="tb-grid">
+        <article class="tb-card">
+          <div class="tb-shot tb-shot--type" aria-hidden="true"><span class="hand">The Practice Machine</span></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">The Practice Machine</h3>
+            <p class="build-date">October 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">Upload a picture of what you need to learn and get practice based on the science of learning.</p>
+            <a href="https://jamesfloydbiz.github.io/course-builder/" class="text-link" style="font-size:0.875rem;">
             Open the library &rarr;
           </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">CCAT Trainer</h3>
-            <span class="tag">Active</span>
           </div>
-          <p class="build-date">July 2026</p>
-          <p class="card-body" style="margin-bottom:1rem;">A single-page trainer for the CCAT cognitive aptitude test. Four tabs: <strong>Practice</strong> (adaptive drill with Leitner-boxed spaced repetition), <strong>Exam</strong> (50Q / 15:00 countdown, no going back, category-weighted, difficulty-ramped, focus-loss warning), <strong>Learning</strong> (flashcards with SM-2-lite for the memorizable stuff — squares, cubes, fractions, formulas, roots, traps), and <strong>Stats</strong> (rolling accuracy, Leitner distribution, exam history, readiness gauge). All state in localStorage — no backend, no login.</p>
-          <a href="/builds/ccat-trainer/" class="text-link" style="font-size:0.875rem;">
+        </article>
+        <article class="tb-card">
+          <a class="tb-shot" href="/builds/paradigm-shifts/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/paradigm.jpg" alt="Screenshot of Paradigm Shifts" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">Paradigm Shifts</h3>
+            <p class="build-date">September 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">If we're building the future of schools, we should have the future of assessments. Five classic insight problems &mdash; Knoblich's matchstick arithmetic, the eight-coin problem, a race, the trolley problem, and Maier's nine dots &mdash; each with a way through that is live from the first second and named nowhere. It records which one you first stopped solving the problem you were handed and changed its shape instead.</p>
+            <a href="/builds/paradigm-shifts/" class="text-link" style="font-size:0.875rem;">
+            Open it &rarr;
+          </a>
+          </div>
+        </article>
+        <article class="tb-card">
+          <a class="tb-shot" href="/mentor-mindset/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/mentor.jpg" alt="Screenshot of The Mentor Mindset" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">The Mentor Mindset</h3>
+            <p class="build-date">August 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">A situation-first cheat sheet for guides. Click what is happening in front of you &mdash; giving feedback, a kid who says they can't, a belonging problem &mdash; and get the technique, the sentence to say, and the two ways it goes wrong. Nineteen techniques from David Yeager's <em>10 to 25</em>, with the required beliefs underneath them.</p>
+            <a href="/mentor-mindset/" class="text-link" style="font-size:0.875rem;">
+            Open it &rarr;
+          </a>
+          </div>
+        </article>
+        <article class="tb-card">
+          <a class="tb-shot" href="/builds/ccat-trainer/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/ccat.jpg" alt="Screenshot of CCAT Trainer" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">CCAT Trainer</h3>
+            <p class="build-date">July 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">A single-page trainer for the CCAT cognitive aptitude test. Four tabs: <strong>Practice</strong> (adaptive drill with Leitner-boxed spaced repetition), <strong>Exam</strong> (50Q / 15:00 countdown, no going back, category-weighted, difficulty-ramped, focus-loss warning), <strong>Learning</strong> (flashcards with SM-2-lite for the memorizable stuff — squares, cubes, fractions, formulas, roots, traps), and <strong>Stats</strong> (rolling accuracy, Leitner distribution, exam history, readiness gauge). All state in localStorage — no backend, no login.</p>
+            <a href="/builds/ccat-trainer/" class="text-link" style="font-size:0.875rem;">
             Open the trainer →
           </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">JamesFloyds.World V2</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
           </div>
-          <p class="card-body" style="margin-bottom:1rem;">The original interactive 3D museum experience — a navigable world built in WebGL with character movement and spatial sections.</p>
-          <a href="https://jamesworldv2.lovable.app" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
+        </article>
+        </div>
+      </section>
+
+      <section class="tb-sec" id="web-design">
+        <h2 class="section-heading">Web design</h2>
+                <article class="tb-card tb-card--lead">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/betterwealth-site-1.jpg" alt="BetterWealth homepage built in Webflow" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">BetterWealth Website</h3>
+            <p class="card-body">Built with Webflow. Moved the site from bottom 30% globally to top 1% technically, tripled impressions and customer visits, and took Google rank from 57 to 21 in 2 months.</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/betterwealth-site-2.jpg" alt="BetterWealth homepage: who and why we serve" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        <div class="tb-grid">
+        <article class="tb-card">
+          <div class="tb-shot tb-shot--type" aria-hidden="true"><span class="hand">JamesFloyds.World V2</span></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">JamesFloyds.World V2</h3>
+            <p class="card-body" style="margin-bottom:1rem;">The original interactive 3D museum experience — a navigable world built in WebGL with character movement and spatial sections.</p>
+            <a href="https://jamesworldv2.lovable.app" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
             Explore
             <svg style="display:inline;margin-left:4px;vertical-align:middle;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">JamesFloyds.World V1</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
           </div>
-          <p class="card-body" style="margin-bottom:1rem;">A 3D avatar-like world to explore James life, complete with an entrance sequence like no other.</p>
-          <a href="https://james-world.lovable.app/" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
+        </article>
+        <article class="tb-card">
+          <a class="tb-shot" href="https://james-world.lovable.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/v1.jpg" alt="Screenshot of JamesFloyds.World V1" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">JamesFloyds.World V1</h3>
+            <p class="card-body" style="margin-bottom:1rem;">A 3D avatar-like world to explore James life, complete with an entrance sequence like no other.</p>
+            <a href="https://james-world.lovable.app/" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
             Explore
             <svg style="display:inline;margin-left:4px;vertical-align:middle;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">The Block — A Lawn Mowing Tycoon</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
           </div>
-          <p class="card-body" style="margin-bottom:1rem;">A 3D browser game designed to teach business through a lawncare tycoon.</p>
-          <a href="https://learnbusiness.lovable.app" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot tb-shot--type" aria-hidden="true"><span class="hand">AI Coded Calculators</span></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">AI Coded Calculators</h3>
+            <p class="card-body" style="margin-bottom:0.75rem;">Financial calculators coded with Claude Code for internal use at BetterWealth.</p>
+          <p class="card-body" style="margin-bottom:0.4rem;"><strong>Life insurance:</strong> internal value calculator, external value calculator, IRR calculator.</p>
+          <p class="card-body" style="margin-bottom:0;"><strong>Personal finance:</strong> portfolio comparison, 4% rule calculator.</p>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="tb-sec" id="automation">
+        <h2 class="section-heading">Automation</h2>
+        <p class="tb-note">BetterWealth: automated content production with AI agents &rarr; 100k+ blog impressions and 30 hrs/week saved.</p>
+        <article class="tb-card tb-card--lead">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/Multi-Agent1.png" alt="Multi-Agent 1" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">Multi-Agent Blog Team</h3>
+            <p class="card-body">An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/MultiAgent2.png" alt="Multi-Agent 2" loading="lazy" data-lightbox><img class="gallery-thumb" src="/ops-images/MultiAgent3.png" alt="Multi-Agent 3" loading="lazy" data-lightbox><img class="gallery-thumb" src="/ops-images/MultiAgent4.png" alt="Multi-Agent 4" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        <div class="tb-grid">
+        <article class="tb-card">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/Video_to_Blog.png" alt="YT to Blog 1" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">YT Video to Blog</h3>
+            <p class="card-body">If it's on video, it might as well be a blog</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/Video_to_Blog_2.png" alt="YT to Blog 2" loading="lazy" data-lightbox><img class="gallery-thumb" src="/ops-images/Video_to_Blog_3.png" alt="YT to Blog 3" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot tb-shot--type" aria-hidden="true"><span class="hand">YT Script Agents</span></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">YT Script Agents</h3>
+            <p class="card-body">Custom agents writing scripts based on what has been working in the best YT videos and formulas.</p>
+          </div>
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/youtube_most_viewed_vids_workflow.png" alt="Top YT Videos workflow" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">Top YT Videos By Topic</h3>
+            <p class="card-body">Get the top 15 YouTube videos by views based on any input, sorted by length and recency.</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/most_viewed_yt_vids_sheets.png" alt="Top YT Videos sheets" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard2.png" alt="YT Dashboard 1" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">Organic YouTube to Calls Booked Dashboard</h3>
+            <p class="card-body">A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard3.png" alt="YT Dashboard 2" loading="lazy" data-lightbox><img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard4.png" alt="YT Dashboard 3" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot"><img class="gallery-thumb" src="/ops-images/AI_Auto_Intro_1.png" alt="Network Automation 1" loading="lazy" data-lightbox></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">Network Automation</h3>
+            <p class="card-body" style="white-space:pre-line;">An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.
+
+TLDR: Boardy AI before it existed.</p>
+            <div class="gallery-strip"><img class="gallery-thumb" src="/ops-images/AI_Auto_Intro2.png" alt="Network Automation 2" loading="lazy" data-lightbox><img class="gallery-thumb" src="/ops-images/AI_Auto_Intro_3.png" alt="Network Automation 3" loading="lazy" data-lightbox></div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="tb-sec" id="games">
+        <h2 class="section-heading">Games and play</h2>
+                <article class="tb-card tb-card--lead">
+          <a class="tb-shot" href="https://jamesfloydbiz.github.io/mind-game/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/mindgame.jpg" alt="Screenshot of Mind Game" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">Mind Game</h3>
+            <p class="build-date">October 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">A test of what I call &lsquo;para-thinking&rsquo;. In other words, thinking outside of the box, based on Ender&rsquo;s Game and PISA&rsquo;s problem solving test.</p>
+            <a href="https://jamesfloydbiz.github.io/mind-game/" class="text-link" style="font-size:0.875rem;">
+            Enter the Mind Game &rarr;
+          </a>
+          </div>
+        </article>
+        <div class="tb-grid">
+        <article class="tb-card">
+          <a class="tb-shot" href="/builds/derby/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/derby.jpg" alt="Screenshot of Fact Fluency Game" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">Fact Fluency Game</h3>
+            <p class="build-date">August 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">Times tables, squares, cubes and primes, practised as a horse race. You race a ghost of your own last run, and a fact only counts as learned once you've got it three times, fast, on three different days.</p>
+            <a href="/builds/derby/" class="text-link" style="font-size:0.875rem;">
+            Go to post &rarr;
+          </a>
+          </div>
+        </article>
+        <article class="tb-card">
+          <a class="tb-shot" href="/36-questions/" tabindex="-1" aria-hidden="true"><img src="/ops-images/tb/q36.jpg" alt="Screenshot of 36 Questions" loading="lazy"></a>
+          <div class="tb-txt">
+            <h3 class="tb-title">36 Questions</h3>
+            <p class="build-date">July 2026</p>
+            <p class="card-body" style="margin-bottom:1rem;">A cleaner, faster take on the classic “36 questions that build closeness.” Jump straight to any question, or move through the three sets in order at your own pace — no arrow-mashing, no janky transitions. Questions from Aron et al. (1997); built for doing with your person.</p>
+            <a href="/36-questions/" class="text-link" style="font-size:0.875rem;">
+            Open 36 Questions →
+          </a>
+          </div>
+        </article>
+        <article class="tb-card">
+          <div class="tb-shot tb-shot--type" aria-hidden="true"><span class="hand">The Block</span></div>
+          <div class="tb-txt">
+            <h3 class="tb-title">The Block — A Lawn Mowing Tycoon</h3>
+            <p class="card-body" style="margin-bottom:1rem;">A 3D browser game designed to teach business through a lawncare tycoon.</p>
+            <a href="https://learnbusiness.lovable.app" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.875rem;">
             Play
             <svg style="display:inline;margin-left:4px;vertical-align:middle;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
+          </div>
         </article>
+        </div>
+      </section>
 
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Top YT Videos By Topic</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/youtube_most_viewed_vids_workflow.png" alt="Top YT Videos workflow" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/most_viewed_yt_vids_sheets.png" alt="Top YT Videos sheets" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body">Get the top 15 YouTube videos by views based on any input, sorted by length and recency.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Network Automation</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/AI_Auto_Intro_1.png" alt="Network Automation 1" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/AI_Auto_Intro2.png" alt="Network Automation 2" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/AI_Auto_Intro_3.png" alt="Network Automation 3" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body" style="white-space:pre-line;">An AI Agent that chats with someone, gets to know them, then saves their information to a spreadsheet database. After that there is a second Agent workflow triggered by new additions or changes to the database. That second agent emails me introduction suggestions based on the data points.
-
-TLDR: Boardy AI before it existed.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">BetterWealth Website</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/betterwealth-site-1.jpg" alt="BetterWealth homepage built in Webflow" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/betterwealth-site-2.jpg" alt="BetterWealth homepage: who and why we serve" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body">Built with Webflow. Moved the site from bottom 30% globally to top 1% technically, tripled impressions and customer visits, and took Google rank from 57 to 21 in 2 months.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">YT Video to Blog</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/Video_to_Blog.png" alt="YT to Blog 1" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/Video_to_Blog_2.png" alt="YT to Blog 2" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/Video_to_Blog_3.png" alt="YT to Blog 3" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body">If it's on video, it might as well be a blog</p>
-          <p class="card-body" style="margin-top:0.5rem;">BetterWealth: automated content production with AI agents &rarr; 100k+ blog impressions and 30 hrs/week saved.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Multi-Agent Blog Team</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/Multi-Agent1.png" alt="Multi-Agent 1" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/MultiAgent2.png" alt="Multi-Agent 2" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/MultiAgent3.png" alt="Multi-Agent 3" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/MultiAgent4.png" alt="Multi-Agent 4" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body">An experiment in multi-agent workflows that produces SEO designed blogs with QA</p>
-          <p class="card-body" style="margin-top:0.5rem;">BetterWealth: automated content production with AI agents &rarr; 100k+ blog impressions and 30 hrs/week saved.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">YT Script Agents</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <p class="card-body">Custom agents writing scripts based on what has been working in the best YT videos and formulas.</p>
-          <p class="card-body" style="margin-top:0.5rem;">BetterWealth: automated content production with AI agents &rarr; 100k+ blog impressions and 30 hrs/week saved.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">Organic YouTube to Calls Booked Dashboard</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <div class="gallery-strip">
-            <img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard2.png" alt="YT Dashboard 1" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard3.png" alt="YT Dashboard 2" loading="lazy" data-lightbox>
-            <img class="gallery-thumb" src="/ops-images/YT_Video_Views_Dashboard4.png" alt="YT Dashboard 3" loading="lazy" data-lightbox>
-          </div>
-          <p class="card-body">A dashboard that shows what videos correlate to site views, calls booked, etc. Remember, measurement is the first step to improvement.</p>
-          <p class="card-body" style="margin-top:0.5rem;">BetterWealth: automated content production with AI agents &rarr; 100k+ blog impressions and 30 hrs/week saved.</p>
-        </article>
-
-        <article class="card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;">
-            <h3 style="font-size:1rem;">AI Coded Calculators</h3>
-            <span class="tag" style="opacity:0.5;">Archive</span>
-          </div>
-          <p class="card-body" style="margin-bottom:0.75rem;">Financial calculators coded with Claude Code for internal use at BetterWealth.</p>
-          <p class="card-body" style="margin-bottom:0.4rem;"><strong>Life insurance:</strong> internal value calculator, external value calculator, IRR calculator.</p>
-          <p class="card-body" style="margin-bottom:0;"><strong>Personal finance:</strong> portfolio comparison, 4% rule calculator.</p>
-        </article>
-
-      </div>
 
     </div>
   </main>
