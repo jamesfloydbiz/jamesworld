@@ -191,3 +191,11 @@ main.v2hub ~ .v2foot, .v2work main.page ~ .v2foot { margin-top: 0; }
 .v2peek.is-on { opacity: 1; }
 .v2peek img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.15) contrast(1.02); }
 @media (hover: none) { .v2peek { display: none; } }
+
+/* Letter links: a glass bubble naming the page each one opens. */
+.letter a[data-tip] { position: relative; }
+.letter a[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); white-space: nowrap; padding: .4rem .75rem; border-radius: 999px;
+  font-family: var(--type); font-size: 11px; font-style: normal; letter-spacing: .04em; line-height: 1.2; color: var(--paper); background: rgba(24,24,22,.85); border: 1px solid rgba(245,244,240,.16);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transform: translate(-50%, 4px); transition: opacity .2s, transform .25s; pointer-events: none; z-index: 3; }
+.letter a[data-tip]:hover::after, .letter a[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .letter a[data-tip]::after { display: none; } }
